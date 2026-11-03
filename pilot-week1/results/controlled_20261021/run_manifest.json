@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-10-21T07:40:53Z",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "source_sha256": {
+    "cifar_mirror.py": "b722fc9c9f25d785010e53470fccbb9b814f93bd6d18fb5511a9c2220728d5f7",
+    "contracts.py": "18d279ed5f83c42a09910b352b98db7daec03a0c91b1b07ba000b66ecb6caadf",
+    "ddpm_models.py": "c0687d25e6e8fa21d2ada409678c81cdf55051e762d5e0d0c162977c3c56cfd3",
+    "download_assets.py": "8cc23e0ad13b2722d332f1465ef89c6b432bb0ac2f208e6aa8ea2518f08376aa",
+    "environment_witness.py": "7802af8876d4fbb28abe9940aa92def548ec7088b38433883033601299cfb8fa",
+    "external_vae_check.py": "4a98649d9429e1c66b80f215ed36b69c4acb5674058da99eb7befda03cca1cd0",
+    "math_baselines.py": "3b71519a91041deff63a5c8efc697101865df74811b7720ec5d981b16bc1b6db",
+    "runner.py": "3e22379298875291bd0693b676c29795076b80cac9c5c07f66eddb03c357b002",
+    "vae_models.py": "361eaa38d8d712ca6101ba3d30dad0e9252b402ce872b003a8142914839149e7",
+    "pilot_preregistration.json": "1d506e4e05d2d3f9a8026f4f57c391ac153f03e39234f1f2120189f860d5107d",
+    "env-spec.json": "45c2721237d712d7214451dc816b43c00473d50e47fe0eedb3f8c4d7b37a83f0"
+  },
+  "args": {
+    "mode": "all",
+    "family": null,
+    "run_id": "controlled_20261021"
+  },
+  "status": "running"
+}

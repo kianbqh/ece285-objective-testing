@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-21",
+  "status": "locked before first controlled results",
+  "purpose": "Week1 feasibility; no claim of novelty/effectiveness on natural code",
+  "families": {
+    "vae": {
+      "correct": [
+        "canonical",
+        "equivalent_reduction",
+        "distribution_kl",
+        "frozen_encoder"
+      ],
+      "wrong": [
+        "beta_all",
+        "kl_omitted",
+        "kl_sign",
+        "detach_recon"
+      ]
+    },
+    "ddpm": {
+      "correct": [
+        "canonical",
+        "equivalent_reduction",
+        "weighted_mse",
+        "microbatch_equivalent"
+      ],
+      "wrong": [
+        "target_x0",
+        "reduction_sum",
+        "target_bias",
+        "detach_pred"
+      ]
+    }
+  },
+  "implementations": [
+    "a",
+    "b"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "batch_size": 4,
+  "dtype": "float64",
+  "device": "cuda:0",
+  "primary_contracts": [
+    "VAE beta-decoder-gradient invariance beta .2 vs1.3",
+    "DDPM fixed-xt paired-noise gradient-response with delta std .03"
+  ],
+  "tolerances": {
+    "atol": 1e-7,
+    "rtol": 0.00001,
+    "gradcheck_eps": 0.000001,
+    "gradcheck_atol": 0.0001,
+    "gradcheck_rtol": 0.001
+  },
+  "baselines": [
+    "finite scalar loss and active-parameter gradient health",
+    "torch.autograd.gradcheck fast_mode=True over flattened active model parameters",
+    "independent target value and gradient unit test"
+  ],
+  "evaluation": "Both implementations authored in this session; migration is an engineering smoke, not independent external corpus or blind generalization. 16 semantic variants, 96 evaluations are NOT 96 independent bugs. Known blind examples preserved.",
+  "coder": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "requests": 4,
+    "max_new_tokens": 1000,
+    "temperature": 0.4,
+    "top_p": 0.95,
+    "seeds": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "repair_rounds": 0,
+    "notes": "local GPU, four bounded requests. Capture all. No intentional bug requests, no checker feedback during generation. Not representative of frontier coders."
+  },
+  "training": {
+    "steps_per_model": 200,
+    "batch_size": 32,
+    "scope": "correct primary implementation VAE and DDPM only; throughput and short optimization sanity, no image quality claim"
+  }
+}

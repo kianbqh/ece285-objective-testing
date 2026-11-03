@@ -1,0 +1,27 @@
+{
+  "task": {
+    "id": "C001",
+    "family": "vae",
+    "seed": 101,
+    "spec": "Implement loss_fn(logits, x, mu, logvar, beta). logits and x have shape [B,1,H,W], mu and logvar shape [B,D]. Return a scalar: average over samples of (sum over pixels of Bernoulli reconstruction negative log likelihood from logits + beta times sum over latent dimensions of KL[N(mu,diag(exp(logvar))) || N(0,I)]). beta is a Python scalar. Do not change the relative weighting. Preserve gradients. Use numerically stable PyTorch operations."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Python machine learning engineer. Return only Python source in one python code block defining the requested loss_fn and necessary torch imports. No file access, network access, examples, tests, package installation, or training loop."
+    },
+    {
+      "role": "user",
+      "content": "Implement loss_fn(logits, x, mu, logvar, beta). logits and x have shape [B,1,H,W], mu and logvar shape [B,D]. Return a scalar: average over samples of (sum over pixels of Bernoulli reconstruction negative log likelihood from logits + beta times sum over latent dimensions of KL[N(mu,diag(exp(logvar))) || N(0,I)]). beta is a Python scalar. Do not change the relative weighting. Preserve gradients. Use numerically stable PyTorch operations."
+    }
+  ],
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "max_new_tokens": 1000,
+    "temperature": 0.4,
+    "top_p": 0.95,
+    "repair_rounds": 0,
+    "scope": "Four target-function generation requests; not full training-code or frontier-agent benchmark"
+  }
+}

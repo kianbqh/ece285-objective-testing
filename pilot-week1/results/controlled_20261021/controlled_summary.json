@@ -1,0 +1,385 @@
+{
+  "evaluations": 96,
+  "distinct_case_names": 16,
+  "note": "Two same-session model implementations with shared candidate objective code; not external independent corpus. Seeds are repeated probes, not independent errors.",
+  "methods": {
+    "ordinary": {
+      "correct": {
+        "pass": 48,
+        "fail": 0,
+        "inconclusive": 0,
+        "error": 0
+      },
+      "wrong": {
+        "pass": 42,
+        "fail": 6,
+        "inconclusive": 0,
+        "error": 0
+      }
+    },
+    "gradcheck": {
+      "correct": {
+        "pass": 48,
+        "fail": 0,
+        "inconclusive": 0,
+        "error": 0
+      },
+      "wrong": {
+        "pass": 36,
+        "fail": 12,
+        "inconclusive": 0,
+        "error": 0
+      }
+    },
+    "math_baseline": {
+      "correct": {
+        "pass": 48,
+        "fail": 0,
+        "inconclusive": 0,
+        "error": 0
+      },
+      "wrong": {
+        "pass": 0,
+        "fail": 48,
+        "inconclusive": 0,
+        "error": 0
+      }
+    },
+    "contract": {
+      "correct": {
+        "pass": 48,
+        "fail": 0,
+        "inconclusive": 0,
+        "error": 0
+      },
+      "wrong": {
+        "pass": 24,
+        "fail": 24,
+        "inconclusive": 0,
+        "error": 0
+      }
+    }
+  },
+  "case_results": [
+    {
+      "family": "ddpm",
+      "case": "canonical",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "detach_pred",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "fail"
+        ],
+        "gradcheck": [
+          "fail"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "equivalent_reduction",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "microbatch_equivalent",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "reduction_sum",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "target_bias",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "target_x0",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "weighted_mse",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "beta_all",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "canonical",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "detach_recon",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "fail"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "distribution_kl",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "equivalent_reduction",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "frozen_encoder",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "kl_omitted",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "kl_sign",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "pass"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "contract": [
+          "pass"
+        ]
+      }
+    }
+  ]
+}

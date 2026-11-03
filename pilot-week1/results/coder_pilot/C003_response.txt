@@ -1,0 +1,16 @@
+```python
+import torch
+
+def loss_fn(pred, noise, t):
+    # Calculate the squared error between predicted and noisy images
+    mse = (pred - noise) ** 2
+    
+    # Weights are calculated as 0.5 + t / 999
+    weights = 0.5 + t.float() / 999
+    
+    # Apply the weights to the MSE
+    weighted_mse = weights * mse
+    
+    # Compute the batch arithmetic mean of the weighted MSE
+    return torch.mean(weighted_mse)
+```

@@ -1,0 +1,9 @@
+{
+  "task_id": "C002",
+  "response": "```python\nimport torch\nfrom torch.nn.functional import binary_cross_entropy_with_logits\n\ndef loss_fn(logits, x, mu, logvar, beta):\n    # Calculate the reconstruction loss using BCE-with-logits\n    recon_loss = -binary_cross_entropy_with_logits(logits.view(-1), x.view(-1), reduction='sum')\n    \n    # Calculate the KL divergence between the learned distribution and the standard normal\n    kl_divergence = -0.5 * (logvar + 1 - mu.pow(2) - logvar.exp())\n    \n    # Multiply the KL divergence by beta and take the average over the batch\n    total_loss = recon_loss + beta * kl_divergence.mean()\n    \n    return total_loss\n```",
+  "input_tokens": 180,
+  "output_tokens": 151,
+  "seconds": 3.55149359999632,
+  "peak_allocated_bytes": 3115458560,
+  "ended_with_eos": true
+}

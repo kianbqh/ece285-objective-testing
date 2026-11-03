@@ -1,0 +1,15 @@
+```python
+import torch
+
+def loss_fn(logits, x, mu, logvar, beta):
+    # Compute the Bernoulli reconstruction loss
+    bernoulli_loss = -torch.sum(x * torch.log_softmax(logits, dim=-3) + (1 - x) * torch.log(1 - torch.softmax(logits, dim=-3)), dim=(2, 3))
+    
+    # Compute the KL divergence between the latent distribution and a standard normal distribution
+    kl_divergence = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp(), dim=-1)
+    
+    # Combine the losses with the beta factor
+    total_loss = bernoulli_loss + beta * kl_divergence
+    
+    return total_loss.mean()
+```

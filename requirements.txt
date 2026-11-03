@@ -1,0 +1,8 @@
+# Install the CUDA torch/torchvision pair separately as described in README.
+numpy==1.26.4
+Pillow==12.1.1
+safetensors==0.7.0
+transformers==4.51.3
+huggingface-hub==0.30.2
+psutil==7.0.0
+pyarrow==19.0.1

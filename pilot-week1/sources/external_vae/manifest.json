@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/AntixK/PyTorch-VAE",
+  "commit": "a6896b944c918dd7030e7d795a8c13e5c6345ec7",
+  "retrieved_utc": "2026-10-21T07:33:07.4381265Z",
+  "files": [
+    {
+      "repository_path": "models/beta_vae.py",
+      "local_name": "beta_vae.py",
+      "url": "https://raw.githubusercontent.com/AntixK/PyTorch-VAE/a6896b944c918dd7030e7d795a8c13e5c6345ec7/models/beta_vae.py",
+      "sha256": "1516d675e9d47b154dcd2e5307448fcfddafcc7d7ac5fb7cd85042a4ceb45168"
+    },
+    {
+      "repository_path": "models/base.py",
+      "local_name": "base.py",
+      "url": "https://raw.githubusercontent.com/AntixK/PyTorch-VAE/a6896b944c918dd7030e7d795a8c13e5c6345ec7/models/base.py",
+      "sha256": "d0e590629a8002453413c47ae110979b8720a0ddc64a54185a223e5a742eb61a"
+    },
+    {
+      "repository_path": "models/types_.py",
+      "local_name": "types_.py",
+      "url": "https://raw.githubusercontent.com/AntixK/PyTorch-VAE/a6896b944c918dd7030e7d795a8c13e5c6345ec7/models/types_.py",
+      "sha256": "88eabf6baeed1194882b4877746ecb90d48f83b411409a5638f52ff1b3385d46"
+    },
+    {
+      "repository_path": "LICENSE.md",
+      "local_name": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/AntixK/PyTorch-VAE/a6896b944c918dd7030e7d795a8c13e5c6345ec7/LICENSE.md",
+      "sha256": "df2efd09b3e90cc2880cfb444af6c786c863967fd09bdc12137e0f2e016f78f1"
+    }
+  ]
+}

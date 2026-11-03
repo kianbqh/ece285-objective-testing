@@ -1,0 +1,9 @@
+{
+  "task_id": "C003",
+  "response": "```python\nimport torch\n\ndef loss_fn(pred, noise, t):\n    # Calculate the squared error between predicted and noisy images\n    mse = (pred - noise) ** 2\n    \n    # Weights are calculated as 0.5 + t / 999\n    weights = 0.5 + t.float() / 999\n    \n    # Apply the weights to the MSE\n    weighted_mse = weights * mse\n    \n    # Compute the batch arithmetic mean of the weighted MSE\n    return torch.mean(weighted_mse)\n```",
+  "input_tokens": 160,
+  "output_tokens": 116,
+  "seconds": 2.7884369999956107,
+  "peak_allocated_bytes": 3113880064,
+  "ended_with_eos": true
+}

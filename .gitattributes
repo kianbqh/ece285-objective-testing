@@ -1,0 +1,10 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+# Frozen evidence and licensed sources must retain exact original bytes.
+pilot-week1/** -text
+archive/** -text
+refine-logs/*_2026*.md -text
+outputs/*_2026*.md -text

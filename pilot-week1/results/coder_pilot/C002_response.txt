@@ -1,0 +1,16 @@
+```python
+import torch
+from torch.nn.functional import binary_cross_entropy_with_logits
+
+def loss_fn(logits, x, mu, logvar, beta):
+    # Calculate the reconstruction loss using BCE-with-logits
+    recon_loss = -binary_cross_entropy_with_logits(logits.view(-1), x.view(-1), reduction='sum')
+    
+    # Calculate the KL divergence between the learned distribution and the standard normal
+    kl_divergence = -0.5 * (logvar + 1 - mu.pow(2) - logvar.exp())
+    
+    # Multiply the KL divergence by beta and take the average over the batch
+    total_loss = recon_loss + beta * kl_divergence.mean()
+    
+    return total_loss
+```

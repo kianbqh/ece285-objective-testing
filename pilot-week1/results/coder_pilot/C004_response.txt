@@ -1,0 +1,24 @@
+```python
+import torch
+
+def loss_fn(pred, noise, t):
+    """
+    Compute the Mean Squared Error (MSE) between the predicted noise and the actual noise.
+    
+    Parameters:
+    - pred: Tensor of shape [B, 3, H, W] containing the predicted noise.
+    - noise: Tensor of shape [B, 3, H, W] containing the actual noise.
+    - t: Integer tensor of shape [B] representing the current time step.
+    
+    Returns:
+    - Scalar float representing the MSE loss.
+    """
+    # Ensure that the tensors have the same shape
+    if pred.shape != noise.shape:
+        raise ValueError("pred and noise must have the same shape")
+    
+    # Calculate the MSE loss
+    mse_loss = torch.mean((pred - noise) ** 2)
+    
+    return mse_loss
+```

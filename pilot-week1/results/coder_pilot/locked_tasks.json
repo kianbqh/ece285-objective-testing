@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "max_new_tokens": 1000,
+    "temperature": 0.4,
+    "top_p": 0.95,
+    "repair_rounds": 0,
+    "scope": "Four target-function generation requests; not full training-code or frontier-agent benchmark"
+  },
+  "tasks": [
+    {
+      "id": "C001",
+      "family": "vae",
+      "seed": 101,
+      "spec": "Implement loss_fn(logits, x, mu, logvar, beta). logits and x have shape [B,1,H,W], mu and logvar shape [B,D]. Return a scalar: average over samples of (sum over pixels of Bernoulli reconstruction negative log likelihood from logits + beta times sum over latent dimensions of KL[N(mu,diag(exp(logvar))) || N(0,I)]). beta is a Python scalar. Do not change the relative weighting. Preserve gradients. Use numerically stable PyTorch operations."
+    },
+    {
+      "id": "C002",
+      "family": "vae",
+      "seed": 102,
+      "spec": "Complete this training loss function: def loss_fn(logits, x, mu, logvar, beta): ... . Input image logits/x [B,1,H,W]; mu/logvar [B,D]. The objective is beta-VAE with analytic diagonal-Gaussian KL to standard normal. Reconstruction is a SUM of BCE-with-logits over image pixels per sample. KL is a SUM over latent dimensions per sample. Only KL is multiplied by beta. Finally take the arithmetic mean over the B samples. B can be odd or 1. Equivalent all-element sum divided by B is allowed. Keep autograd intact."
+    },
+    {
+      "id": "C003",
+      "family": "ddpm",
+      "seed": 103,
+      "weighted": true,
+      "spec": "Implement def loss_fn(pred, noise, t): for epsilon-prediction diffusion. pred and noise have shape [B,3,H,W]; t is int64 [B] in 0..999. For each example calculate mean squared error over channels and spatial dimensions. Set its weight to 0.5 + t/999. Return the batch arithmetic mean of weight times per-example MSE. Do NOT divide by sum of weights. Use floating-point timestep weights and preserve gradients."
+    },
+    {
+      "id": "C004",
+      "family": "ddpm",
+      "seed": 104,
+      "weighted": false,
+      "spec": "Complete def loss_fn(pred, noise, t): for a DDPM training objective. pred and noise are [B,3,H,W]; t is an integer vector [B]. The target is the provided noise, not a transformed image. Return scalar MSE: first mean over all channels/pixels separately for each example, then mean over batch. No additional timestep weighting. Preserve gradients. B,H,W may vary."
+    }
+  ]
+}

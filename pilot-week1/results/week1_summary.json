@@ -1,0 +1,30 @@
+{
+  "completed_utc": "2026-10-21T07:53:35.845769+00:00",
+  "status": "week1_pilot_complete",
+  "controlled_probe_count": 96,
+  "semantic_case_count": 16,
+  "methods": {
+    "ordinary": {
+      "wrong_types_detected": 1,
+      "correct_types_rejected": 0
+    },
+    "gradcheck": {
+      "wrong_types_detected": 2,
+      "correct_types_rejected": 0
+    },
+    "contract": {
+      "wrong_types_detected": 4,
+      "correct_types_rejected": 0
+    },
+    "math_baseline": {
+      "wrong_types_detected": 8,
+      "correct_types_rejected": 0
+    }
+  },
+  "coder_requests": 4,
+  "coder_generated_tokens": 609,
+  "coder_generation_seconds": 14.879152899993642,
+  "coder_peak_allocated_bytes": 3115458560,
+  "external_correct_implementation_passed_after_execution_settings_fix": true,
+  "pending": "main benchmark, human cost, TrainCheck, repair comparison, wrong-model training, quality evaluation"
+}

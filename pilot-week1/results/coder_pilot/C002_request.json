@@ -1,0 +1,27 @@
+{
+  "task": {
+    "id": "C002",
+    "family": "vae",
+    "seed": 102,
+    "spec": "Complete this training loss function: def loss_fn(logits, x, mu, logvar, beta): ... . Input image logits/x [B,1,H,W]; mu/logvar [B,D]. The objective is beta-VAE with analytic diagonal-Gaussian KL to standard normal. Reconstruction is a SUM of BCE-with-logits over image pixels per sample. KL is a SUM over latent dimensions per sample. Only KL is multiplied by beta. Finally take the arithmetic mean over the B samples. B can be odd or 1. Equivalent all-element sum divided by B is allowed. Keep autograd intact."
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Python machine learning engineer. Return only Python source in one python code block defining the requested loss_fn and necessary torch imports. No file access, network access, examples, tests, package installation, or training loop."
+    },
+    {
+      "role": "user",
+      "content": "Complete this training loss function: def loss_fn(logits, x, mu, logvar, beta): ... . Input image logits/x [B,1,H,W]; mu/logvar [B,D]. The objective is beta-VAE with analytic diagonal-Gaussian KL to standard normal. Reconstruction is a SUM of BCE-with-logits over image pixels per sample. KL is a SUM over latent dimensions per sample. Only KL is multiplied by beta. Finally take the arithmetic mean over the B samples. B can be odd or 1. Equivalent all-element sum divided by B is allowed. Keep autograd intact."
+    }
+  ],
+  "settings": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "max_new_tokens": 1000,
+    "temperature": 0.4,
+    "top_p": 0.95,
+    "repair_rounds": 0,
+    "scope": "Four target-function generation requests; not full training-code or frontier-agent benchmark"
+  }
+}

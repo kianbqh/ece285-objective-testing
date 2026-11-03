@@ -1,0 +1,19 @@
+{
+  "primary_batch_size": 4,
+  "secondary_batch_size": 1,
+  "seed": 285,
+  "dtype": "float64",
+  "device": "cuda",
+  "vae_beta": 0.7,
+  "timestep_values": [
+    25,
+    75,
+    125,
+    175
+  ],
+  "image_indices": "0..B-1",
+  "atol": 1e-07,
+  "rtol": 1e-05,
+  "selected_after_generation": true,
+  "repair_rounds": 0
+}

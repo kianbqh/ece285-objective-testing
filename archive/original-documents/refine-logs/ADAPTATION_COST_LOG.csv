@@ -1,0 +1,1 @@
+entry_id,experiment_id,implementation,commit,method,operator,activity,start_iso,end_iso,active_minutes,wall_minutes,ai_assistance,ai_tokens,cost_category,changed_nonblank_lines,status,evidence_path,notes
