@@ -3,7 +3,7 @@
 **Practical Objective Testing for VAE and Diffusion Training**  
 面向 VAE 与 Diffusion 训练代码的目标一致性测试。
 
-两人课程项目：比较常规检查、数值梯度检查、可复用数学参考和目标性质（contracts），分析覆盖边界及跨实现接入成本。数学参考是最终工具的一部分，不预设 contracts 必须胜出。
+两人课程项目：比较常规检查、数值梯度检查、可复用数学参考和目标性质（contracts），分析覆盖边界及跨实现接入成本。
 
 ## 从这里开始
 
@@ -24,7 +24,6 @@
 
 8种正确变体在这些检查上均无误报。16种语义case × 2个本地实现 × 3种子 = 96次探针，不能当成96个独立错误。4次本地coder输出也已全部保存。
 
-截至本仓库整理日 **2026-11-02**，后续 P201–P208 仍为计划，未因创建仓库而开始运行。2026-10-21文档中的周数是工作安排，不是已重新核实的课程deadline。
 
 ## 仓库内容
 
@@ -72,11 +71,8 @@ New-Item -ItemType Directory -Force $env:PIP_CACHE_DIR, $env:TEMP | Out-Null
 
 输出在 `pilot-week1/results/<run-id>/`，默认被Git忽略。先核验结果，再显式纳入要共享的轻量文件。
 
-原始 `pilot-week1/setup_environment.ps1`、下载脚本和环境inventory保留历史机器路径；原coder脚本还依赖当时的模型清单。不要把这些历史路径当成队友的环境设置，也不要直接运行会覆盖历史inventory的旧脚本。四份coder输出已在仓库中，重新生成不是查看结果的前提。
+原始 `pilot-week1/setup_environment.ps1`、下载脚本和环境inventory保留历史机器路径；原coder脚本还依赖当时的模型清单。
 
-## 本机资源
-
-本机专属目录为 `G:/CodexData/ECE285-Objective-Testing`。其中 `pilot-week1/.venv`、`data`、`cache` 使用本地目录联接复用原G盘资源，不上传Git；原工作目录保留。当前机器可用 `pilot-week1/.venv/Scripts/python.exe` 运行上述Python入口，无需再次下载大文件。详情见忽略的 `local-settings.json`。
 
 ## 第三方代码
 
