@@ -237,6 +237,7 @@ def ddpm_fixed_xt_rule(
     atol: float = ATOL,
     rtol: float = RTOL,
     input_tol: float = DDPM_INPUT_TOL,
+    delta_scale: float = DDPM_DELTA_SCALE,
 ) -> dict[str, Any]:
     """Eq. (4): grad l(T_delta) - grad l = -(2/N) grad sum_i w_ti <eps_theta(x_ti, t_i), delta_i>.
 
@@ -249,21 +250,24 @@ def ddpm_fixed_xt_rule(
         if not active:
             return _not_applicable("no_active_parameters")
         a, s = declared_schedule(t, x0.dtype, x0.device)
-        delta = ddpm_delta(x0, delta_seed)
+        delta = ddpm_delta(x0, delta_seed, delta_scale)
         x0_shift, eps_shift = x0 - (s / a) * delta, noise + delta
         first = candidate_call(x0, noise, t)
         second = candidate_call(x0_shift, eps_shift, t)
         expected_xt = a * x0 + s * noise
         input_residual = max(float((first["xt"] - second["xt"]).abs().max()),
                              float((first["xt"] - expected_xt).abs().max()))
-        common = {"input_max_residual": input_residual, "delta_l2": l2(delta),
+        common = {"input_max_residual": input_residual, "input_tol": input_tol,
+                  "delta_l2": l2(delta), "delta_scale": delta_scale,
                   "delta_seed": delta_seed, "active_tensors": len(active)}
-        if not math.isfinite(input_residual) or input_residual > input_tol:
+        if not math.isfinite(input_residual):
             return {"status": INCONCLUSIVE, "raw_status": INCONCLUSIVE,
-                    "reason": "network_input_not_preserved", **common}
+                    "reason": "network_input_not_finite", **common}
         if not _finite_scalar(first["loss"], second["loss"]):
             return {"status": EXECUTION_FAILURE, "raw_status": EXECUTION_FAILURE,
                     "reason": "non_finite_loss", **common}
+        # Gradients are computed even when the precondition fails, so the stored
+        # norms can be rescored offline at a looser input tolerance (float32).
         g1 = flatten(gradients(first["loss"], active))
         g2 = flatten(gradients(second["loss"], active))
         n = x0.numel()  # N = B * P
@@ -273,6 +277,9 @@ def ddpm_fixed_xt_rule(
         out = _decide(g2 - g1, expected, g1, g2, "response", atol, rtol)
         out.update(common)
         out["active_scalars"] = int(g1.numel())
+        if input_residual > input_tol and out["status"] != EXECUTION_FAILURE:
+            out.update({"status": INCONCLUSIVE, "raw_status": INCONCLUSIVE,
+                        "reason": "network_input_not_preserved"})
         return out
     return _guard("ddpm_fixed_xt_response", body)
 
@@ -290,3 +297,37 @@ def aggregate(statuses: Sequence[str]) -> str:
     if all(s == PASS for s in applicable):
         return PASS
     return PASS_WITH_GAPS
+
+
+# ---------------------------------------------------------------- offline rescoring
+
+_POWER = {"vae_decoder_invariance": "zero_gradients",
+          "vae_encoder_beta_response": "response",
+          "ddpm_fixed_xt_response": "response"}
+
+
+def rescore(record: Mapping[str, Any], atol: float, rtol: float,
+            input_tol: float | None = None) -> tuple[str, str]:
+    """Re-apply the decision rule to a stored rule record at other tolerances.
+
+    Returns (raw_status, power_checked_status). Uses only the stored norms, so
+    it reproduces ``_decide`` exactly at the run-time tolerances. Records that
+    never reached the decision (n/a, execution failure) keep their status. A
+    DDPM record is inconclusive when its input residual exceeds ``input_tol``
+    (default: the tolerance used at run time).
+    """
+    status = record.get("status")
+    if "residual_l2" not in record:
+        return record.get("raw_status", status), status
+    if input_tol is None:
+        input_tol = record.get("input_tol", math.inf)
+    if record.get("input_max_residual", 0.0) > input_tol:
+        return INCONCLUSIVE, INCONCLUSIVE
+    n_obs, n_exp = record["delta_obs_l2"], record["delta_exp_l2"]
+    n_g1, n_g2 = record["g1_l2"], record["g2_l2"]
+    raw = PASS if record["residual_l2"] <= atol + rtol * max(n_obs, n_exp) else FAIL
+    if _POWER[record["rule"]] == "zero_gradients":
+        no_power = n_g1 <= atol and n_g2 <= atol
+    else:
+        no_power = n_exp <= atol + rtol * max(n_g1, n_g2)
+    return raw, (INSUFFICIENT if raw == PASS and no_power else raw)

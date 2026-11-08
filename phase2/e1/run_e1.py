@@ -29,6 +29,7 @@ import subprocess
 import sys
 import time
 import traceback
+from dataclasses import asdict, dataclass
 from typing import Any, Callable
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -75,12 +76,83 @@ def load_dataset(family: str, data_root: pathlib.Path):
     return CIFAR10(str(data_root), train=True, download=False, transform=ToTensor())
 
 
-def probe_images(ds, family: str, seed: int) -> torch.Tensor:
-    """Same image selection as the pilot: indices (seed % 50) * 4 .. + 4."""
-    start = (seed % 50) * BATCH
-    idx = range(start, start + BATCH)
+@dataclass(frozen=True)
+class ProbeConfig:
+    """Everything that defines one probe besides (family, impl, case, seed).
+
+    The defaults are the E1 settings of the midterm report; ``sweep_e1.py``
+    varies them.
+    """
+    batch: int = BATCH
+    timesteps: tuple[int, ...] | str = TIMESTEPS  # a tuple (tiled to the batch) or "random"
+    betas: tuple[float, float] = (rules.BETA_1, rules.BETA_2)
+    delta_scale: float = rules.DDPM_DELTA_SCALE
+    dtype: str = "float64"
+    tf32: bool = False
+    gradcheck: bool = True
+    images: str = "pilot"  # "pilot": indices (seed % 50) * 4 ..; "random": seeded draw
+    state: str = "init"  # "init" = seeded random init, else a checkpoint name
+    rule_atol: float = rules.ATOL
+    rule_rtol: float = rules.RTOL
+    input_tol: float = rules.DDPM_INPUT_TOL
+    m_atol: float = M_ATOL
+    m_rtol: float = M_RTOL
+
+    def to_json(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["timesteps"] = list(self.timesteps) if isinstance(self.timesteps, tuple) else self.timesteps
+        d["betas"] = list(self.betas)
+        return d
+
+
+DEFAULT_CONFIG = ProbeConfig()
+
+# Tolerance pairs scored for M inside each probe (the rule records are rescored offline).
+M_TOLERANCE_GRID = ((1e-9, 1e-7), (1e-7, 1e-5), (1e-5, 1e-3), (1e-4, 1e-2), (1e-3, 1e-1))
+
+
+def probe_images(ds, family: str, seed: int, cfg: ProbeConfig = DEFAULT_CONFIG) -> torch.Tensor:
+    if cfg.images == "pilot":
+        if cfg.batch != BATCH:
+            raise ValueError("pilot image selection is defined for batch 4 only")
+        start = (seed % 50) * BATCH  # same selection as the pilot
+        idx = list(range(start, start + BATCH))
+    elif cfg.images == "random":
+        gen = torch.Generator().manual_seed(seed + 3000)
+        idx = torch.randperm(len(ds), generator=gen)[:cfg.batch].tolist()
+    else:
+        raise ValueError(f"unknown image selection {cfg.images!r}")
     x = torch.stack([ds[i] if isinstance(ds, torch.Tensor) else ds[i][0] for i in idx])
     return x if family == "vae" else x * 2 - 1
+
+
+def probe_timesteps(cfg: ProbeConfig, seed: int, device: torch.device) -> torch.Tensor:
+    if cfg.timesteps == "random":
+        gen = torch.Generator().manual_seed(seed + 4000)
+        t = torch.randint(0, 1000, (cfg.batch,), generator=gen)
+    else:
+        t = torch.tensor([cfg.timesteps[i % len(cfg.timesteps)] for i in range(cfg.batch)])
+    return t.to(device=device, dtype=torch.long)
+
+
+def m_tolerance_grid(candidate_loss: torch.Tensor, reference_loss: torch.Tensor, params) -> dict[str, str]:
+    """M's decision at several (atol, rtol) pairs from one pair of gradient evaluations."""
+    active = rules.active_parameters(params)
+    if not active:
+        return {f"{a:g},{r:g}": "inconclusive" for a, r in M_TOLERANCE_GRID}
+    gc_ = rules.gradients(candidate_loss, active)
+    gr_ = rules.gradients(reference_loss, active)
+    connected = reference_loss.requires_grad and any(bool((g != 0).any()) for g in gr_)
+    lc, lr = float(candidate_loss.detach()), float(reference_loss.detach())
+    out = {}
+    for a, r in M_TOLERANCE_GRID:
+        if not connected:
+            out[f"{a:g},{r:g}"] = "inconclusive"
+            continue
+        ok = abs(lc - lr) <= a + r * abs(lr)
+        ok = ok and all(bool(((c - g).abs() <= a + r * g.abs()).all()) for c, g in zip(gc_, gr_))
+        out[f"{a:g},{r:g}"] = "pass" if ok else "fail"
+    return out
 
 
 # ---------------------------------------------------------------- S checks
@@ -147,29 +219,40 @@ def _timed(device, fn):
 
 
 def evaluate(family: str, impl: str, case: str, label: str, seed: int, ds,
-             device: torch.device) -> dict[str, Any]:
+             device: torch.device, cfg: ProbeConfig = DEFAULT_CONFIG,
+             state_dict: dict | None = None) -> dict[str, Any]:
+    """One probe. ``state_dict`` (float tensors) replaces the seeded init when given."""
     mod = vae if family == "vae" else ddpm
+    dtype = {"float64": torch.float64, "float32": torch.float32}[cfg.dtype]
+    if device.type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = cfg.tf32
+        torch.backends.cudnn.allow_tf32 = cfg.tf32
     torch.manual_seed(seed)
     if device.type == "cuda":
         torch.cuda.manual_seed_all(seed)
-    model = mod.build_model(impl).to(device=device, dtype=torch.float64).eval()
+    model = mod.build_model(impl)
+    if state_dict is not None:
+        model.load_state_dict(state_dict)
+    model = model.to(device=device, dtype=dtype).eval()
     mod.configure_case(model, case)
     params = list(model.parameters())
-    x = probe_images(ds, family, seed).to(device=device, dtype=torch.float64)
-    t = torch.tensor(TIMESTEPS, device=device, dtype=torch.long)
+    x = probe_images(ds, family, seed, cfg).to(device=device, dtype=dtype)
+    t = probe_timesteps(cfg, seed, device)
+    b1, b2 = cfg.betas
     if family == "vae":
-        noise = torch.randn(BATCH, vae.LATENT_DIM, device=device, dtype=torch.float64)
+        noise = torch.randn(cfg.batch, vae.LATENT_DIM, device=device, dtype=dtype)
         candidate = lambda m: vae.candidate_loss(m, x, noise, case, beta=VAE_BETA)
     else:
         noise = torch.randn_like(x)
         candidate = lambda m: ddpm.candidate_loss(m, x, noise, t, case)
         # Declared weights from the specification, not from the candidate helper.
-        weights = (0.5 + t.double() / 999.0) if case == "weighted_mse" else torch.ones(
-            BATCH, device=device, dtype=torch.float64)
+        weights = (0.5 + t.to(dtype) / 999.0) if case == "weighted_mse" else torch.ones(
+            cfg.batch, device=device, dtype=dtype)
 
     row: dict[str, Any] = {
         "family": family, "implementation": impl.upper(), "case": case, "label": label,
-        "seed": seed, "device": str(device), "dtype": "float64",
+        "seed": seed, "device": str(device), "dtype": cfg.dtype, "state": cfg.state,
+        "timesteps_used": t.tolist() if family == "ddpm" else None,
         "parameter_count": sum(p.numel() for p in params),
         "active_parameter_count": sum(p.numel() for p in params if p.requires_grad),
     }
@@ -177,7 +260,10 @@ def evaluate(family: str, impl: str, case: str, label: str, seed: int, ds,
         torch.cuda.reset_peak_memory_stats(device)
 
     row["s_finite"], row["s_finite_seconds"] = _timed(device, lambda: s_finite(candidate(model)["loss"], params))
-    row["s_gradcheck"], row["s_gradcheck_seconds"] = _timed(device, lambda: s_gradcheck(model, candidate, seed))
+    if cfg.gradcheck:
+        row["s_gradcheck"], row["s_gradcheck_seconds"] = _timed(device, lambda: s_gradcheck(model, candidate, seed))
+    else:
+        row["s_gradcheck"] = {"status": "skipped"}
 
     def m_check():
         current = candidate(model)
@@ -185,23 +271,29 @@ def evaluate(family: str, impl: str, case: str, label: str, seed: int, ds,
             target = ref.vae_reference_loss(current["outputs"], x, VAE_BETA)
         else:
             target = ref.ddpm_reference_loss(current["prediction"], noise, t, weights)
-        out = ref.compare_loss_and_gradients(current["loss"], target, params, atol=M_ATOL, rtol=M_RTOL)
+        out = ref.compare_loss_and_gradients(current["loss"], target, params,
+                                             atol=cfg.m_atol, rtol=cfg.m_rtol)
         out.pop("gradient_details", None)
+        out["tolerance_grid"] = m_tolerance_grid(current["loss"], target, params)
         return out
     row["m_reference"], row["m_reference_seconds"] = _timed(device, m_check)
 
+    tol = {"atol": cfg.rule_atol, "rtol": cfg.rule_rtol}
     if family == "vae":
         dec, row["decoder_rule_seconds"] = _timed(device, lambda: rules.vae_decoder_rule(
-            lambda b: vae.candidate_loss(model, x, noise, case, b)["loss"], vae.decoder_parameters(model)))
+            lambda b: vae.candidate_loss(model, x, noise, case, b)["loss"],
+            vae.decoder_parameters(model), b1, b2, **tol))
         enc, row["encoder_rule_seconds"] = _timed(device, lambda: rules.vae_encoder_rule(
-            lambda b: vae.candidate_loss(model, x, noise, case, b), vae.encoder_parameters(model)))
+            lambda b: vae.candidate_loss(model, x, noise, case, b),
+            vae.encoder_parameters(model), b1, b2, **tol))
         row["decoder_rule"], row["encoder_rule"] = dec, enc
         c0_status = dec.get("raw_status", dec["status"])
         c1_rules = [dec["status"], enc["status"]]
     else:
         dd, row["ddpm_rule_seconds"] = _timed(device, lambda: rules.ddpm_fixed_xt_rule(
             lambda xx, ee, tt: ddpm.candidate_loss(model, xx, ee, tt, case),
-            x, noise, t, params, weights, delta_seed=seed + 2000))
+            x, noise, t, params, weights, delta_seed=seed + 2000,
+            input_tol=cfg.input_tol, delta_scale=cfg.delta_scale, **tol))
         row["ddpm_rule"] = dd
         row["encoder_rule"] = {"status": rules.NOT_APPLICABLE, "reason": "ddpm_family"}
         c0_status = dd.get("raw_status", dd["status"])
@@ -214,7 +306,6 @@ def evaluate(family: str, impl: str, case: str, label: str, seed: int, ds,
         row["peak_allocated_bytes"] = torch.cuda.max_memory_allocated(device)
     row["status"] = "complete"
     del model, params, candidate, x, noise
-    gc.collect()
     return row
 
 
