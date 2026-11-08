@@ -361,10 +361,18 @@ def summarize(rows: list[dict]) -> dict[str, Any]:
     # Ablation (C0 vs encoder rule alone vs C1) and the same view for S and M.
     for method in pred.METHODS:
         detected, partial, missed, gaps, false_alarms = [], [], [], [], []
+        incorrect_na, correct_applicable = [], []
         for entry in summary["cases"]:
             st = entry["statuses"][method]
             n = entry["probes"]
             name = f'{entry["family"]}/{entry["case"]}'
+            if st.get("not_applicable", 0) == n:
+                # The check does not apply (e.g. the encoder rule on DDPM): neither a miss nor a gap.
+                if entry["label"] == "incorrect":
+                    incorrect_na.append(name)
+                continue
+            if entry["label"] == "correct":
+                correct_applicable.append(name)
             if entry["label"] == "incorrect":
                 fails = st.get("fail", 0)
                 if fails == n:
@@ -380,6 +388,8 @@ def summarize(rows: list[dict]) -> dict[str, Any]:
         summary["ablation"][method] = {
             "incorrect_detected_all_probes": detected, "incorrect_detected_some_probes": partial,
             "incorrect_missed": missed, "incorrect_no_verdict": gaps,
+            "incorrect_not_applicable": incorrect_na,
+            "correct_applicable": correct_applicable,
             "correct_with_false_alarm": false_alarms,
         }
     summary["all_predictions_matched"] = not summary["mismatches"]
@@ -401,7 +411,8 @@ def coverage_markdown(summary: dict) -> str:
     head = ["Variant", "Label"] + [pred.METHOD_LABELS[m] for m in pred.METHODS]
     lines = ["# E1 observed coverage", "",
              f"{summary['evaluations']} evaluations. ✓ = fail on every probe (detected), "
-             "-- = pass on every probe (missed), IE = insufficient evidence / pass with gaps, "
+             "-- = pass on every probe (a miss for incorrect variants, no false alarm for correct ones), "
+             "IE = insufficient evidence / pass with gaps, "
              "n/a = not applicable. Mixed cells give counts per status; "
              "'(pred X)' marks a cell that differs from Table 1.", "",
              "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -409,13 +420,20 @@ def coverage_markdown(summary: dict) -> str:
         cells = [f'{entry["family"].upper()} `{entry["case"]}`', entry["label"]]
         cells += [_cell(entry, m) for m in pred.METHODS]
         lines.append("| " + " | ".join(cells) + " |")
-    lines += ["", "## Ablation (incorrect variants detected on all probes / 8; correct variants with any false alarm / 8)", "",
-              "| Method | Detected | Some probes | Missed | No verdict | False alarms |", "|---|---|---|---|---|---|"]
+    lines += ["", "## Ablation", "",
+              "Incorrect variants are counted out of those where the check applies; a variant is detected when "
+              "every probe fails, and 'No verdict' means insufficient evidence, pass with gaps, inconclusive, "
+              "or execution failure. False alarms count correct variants with any failing probe.", "",
+              "| Method | Applies to (incorrect) | Detected | Some probes | Missed | No verdict | Not applicable "
+              "| False alarms / correct applicable |", "|---|---|---|---|---|---|---|---|"]
     for m in pred.METHODS:
         a = summary["ablation"][m]
-        lines.append(f"| {pred.METHOD_LABELS[m]} | {len(a['incorrect_detected_all_probes'])} | "
+        applies = (len(a["incorrect_detected_all_probes"]) + len(a["incorrect_detected_some_probes"])
+                   + len(a["incorrect_missed"]) + len(a["incorrect_no_verdict"]))
+        lines.append(f"| {pred.METHOD_LABELS[m]} | {applies} | {len(a['incorrect_detected_all_probes'])} | "
                      f"{len(a['incorrect_detected_some_probes'])} | {len(a['incorrect_missed'])} | "
-                     f"{len(a['incorrect_no_verdict'])} | {len(a['correct_with_false_alarm'])} |")
+                     f"{len(a['incorrect_no_verdict'])} | {len(a['incorrect_not_applicable'])} | "
+                     f"{len(a['correct_with_false_alarm'])} / {len(a['correct_applicable'])} |")
     lines += ["", f"All predictions matched: **{summary['all_predictions_matched']}** "
               f"({len(summary['mismatches'])} mismatched cells)."]
     return "\n".join(lines) + "\n"
