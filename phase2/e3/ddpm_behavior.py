@@ -13,13 +13,19 @@ drawn from the EMA model with 100-step DDIM and scored with the small-classifier
 Versions: canonical, target_x0, reduction_sum, target_bias, detach_pred, plus side arms that explain them:
 sgd/canonical and sgd/reduction_sum (does the optimizer hide a loss-scale error?) and bias_0.01 / bias_0.03
 (dose response of target_bias). Each finished run is appended to runs.jsonl, so an interrupted job resumes.
+
+Several jobs can share one run ID (for example GPU pods launched under two course workspaces): before each run a
+job claims it with a file in claims/ (created exclusively) and re-reads runs.jsonl, so no run is trained twice.
+A claim older than CLAIM_STALE seconds whose run never finished (a killed job) is taken over.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import os
 import pathlib
+import socket
 import sys
 import time
 
@@ -38,6 +44,7 @@ import run_e3  # noqa: E402
 CONFIG = {"steps": 10000, "batch": 128, "lr": 2e-4, "sgd_lr": 1e-2, "sgd_momentum": 0.9, "ema": 0.999,
           "eval_every": 500, "eval_images": 1000, "samples": 10000, "ddim_steps": 100, "seeds": [17, 29, 43],
           "channels": [32, 64, 128]}
+CLAIM_STALE = 90 * 60  # one run takes well under this on a 1080 Ti
 VERSIONS = ["canonical", "target_x0", "reduction_sum", "target_bias", "detach_pred",
             "sgd/canonical", "sgd/reduction_sum", "bias_0.01", "bias_0.03"]
 
@@ -261,24 +268,56 @@ def main(argv=None):
         clf.eval()
     else:
         clf, _ = gmm_fid.train_classifier(x_all01[train_ids], y_all[train_ids], x_all01[val_ids], y_all[val_ids], log)
-        torch.save(clf.state_dict(), clf_path)
+        torch.save(clf.state_dict(), clf_path.with_suffix(f".{os.getpid()}.tmp"))
+        os.replace(clf_path.with_suffix(f".{os.getpid()}.tmp"), clf_path)  # another job may load it
     real = gmm_fid.stats(gmm_fid.features(clf, x_test01))
     manifest = {"config": CONFIG, "args": {k: str(v) for k, v in vars(args).items()}, "device": str(device),
                 "device_name": run_e3.device_name(device), "torch": torch.__version__,
                 "parameters": sum(p.numel() for p in UNet(tuple(CONFIG["channels"])).parameters())}
     (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2))
-    done = set()
     runs_path = out / "runs.jsonl"
-    if runs_path.exists():
-        done = {(r["version"], r["seed"]) for r in map(json.loads, runs_path.read_text().splitlines())}
+    claims = out / "claims"
+    claims.mkdir(exist_ok=True)
+
+    def finished():
+        if not runs_path.exists():
+            return set()
+        return {(r["version"], r["seed"]) for r in map(json.loads, filter(str.strip, runs_path.read_text().splitlines()))}
+
+    def claim(tag):
+        path = claims / tag
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - path.stat().st_mtime
+            except FileNotFoundError:
+                return claim(tag)
+            if age < CLAIM_STALE:
+                return False
+            log(f"taking over stale claim {tag} ({age / 60:.0f} min old)")
+            path.unlink(missing_ok=True)
+            return claim(tag)
+        os.write(fd, f"{socket.gethostname()} {time.strftime('%Y-%m-%d %H:%M:%S')}\n".encode())
+        os.close(fd)
+        return True
+
+    done = finished()
     log(f"E3-D {args.run_id}: {len(args.only)} versions x {len(args.seeds)} seeds x {args.steps} steps on "
         f"{run_e3.device_name(device)}; {manifest['parameters']} parameters; {len(done)} runs already done")
     for seed in args.seeds:
         for version in args.only:
-            if (version, seed) in done:
-                continue
-            ema, rec = train_one(version, seed, x_train, x_eval, device, args.steps, log)
             tag = f"{version.replace('/', '-')}_seed{seed}"
+            if (version, seed) in finished() or not claim(tag):
+                continue
+            if (version, seed) in finished():  # finished by another job between the two checks
+                continue
+            log(f"START {version} seed {seed} on {socket.gethostname()}")
+            try:
+                ema, rec = train_one(version, seed, x_train, x_eval, device, args.steps, log)
+            except BaseException:
+                (claims / tag).unlink(missing_ok=True)
+                raise
             trace = rec.pop("trace")
             np.savez_compressed(out / "traces" / f"{tag}.npz", **{k: np.asarray(v, dtype=np.float64)
                                                                   for k, v in trace.items()})
@@ -304,7 +343,7 @@ def main(argv=None):
                 f.write(json.dumps(rec, default=str) + "\n")
             log(f"DONE {version} seed {seed}: FID {rec['fid']} failure {rec['failure']} "
                 f"({rec['train_seconds']:.0f}s train, {rec['sample_seconds']:.0f}s sampling)")
-    if args.pilot:
+    if args.pilot and runs_path.exists():
         r = json.loads(runs_path.read_text().splitlines()[-1])
         per_step = r["train_seconds"] / max(1, r["steps_completed"])
         est = per_step * CONFIG["steps"] * len(VERSIONS) * len(CONFIG["seeds"]) / 3600
