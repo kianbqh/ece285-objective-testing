@@ -3,6 +3,8 @@
 #   launch-scipy-ml.sh -W ECE285_FA26_002 -c 4 -m 8 -B -- /bin/bash "$HOME/private/ECE 285/ece285-objective-testing/phase2/followup/dsmlp_followup.sh" [run-id] [e3-run-id]
 # Needs the E1 results (phase2/results/e1/*/e1.jsonl, phase2/results/e1_sweep/sweep_01) and a finished E3 run.
 set -u
+# DSMLP pods report the host's cores (e.g. 256), not the pod's CPU limit; pin the thread count to it.
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}
 RUN_ID=${1:-followup_01}
 E3_RUN=${2:-e3_cpu_01}
 cd "$(dirname "$0")/../.." || exit 1
