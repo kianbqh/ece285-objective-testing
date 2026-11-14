@@ -176,6 +176,13 @@ def evaluate(model, x_all: torch.Tensor, device: torch.device, batch: int = 500)
 # Training
 
 
+def decode_latent(model, z: torch.Tensor) -> torch.Tensor:
+    """Decoder logits for latent codes z, for either catalog implementation."""
+    if isinstance(model, vae.MLPVAE):
+        return model.decoder(z)
+    return model.image_decoder(model.latent_projection(z).reshape(z.shape[0], 16, 7, 7))
+
+
 def build(seed: int, version: str, device: torch.device):
     torch.manual_seed(seed)  # the only use of the global generator: initial parameters
     model = vae.build_model(CONFIG["implementation"]).to(device=device, dtype=torch.float32)
@@ -236,7 +243,7 @@ def train_one(version, seed, x_train, val_trend, device, steps, out, log=print):
     import numpy as np
     np.savez_compressed(out / "traces" / f"{version}_seed{seed}.npz",
                         **{k: np.asarray(v, dtype=np.float64) for k, v in trace.items()})
-    return model, {"version": version, "seed": seed, "case": case, "train_beta": beta, "steps": steps,
+    return model, {"version": version, "seed": seed, "implementation": CONFIG["implementation"], "case": case, "train_beta": beta, "steps": steps,
                    "steps_completed": len(trace["loss"]), "history": history,
                    "diverged_at_step": diverged_at, "train_seconds": train_seconds,
                    "init_parameter_sha256": init_digest}
@@ -261,7 +268,7 @@ def save_images(model, version, seed, x_test, device, out):
     z = torch.randn(CONFIG["prior_samples"], vae.LATENT_DIM, generator=g)
     x = x_test[ids].to(device)
     recon = torch.sigmoid(model(x, torch.zeros(len(x), vae.LATENT_DIM, device=device))["logits"]).cpu()
-    prior = torch.sigmoid(model.decoder(z.to(device))).cpu()
+    prior = torch.sigmoid(decode_latent(model, z.to(device))).cpu()
     save_image(torch.cat([x.cpu(), recon]), out / "images" / f"recon_{version}_seed{seed}.png",
                nrow=CONFIG["display_test_images"] // 2)
     save_image(prior, out / "images" / f"prior_{version}_seed{seed}.png", nrow=8)
@@ -284,6 +291,8 @@ def git_state():
 
 def run(args) -> pathlib.Path:
     device = select_device(args.device)
+    CONFIG["implementation"] = args.implementation
+    CONFIG["model"] = {"a": "MLPVAE A", "b": "ConvVAE B"}[args.implementation]
     out = args.out_root / args.run_id
     out.mkdir(parents=True, exist_ok=False)
     (out / "checkpoints").mkdir()
@@ -358,6 +367,8 @@ def parse_args(argv=None):
     p.add_argument("--seeds", type=int, nargs="+", default=CONFIG["seeds"])
     p.add_argument("--versions", nargs="+", default=list(VERSIONS),
                    help=f"any of {', '.join(VERSIONS)}, or {SWEEP_PREFIX}<beta> for a correct-loss arm")
+    p.add_argument("--implementation", choices=["a", "b"], default=CONFIG["implementation"],
+                   help="catalog VAE: a = MLP (default, the midterm's E3), b = conv")
     p.add_argument("--beta-sweep", action="store_true",
                    help=f"also train the correct loss at beta in {CONFIG['beta_sweep']}")
     p.add_argument("--data-root", type=pathlib.Path, default=PILOT / "data")

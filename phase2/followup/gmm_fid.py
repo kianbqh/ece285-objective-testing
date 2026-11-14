@@ -151,17 +151,19 @@ def decode(model, z: np.ndarray) -> torch.Tensor | None:
     zt = torch.from_numpy(z).float()
     if not torch.isfinite(zt).all():
         return None
-    out = torch.cat([torch.sigmoid(model.decoder(zt[i:i + 2000])) for i in range(0, len(zt), 2000)])
+    out = torch.cat([torch.sigmoid(run_e3.decode_latent(model, zt[i:i + 2000])) for i in range(0, len(zt), 2000)])
     return out if torch.isfinite(out).all() else None
 
 
 @torch.no_grad()
 def codes(model, x) -> np.ndarray:
-    return torch.cat([model.encoder(x[i:i + 2000])[0] for i in range(0, len(x), 2000)]).double().numpy()
+    zero = torch.zeros(1, vae.LATENT_DIM)
+    return torch.cat([model(x[i:i + 2000], zero.expand(len(x[i:i + 2000]), -1))["mu"]
+                      for i in range(0, len(x), 2000)]).double().numpy()
 
 
-def evaluate_model(state, x_fit, clf, real_stats) -> dict:
-    model = vae.build_model("a")
+def evaluate_model(state, x_fit, clf, real_stats, implementation="a") -> dict:
+    model = vae.build_model(implementation)
     model.load_state_dict(state)
     model.eval()
     n = SETTINGS["samples"]
@@ -245,7 +247,7 @@ def main(argv=None):
     for r in runs:
         v, s = r["version"], r["seed"]
         state = torch.load(args.e3_run / "checkpoints" / f"{v}_seed{s}.pt", map_location="cpu")["state_dict"]
-        res, imgs, gmm_imgs = evaluate_model(state, x_fit, clf, real)
+        res, imgs, gmm_imgs = evaluate_model(state, x_fit, clf, real, r.get("implementation", "a"))
         if v in BUG_ORDER:
             save_grid(imgs, out / "a5_images" / f"prior_{v}_seed{s}.png")
             save_grid(gmm_imgs, out / "a5_images" / f"gmm_{v}_seed{s}.png")

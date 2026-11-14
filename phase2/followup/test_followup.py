@@ -98,3 +98,14 @@ def test_ablation_on_fabricated_rows(tmp_path):
     # Without M, target_bias is the one bug nothing else catches (Proposition 2).
     assert out["minimal_without_m"]["covered"] == 7
     assert out["minimal_without_m"]["missed"] == ["ddpm target_bias"]
+
+
+def test_real_bug_replay_flags_bugs_and_passes_the_control():
+    import realbugs
+    ds = synthetic("vae")
+    p = lambda: common.probe("vae", "a", "canonical", 5, ds)
+    control = realbugs.checks(p(), "examples_issue298")
+    assert control["m_reference"] == "pass" and control["c1"] == "pass"
+    bug = realbugs.checks(p(), "examples_issue290")
+    assert bug["m_reference"] == "fail" and bug["c1"] == "fail"
+    assert bug["b_K"] / bug["a_R"] == pytest.approx(784 / common.vae.LATENT_DIM, rel=1e-6)
