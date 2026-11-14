@@ -7,7 +7,7 @@ RUN_ID=${1:-e3_main_01}
 cd "$(dirname "$0")/../.." || exit 1
 LOG="$RUN_ID.log"
 echo "=== batch start $(date) on $(hostname)" >> "$LOG"
-/opt/conda/bin/python phase2/e3/run_e3.py --run-id "$RUN_ID" >> "$LOG" 2>&1
+/opt/conda/bin/python phase2/e3/run_e3.py --run-id "$RUN_ID" --beta-sweep >> "$LOG" 2>&1
 status=$?
 if [ $status -eq 0 ]; then
   /opt/conda/bin/python phase2/e3/summarize_e3.py "phase2/results/e3/$RUN_ID" >> "$LOG" 2>&1

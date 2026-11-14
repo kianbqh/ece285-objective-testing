@@ -1,18 +1,23 @@
-"""E3 (behavior): paired training of the correct beta-VAE objective and the KL-omitted error.
+"""E3 (behavior): paired training of the correct beta-VAE objective and the four catalog errors.
 
-Mid-term report, Section "Behavior experiment (E3)". MLPVAE A from pilot-week1, MNIST training data
-split into 55,000 train / 5,000 validation images by split seed 285; the official test set is used once,
-after training. Two versions: the declared objective R + 0.7K ("canonical") and R alone ("kl_omitted").
-Seeds 17/29/43 are paired: both versions of a seed share initial parameters, minibatch order and
+Mid-term report, Section "Behavior experiment (E3)", widened from the KL-omitted error to every VAE error
+in the catalog. MLPVAE A from pilot-week1, MNIST training data split into 55,000 train / 5,000 validation
+images by split seed 285; the official test set is used once, after training. Versions: the declared
+objective R + 0.7K ("canonical") and the errors beta_all, kl_omitted, kl_sign and detach_recon.
+Seeds 17/29/43 are paired: every version of a seed shares initial parameters, minibatch order and
 reparameterization noise. float32, Adam lr 1e-3, batch 64, 5,000 steps, no early stopping; the final step
-is compared.
+is compared. A non-finite loss stops that run and is kept as a result.
+
+--beta-sweep adds correct-objective arms R + beta*K ("sweep_b<beta>") so each error can be placed on the
+rate-distortion curve of the correct loss. Every step's own training loss and minibatch R and K are saved
+in traces/, which summarize_e3.py uses for the loss-curve monitors.
 
 One evaluator, written here from the declared objective, scores every model: pixel-summed Bernoulli NLL R
 (three fixed posterior draws), analytic KL K, R + K, R + 0.7K, active units, and the mean and spread of the
 codes against N(0, I). Training losses of the two versions are never compared directly.
 
     python phase2/e3/run_e3.py --run-id e3_check_01 --steps 100 --seeds 17 --versions canonical
-    python phase2/e3/run_e3.py --run-id e3_main_01
+    python phase2/e3/run_e3.py --run-id e3_main_01 --beta-sweep
 """
 from __future__ import annotations
 
@@ -36,13 +41,29 @@ from torch.nn import functional as F  # noqa: E402
 import vae_models as vae  # noqa: E402
 
 CONFIG = {
-    "model": "MLPVAE A", "implementation": "a", "beta": 0.7, "versions": ["canonical", "kl_omitted"],
+    "model": "MLPVAE A", "implementation": "a", "beta": 0.7,
+    "versions": ["canonical", "beta_all", "kl_omitted", "kl_sign", "detach_recon"],
+    "beta_sweep": [0.0, 0.1, 0.3, 1.0, 2.0, 4.0],
     "seeds": [17, 29, 43], "split_seed": 285, "train_size": 55000, "val_size": 5000, "batch_size": 64,
     "lr": 1e-3, "steps": 5000, "eval_every": 500, "trend_val_images": 512, "posterior_draws": 3,
     "eval_noise_seed": 2026, "noise_seed_offset": 100000, "active_unit_threshold": 1e-2,
     "display_test_images": 32, "prior_samples": 64, "display_seed": 4040, "dtype": "float32",
 }
 VERSIONS = tuple(CONFIG["versions"])
+SWEEP_PREFIX = "sweep_b"
+
+
+def sweep_name(beta: float) -> str:
+    return f"{SWEEP_PREFIX}{beta:g}"
+
+
+def arm(version: str):
+    """(loss case, training beta) of a version. Sweep arms train the correct loss at another beta."""
+    if version.startswith(SWEEP_PREFIX):
+        return "canonical", float(version[len(SWEEP_PREFIX):])
+    if version not in VERSIONS:
+        raise ValueError(f"unknown version {version!r}")
+    return version, CONFIG["beta"]
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -158,7 +179,7 @@ def evaluate(model, x_all: torch.Tensor, device: torch.device, batch: int = 500)
 def build(seed: int, version: str, device: torch.device):
     torch.manual_seed(seed)  # the only use of the global generator: initial parameters
     model = vae.build_model(CONFIG["implementation"]).to(device=device, dtype=torch.float32)
-    vae.configure_case(model, version)
+    vae.configure_case(model, arm(version)[0])
     model.train()
     return model
 
@@ -175,7 +196,9 @@ def train_one(version, seed, x_train, val_trend, device, steps, out, log=print):
     opt = torch.optim.Adam(model.parameters(), lr=CONFIG["lr"])
     order_gen, noise_gen = streams(seed)
     n, bs = len(x_train), CONFIG["batch_size"]
+    case, beta = arm(version)
     history, diverged_at = [], None
+    trace = {"loss": [], "R": [], "K": []}
     sync(device)
     start = time.perf_counter()
     for step in range(1, steps + 1):
@@ -183,10 +206,16 @@ def train_one(version, seed, x_train, val_trend, device, steps, out, log=print):
         noise = torch.randn(bs, vae.LATENT_DIM, generator=noise_gen).to(device)
         x = x_train[idx].to(device)
         opt.zero_grad(set_to_none=True)
-        loss = vae.candidate_loss(model, x, noise, version, beta=CONFIG["beta"])["loss"]
+        result = vae.candidate_loss(model, x, noise, case, beta=beta)
+        loss = result["loss"]
         loss.backward()
         opt.step()
         own = float(loss.detach())
+        with torch.no_grad():  # minibatch terms of the declared objective, before this step's update
+            o = result["outputs"]
+            trace["R"].append(float(bernoulli_nll(o["logits"], x).mean()))
+            trace["K"].append(float(0.5 * (o["mu"].square() + o["logvar"].exp() - 1 - o["logvar"]).sum(1).mean()))
+        trace["loss"].append(own)
         if not math.isfinite(own):
             diverged_at = step  # kept as a result; the run stops here and is not replaced
         if diverged_at or step % CONFIG["eval_every"] == 0 or step == steps:
@@ -194,7 +223,7 @@ def train_one(version, seed, x_train, val_trend, device, steps, out, log=print):
             m.update({"step": step, "train_loss_own_objective": own,
                       "elapsed_seconds": time.perf_counter() - start})
             history.append(m)
-            log(f"{version:11s} seed {seed} step {step:5d}  R {m['R']:8.2f}  K {m['K']:8.2f}  "
+            log(f"{version:12s} seed {seed} step {step:5d}  R {m['R']:8.2f}  K {m['K']:8.2f}  "
                 f"R+0.7K {m['declared_objective']:8.2f}  AU {m['active_units']}  "
                 f"agg-KL {m['aggregate_gauss_kl_to_prior']:8.2f}  {m['elapsed_seconds']:6.1f}s")
             if diverged_at:
@@ -204,7 +233,11 @@ def train_one(version, seed, x_train, val_trend, device, steps, out, log=print):
     torch.save({"state_dict": model.state_dict(), "optimizer": opt.state_dict(), "version": version,
                 "seed": seed, "steps": steps, "init_parameter_sha256": init_digest},
                out / "checkpoints" / f"{version}_seed{seed}.pt")
-    return model, {"version": version, "seed": seed, "steps": steps, "history": history,
+    import numpy as np
+    np.savez_compressed(out / "traces" / f"{version}_seed{seed}.npz",
+                        **{k: np.asarray(v, dtype=np.float64) for k, v in trace.items()})
+    return model, {"version": version, "seed": seed, "case": case, "train_beta": beta, "steps": steps,
+                   "steps_completed": len(trace["loss"]), "history": history,
                    "diverged_at_step": diverged_at, "train_seconds": train_seconds,
                    "init_parameter_sha256": init_digest}
 
@@ -255,6 +288,11 @@ def run(args) -> pathlib.Path:
     out.mkdir(parents=True, exist_ok=False)
     (out / "checkpoints").mkdir()
     (out / "images").mkdir()
+    (out / "traces").mkdir()
+    if args.beta_sweep:
+        args.versions = list(args.versions) + [sweep_name(b) for b in CONFIG["beta_sweep"]]
+    for v in args.versions:
+        arm(v)  # validate before any training
     log_file = (out / "train.log").open("a", encoding="utf-8")
 
     def log(msg):
@@ -291,6 +329,7 @@ def run(args) -> pathlib.Path:
             record["final_val"] = evaluate(model, x_val, device)
             record["final_test"] = evaluate(model, x_test, device)
             record["display_test_ids"] = save_images(model, version, seed, x_test, device, out)
+            record["final_parameters_finite"] = all(bool(torch.isfinite(q).all()) for q in model.parameters())
             runs.append(record)
             (out / "e3_runs.json").write_text(json.dumps(runs, indent=2), encoding="utf-8")
             t = record["final_test"]
@@ -317,7 +356,10 @@ def parse_args(argv=None):
     p.add_argument("--device", default="auto", help="auto, cpu, cuda, cuda:1, ...")
     p.add_argument("--steps", type=int, default=CONFIG["steps"])
     p.add_argument("--seeds", type=int, nargs="+", default=CONFIG["seeds"])
-    p.add_argument("--versions", nargs="+", choices=VERSIONS, default=list(VERSIONS))
+    p.add_argument("--versions", nargs="+", default=list(VERSIONS),
+                   help=f"any of {', '.join(VERSIONS)}, or {SWEEP_PREFIX}<beta> for a correct-loss arm")
+    p.add_argument("--beta-sweep", action="store_true",
+                   help=f"also train the correct loss at beta in {CONFIG['beta_sweep']}")
     p.add_argument("--data-root", type=pathlib.Path, default=PILOT / "data")
     p.add_argument("--out-root", type=pathlib.Path, default=ROOT / "phase2" / "results" / "e3")
     return p.parse_args(argv)
