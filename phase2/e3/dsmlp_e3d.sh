@@ -11,4 +11,5 @@ echo "=== start $(date) on $(hostname), commit $(git rev-parse --short HEAD)" >>
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader >> "$LOG" 2>&1
 [ -d "phase2/results/e3d/${RUN_ID}_pilot" ] || $PY phase2/e3/ddpm_behavior.py --run-id "${RUN_ID}_pilot" --pilot >> "$LOG" 2>&1
 $PY phase2/e3/ddpm_behavior.py --run-id "$RUN_ID" >> "$LOG" 2>&1
+$PY phase2/e3/summarize_e3d.py "phase2/results/e3d/$RUN_ID" >> "$LOG" 2>&1
 echo "=== end $(date) exit $?" >> "$LOG"
