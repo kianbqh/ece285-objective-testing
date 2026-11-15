@@ -128,10 +128,16 @@ def main(run):
 def plot(run, by, traces, versions, seeds):
     plt = summarize_e3.style()
     colors = plt.cm.tab10(np.linspace(0, 1, 10))
+    # Runs stopped by a non-finite loss within the first 100 steps would set the y-range by themselves (about
+    # 1e17), so they are left out and named in a note under the plot.
+    stopped = sorted({v for (v, s), r in by.items() if r.get("failure") and r.get("steps_completed", 0) < 100},
+                     key=versions.index)
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.4), gridspec_kw={"wspace": 0.35})
     for ax, (key, title) in zip(axes, [("own_loss", "(a) own training loss"),
                                        ("declared_loss", "(b) declared eps-MSE on the same minibatch")]):
         for c, v in zip(colors, versions):
+            if v in stopped:
+                continue
             for i, s in enumerate(seeds):
                 tr = traces.get((v, s))
                 if tr is None or not len(tr[key]):
@@ -143,6 +149,10 @@ def plot(run, by, traces, versions, seeds):
         ax.set_title(title, loc="left")
         summarize_e3.clean(ax)
     axes[1].legend(frameon=False, fontsize=5.5, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    if stopped:
+        steps_ = sorted({by[(v, s)]["failure"]["step"] for v in stopped for s in seeds if (v, s) in by})
+        fig.text(0.1, -0.08, "Not shown: " + ", ".join(LABEL.get(v, v) for v in stopped)
+                 + f" (non-finite loss at step {', '.join(map(str, steps_))} on every seed).", fontsize=6)
     fig.savefig(run / "e3d_curves.png", bbox_inches="tight", dpi=200)
     fig.savefig(run / "e3d_curves.pdf", bbox_inches="tight")
     plt.close(fig)
