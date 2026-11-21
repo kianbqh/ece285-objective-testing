@@ -1,0 +1,19 @@
+{
+  "family": "vae",
+  "implementation": "A",
+  "steps": [
+    0,
+    100,
+    1000,
+    5000
+  ],
+  "saved": {
+    "step_0": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/vae_A_step_0.pt",
+    "step_100": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/vae_A_step_100.pt",
+    "step_1000": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/vae_A_step_1000.pt",
+    "step_5000": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/vae_A_step_5000.pt"
+  },
+  "seconds": 27.24002500809729,
+  "loss_first20_mean": 515.3831436157227,
+  "loss_last100_mean": 120.94031593322754
+}

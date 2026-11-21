@@ -1,0 +1,7 @@
+classifier epoch 1: validation accuracy 0.9764
+classifier epoch 2: validation accuracy 0.9814
+E3-D e3d_01_pilot: 1 versions x 1 seeds x 500 steps on NVIDIA GeForce GTX 1080 Ti; 940577 parameters; 0 runs already done
+START canonical seed 17 on yul235-2098327
+canonical          seed 17 step    500 own 0.04903 declared 0.0490 val(EMA) 0.2883 18s
+DONE canonical seed 17: FID 936.6490766057339 failure None (18s train, 7s sampling)
+PILOT: 36.4 ms/step; full grid (9 x 3 x 10000 steps) about 2.7 h of training plus sampling

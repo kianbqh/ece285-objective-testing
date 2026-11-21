@@ -1,0 +1,5252 @@
+{
+  "experiment": "a4_diagnosis",
+  "finished_utc": "2026-11-14T03:40:01Z",
+  "git": {
+    "commit": "c0cca13a4c080a9992a24ecacfced9654f82e638",
+    "branch": "exp/final-experiments",
+    "dirty": false
+  },
+  "torch": "2.2.1+cu121",
+  "seed_base": 70000,
+  "fit_tol": 1e-06,
+  "coef_tol": 0.0001,
+  "confusion": {
+    "vae": {
+      "correct": {
+        "correct": 80,
+        "beta_all": 0,
+        "kl_omitted": 0,
+        "kl_sign": 0,
+        "detach_recon": 0
+      },
+      "beta_all": {
+        "correct": 0,
+        "beta_all": 20,
+        "kl_omitted": 0,
+        "kl_sign": 0,
+        "detach_recon": 0
+      },
+      "kl_omitted": {
+        "correct": 0,
+        "beta_all": 0,
+        "kl_omitted": 20,
+        "kl_sign": 0,
+        "detach_recon": 0
+      },
+      "kl_sign": {
+        "correct": 0,
+        "beta_all": 0,
+        "kl_omitted": 0,
+        "kl_sign": 20,
+        "detach_recon": 0
+      },
+      "detach_recon": {
+        "correct": 0,
+        "beta_all": 0,
+        "kl_omitted": 0,
+        "kl_sign": 0,
+        "detach_recon": 20
+      }
+    },
+    "ddpm": {
+      "correct": {
+        "correct": 80,
+        "target_x0": 0,
+        "reduction_sum": 0,
+        "target_bias": 0,
+        "detach_pred": 0
+      },
+      "target_x0": {
+        "correct": 0,
+        "target_x0": 20,
+        "reduction_sum": 0,
+        "target_bias": 0,
+        "detach_pred": 0
+      },
+      "reduction_sum": {
+        "correct": 0,
+        "target_x0": 0,
+        "reduction_sum": 20,
+        "target_bias": 0,
+        "detach_pred": 0
+      },
+      "target_bias": {
+        "correct": 0,
+        "target_x0": 0,
+        "reduction_sum": 0,
+        "target_bias": 20,
+        "detach_pred": 0
+      },
+      "detach_pred": {
+        "correct": 0,
+        "target_x0": 0,
+        "reduction_sum": 0,
+        "target_bias": 0,
+        "detach_pred": 20
+      }
+    }
+  },
+  "rows": [
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.999999999999999,
+        "b_K": 0.7000000000000015
+      },
+      "fit_residual": 1.0290350401317194e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.7000000000000005
+      },
+      "fit_residual": 3.0128870911860546e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999988
+      },
+      "fit_residual": 1.9660358993367612e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.7000000000000017
+      },
+      "fit_residual": 6.998706266594539e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.7000000000000014
+      },
+      "fit_residual": 4.965394772813019e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.6999999999999996
+      },
+      "fit_residual": 2.795542158196513e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.6999999999999998
+      },
+      "fit_residual": 9.232312730543108e-16,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.6999999999999961
+      },
+      "fit_residual": 3.493094028538627e-16,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999999,
+        "b_K": 0.6999999999999987
+      },
+      "fit_residual": 2.6518485824469013e-16,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.7000000000000012
+      },
+      "fit_residual": 2.4655425833712953e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.999999999999999,
+        "b_K": 0.7000000000000015
+      },
+      "fit_residual": 1.0290350401317194e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.7000000000000005
+      },
+      "fit_residual": 3.0128870911860546e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999988
+      },
+      "fit_residual": 1.9660358993367612e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.7000000000000017
+      },
+      "fit_residual": 6.998706266594539e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.7000000000000014
+      },
+      "fit_residual": 4.965394772813019e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.6999999999999996
+      },
+      "fit_residual": 2.795542158196513e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.6999999999999998
+      },
+      "fit_residual": 9.232312730543108e-16,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.6999999999999961
+      },
+      "fit_residual": 3.493094028538627e-16,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999999,
+        "b_K": 0.6999999999999987
+      },
+      "fit_residual": 2.6518485824469013e-16,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.7000000000000012
+      },
+      "fit_residual": 2.4655425833712953e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.999999999999999,
+        "b_K": 0.7000000000000014
+      },
+      "fit_residual": 1.0282529526733947e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.7000000000000004
+      },
+      "fit_residual": 3.013754728267309e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999988
+      },
+      "fit_residual": 1.9657490917736102e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.7000000000000018
+      },
+      "fit_residual": 7.003903608309236e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.7000000000000014
+      },
+      "fit_residual": 4.958984682859198e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": 0.6999999999999997
+      },
+      "fit_residual": 2.79589193348327e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7
+      },
+      "fit_residual": 9.24149945079115e-16,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.6999999999999961
+      },
+      "fit_residual": 3.5109643025318794e-16,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999999,
+        "b_K": 0.6999999999999986
+      },
+      "fit_residual": 2.6521765720651113e-16,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.7000000000000012
+      },
+      "fit_residual": 2.4728594395917047e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": NaN
+      },
+      "fit_residual": 6.874979555808137e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": NaN
+      },
+      "fit_residual": 9.079688580862353e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": NaN
+      },
+      "fit_residual": 1.7988796558582366e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": NaN
+      },
+      "fit_residual": 2.8634502754508874e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": NaN
+      },
+      "fit_residual": 1.7984541459604187e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": NaN
+      },
+      "fit_residual": 4.668723958625737e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000013,
+        "b_K": NaN
+      },
+      "fit_residual": 1.3492059663764915e-15,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": NaN
+      },
+      "fit_residual": 2.771700459241501e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": NaN
+      },
+      "fit_residual": 9.148000180659036e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": NaN
+      },
+      "fit_residual": 6.813545547684898e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.699999999999999,
+        "b_K": 0.699999999999999
+      },
+      "fit_residual": 1.4807238544255217e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70000,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.6999999999999997,
+        "b_K": 0.6999999999999988
+      },
+      "fit_residual": 6.015980995853443e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70001,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.6999999999999996,
+        "b_K": 0.6999999999999986
+      },
+      "fit_residual": 6.520948036324635e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70002,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000004,
+        "b_K": 0.7000000000000045
+      },
+      "fit_residual": 8.281405292888448e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70003,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000004,
+        "b_K": 0.6999999999999982
+      },
+      "fit_residual": 8.910563091097525e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70004,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.6999999999999991,
+        "b_K": 0.7000000000000021
+      },
+      "fit_residual": 1.2921810101135217e-15,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70005,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000011,
+        "b_K": 0.7
+      },
+      "fit_residual": 1.6787727294319377e-15,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70006,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000014,
+        "b_K": 0.6999999999999965
+      },
+      "fit_residual": 2.089793817695295e-15,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70007,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000013,
+        "b_K": 0.6999999999999963
+      },
+      "fit_residual": 2.053751871599739e-15,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70008,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000001,
+        "b_K": 0.6999999999999994
+      },
+      "fit_residual": 5.5657831054167575e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 70009,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.999999999999999,
+        "b_K": 1.047784880641547e-15
+      },
+      "fit_residual": 1.0319230270313536e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70000,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 1.0805622698301655e-15
+      },
+      "fit_residual": 4.870773124698619e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70001,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999999,
+        "b_K": 1.170517226431536e-16
+      },
+      "fit_residual": 2.5211527416678347e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70002,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 8.109119848401264e-17
+      },
+      "fit_residual": 4.851387649369115e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70003,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": -8.849604663255081e-16
+      },
+      "fit_residual": 2.9911563505079916e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70004,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": -1.0766188909820211e-15
+      },
+      "fit_residual": 1.831051618557814e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70005,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.000000000000001,
+        "b_K": 8.745444245301795e-16
+      },
+      "fit_residual": 1.141339012215017e-15,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70006,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": -2.250100136170247e-16
+      },
+      "fit_residual": 2.8881464759972252e-16,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70007,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": -2.947797322512221e-16
+      },
+      "fit_residual": 4.730634940480965e-16,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70008,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 9.929393986343603e-16
+      },
+      "fit_residual": 2.411045640243872e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 70009,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999989,
+        "b_K": -0.6999999999999986
+      },
+      "fit_residual": 1.125183389439124e-15,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70000,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": -0.6999999999999985
+      },
+      "fit_residual": 7.018531390408718e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70001,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": -0.6999999999999986
+      },
+      "fit_residual": 3.008168898850324e-16,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70002,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": -0.7000000000000014
+      },
+      "fit_residual": 1.880351655206758e-16,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70003,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": -0.7000000000000024
+      },
+      "fit_residual": 4.862146767047329e-16,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70004,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": -0.7000000000000014
+      },
+      "fit_residual": 1.8689963683032393e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70005,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.000000000000001,
+        "b_K": -0.6999999999999982
+      },
+      "fit_residual": 1.139998365983102e-15,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70006,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": -0.6999999999999971
+      },
+      "fit_residual": 3.103782966358581e-16,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70007,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": -0.6999999999999996
+      },
+      "fit_residual": 4.778972398843495e-16,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70008,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": -0.6999999999999984
+      },
+      "fit_residual": 3.0995993799850125e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 70009,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -7.31536168009673e-18,
+        "b_K": 0.7000000000000005
+      },
+      "fit_residual": 9.038082719894726e-16,
+      "k_identified": true,
+      "condition": 1.1419857703367513,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70000,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -2.350581400544193e-19,
+        "b_K": 0.6999999999999994
+      },
+      "fit_residual": 8.357267905256044e-16,
+      "k_identified": true,
+      "condition": 1.1107805776312905,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70001,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -1.3196361064617094e-18,
+        "b_K": 0.6999999999999986
+      },
+      "fit_residual": 1.906904677557421e-15,
+      "k_identified": true,
+      "condition": 1.047957807680044,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70002,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -2.051414247363415e-18,
+        "b_K": 0.700000000000002
+      },
+      "fit_residual": 2.8446963711887307e-15,
+      "k_identified": true,
+      "condition": 1.065967123778016,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70003,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 3.041101258850543e-18,
+        "b_K": 0.7000000000000018
+      },
+      "fit_residual": 2.724633626610533e-15,
+      "k_identified": true,
+      "condition": 1.0534633375329263,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70004,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -5.383094454910106e-18,
+        "b_K": 0.7000000000000005
+      },
+      "fit_residual": 8.396211540639105e-16,
+      "k_identified": true,
+      "condition": 1.1180852110945634,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70005,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -9.518332874729859e-19,
+        "b_K": 0.6999999999999993
+      },
+      "fit_residual": 9.996271625938823e-16,
+      "k_identified": true,
+      "condition": 1.0427522857763656,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70006,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 3.9322138302004315e-17,
+        "b_K": 0.6999999999999968
+      },
+      "fit_residual": 4.423067041030119e-15,
+      "k_identified": true,
+      "condition": 1.195064143848161,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70007,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 9.793346586419339e-18,
+        "b_K": 0.6999999999999992
+      },
+      "fit_residual": 1.1384059684506908e-15,
+      "k_identified": true,
+      "condition": 1.238256759221717,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70008,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 5.0998428281169e-20,
+        "b_K": 0.6999999999999997
+      },
+      "fit_residual": 3.9339328487896134e-16,
+      "k_identified": true,
+      "condition": 1.0114201773498734,
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 70009,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000004
+      },
+      "fit_residual": 3.788539812190113e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.6999999999999852
+      },
+      "fit_residual": 6.094999354046612e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7000000000000021
+      },
+      "fit_residual": 8.826673876173357e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.6999999999999946
+      },
+      "fit_residual": 8.525279937381391e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000011
+      },
+      "fit_residual": 4.0441367798402516e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999983
+      },
+      "fit_residual": 1.5544240674165204e-17,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999956
+      },
+      "fit_residual": 1.6826667822359584e-17,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7000000000000013
+      },
+      "fit_residual": 8.57749457475895e-16,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.6999999999999936
+      },
+      "fit_residual": 3.5189869681036764e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.6999999999999951
+      },
+      "fit_residual": 1.7428765826878437e-16,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000004
+      },
+      "fit_residual": 3.788539812190113e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.6999999999999852
+      },
+      "fit_residual": 6.094999354046612e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7000000000000021
+      },
+      "fit_residual": 8.826673876173357e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.6999999999999946
+      },
+      "fit_residual": 8.525279937381391e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000011
+      },
+      "fit_residual": 4.0441367798402516e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999983
+      },
+      "fit_residual": 1.5544240674165204e-17,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999956
+      },
+      "fit_residual": 1.6826667822359584e-17,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7000000000000013
+      },
+      "fit_residual": 8.57749457475895e-16,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.6999999999999936
+      },
+      "fit_residual": 3.5189869681036764e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.6999999999999951
+      },
+      "fit_residual": 1.7428765826878437e-16,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000003
+      },
+      "fit_residual": 3.788539761500186e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 0.6999999999999852
+      },
+      "fit_residual": 6.094976522069643e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.700000000000002
+      },
+      "fit_residual": 8.826664050478259e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.6999999999999944
+      },
+      "fit_residual": 8.525287832436888e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 0.7000000000000011
+      },
+      "fit_residual": 4.0441394745009925e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999984
+      },
+      "fit_residual": 1.5537268118599467e-17,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 0.6999999999999955
+      },
+      "fit_residual": 1.686212592514209e-17,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": 0.7000000000000015
+      },
+      "fit_residual": 8.577500048363727e-16,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 0.6999999999999936
+      },
+      "fit_residual": 3.5189837412387255e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": 0.699999999999995
+      },
+      "fit_residual": 1.74290944627447e-16,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": NaN
+      },
+      "fit_residual": 1.9003986571042715e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": NaN
+      },
+      "fit_residual": 6.09192527743944e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": NaN
+      },
+      "fit_residual": 1.2118769900674284e-17,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999997,
+        "b_K": NaN
+      },
+      "fit_residual": 3.4214941042042806e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": NaN
+      },
+      "fit_residual": 4.0448916339354146e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": NaN
+      },
+      "fit_residual": 1.9760156225990125e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": NaN
+      },
+      "fit_residual": 2.038231404334634e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": NaN
+      },
+      "fit_residual": 1.1137790615478008e-17,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 0.9999999999999999,
+        "b_K": NaN
+      },
+      "fit_residual": 4.320419097968752e-17,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "a_R": 1.0000000000000002,
+        "b_K": NaN
+      },
+      "fit_residual": 1.6990133983727492e-16,
+      "k_identified": false,
+      "condition": 1.0,
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000003,
+        "b_K": 0.6999999999999992
+      },
+      "fit_residual": 2.808202088395712e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70000,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000004,
+        "b_K": 0.6999999999999846
+      },
+      "fit_residual": 7.224225749472419e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70001,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000003,
+        "b_K": 0.7000000000000002
+      },
+      "fit_residual": 6.267844661681922e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70002,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000004,
+        "b_K": 0.6999999999999953
+      },
+      "fit_residual": 6.168996817196004e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70003,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000003,
+        "b_K": 0.7000000000000003
+      },
+      "fit_residual": 5.787173014749394e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70004,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7,
+        "b_K": 0.6999999999999985
+      },
+      "fit_residual": 6.383730462780202e-17,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70005,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7,
+        "b_K": 0.699999999999996
+      },
+      "fit_residual": 1.5410178738091622e-16,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70006,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.7000000000000006,
+        "b_K": 0.7000000000000007
+      },
+      "fit_residual": 1.0497706016858456e-15,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70007,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.6999999999999997,
+        "b_K": 0.6999999999999936
+      },
+      "fit_residual": 1.91114387612002e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70008,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "beta_all",
+      "coefficients": {
+        "a_R": 0.6999999999999997,
+        "b_K": 0.6999999999999947
+      },
+      "fit_residual": 2.5555054437129786e-16,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 70009,
+      "truth": "beta_all",
+      "diagnosis": "reconstruction weight 0.7 (declared 1)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 2.1903680155381188e-15
+      },
+      "fit_residual": 3.7885669762756897e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70000,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 5.319982075574684e-16
+      },
+      "fit_residual": 6.091941493690259e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70001,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": 1.6737625159398997e-15
+      },
+      "fit_residual": 4.417069289094949e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70002,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": -6.612083623950817e-16
+      },
+      "fit_residual": 5.10025558853259e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70003,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": 2.004554794718922e-15
+      },
+      "fit_residual": 6.055163971434545e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70004,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": -5.41666818567391e-16
+      },
+      "fit_residual": 1.976051647825172e-16,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70005,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 2.911492398078626e-16
+      },
+      "fit_residual": 4.1105213008203533e-16,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70006,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.000000000000001,
+        "b_K": 2.2804496612956104e-15
+      },
+      "fit_residual": 1.101545031428142e-15,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70007,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 0.9999999999999996,
+        "b_K": 1.1153589914173332e-16
+      },
+      "fit_residual": 3.517482473766271e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70008,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_omitted",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": 2.0209123584808816e-16
+      },
+      "fit_residual": 1.823274338899485e-17,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 70009,
+      "truth": "kl_omitted",
+      "diagnosis": "KL weight 0 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": -0.6999999999999951
+      },
+      "fit_residual": 3.788696990087907e-16,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70000,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": -0.6999999999999836
+      },
+      "fit_residual": 8.112164382936232e-16,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70001,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000007,
+        "b_K": -0.6999999999999975
+      },
+      "fit_residual": 6.620480386689815e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70002,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": -0.6999999999999964
+      },
+      "fit_residual": 5.100328337556607e-16,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70003,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000004,
+        "b_K": -0.6999999999999972
+      },
+      "fit_residual": 4.044356548652156e-16,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70004,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": -0.699999999999998
+      },
+      "fit_residual": 1.9761784616037094e-16,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70005,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999998,
+        "b_K": -0.6999999999999956
+      },
+      "fit_residual": 2.0683000096015853e-16,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70006,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0000000000000009,
+        "b_K": -0.6999999999999968
+      },
+      "fit_residual": 8.57757010594122e-16,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70007,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 0.9999999999999997,
+        "b_K": -0.6999999999999935
+      },
+      "fit_residual": 2.3831365064837755e-16,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70008,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "kl_sign",
+      "coefficients": {
+        "a_R": 1.0,
+        "b_K": -0.699999999999995
+      },
+      "fit_residual": 1.891645194781876e-17,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 70009,
+      "truth": "kl_sign",
+      "diagnosis": "KL weight -0.7 (declared 0.7)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -3.5420340756579414e-22,
+        "b_K": 0.6999999999999977
+      },
+      "fit_residual": 3.134029046807964e-15,
+      "k_identified": true,
+      "condition": 1.0003496233136189,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70000,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -8.121086433263743e-21,
+        "b_K": 0.6999999999999843
+      },
+      "fit_residual": 2.231485683178531e-14,
+      "k_identified": true,
+      "condition": 1.0004060597922277,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70001,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -1.4415572912175934e-21,
+        "b_K": 0.6999999999999995
+      },
+      "fit_residual": 6.582456900908712e-16,
+      "k_identified": true,
+      "condition": 1.000716595097389,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70002,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -2.2906070279678462e-21,
+        "b_K": 0.6999999999999956
+      },
+      "fit_residual": 6.135152311070684e-15,
+      "k_identified": true,
+      "condition": 1.0005255411998586,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70003,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 1.554289346348351e-21,
+        "b_K": 0.6999999999999991
+      },
+      "fit_residual": 1.3012677165995914e-15,
+      "k_identified": true,
+      "condition": 1.0001063901761595,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70004,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 2.470708655015775e-21,
+        "b_K": 0.6999999999999978
+      },
+      "fit_residual": 3.025646231339039e-15,
+      "k_identified": true,
+      "condition": 1.0006149578779058,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70005,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -1.6708856111659265e-21,
+        "b_K": 0.6999999999999956
+      },
+      "fit_residual": 6.2990120874422244e-15,
+      "k_identified": true,
+      "condition": 1.0003186887046878,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70006,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 0.0,
+        "b_K": 0.6999999999999991
+      },
+      "fit_residual": 1.3117413118840129e-15,
+      "k_identified": true,
+      "condition": 1.0001570000444613,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70007,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": -5.490444264063039e-21,
+        "b_K": 0.6999999999999938
+      },
+      "fit_residual": 8.781523046905184e-15,
+      "k_identified": true,
+      "condition": 1.000502527909917,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70008,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "detach_recon",
+      "coefficients": {
+        "a_R": 6.556528294865849e-22,
+        "b_K": 0.6999999999999948
+      },
+      "fit_residual": 7.282873958552218e-15,
+      "k_identified": true,
+      "condition": 1.0001656692848682,
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 70009,
+      "truth": "detach_recon",
+      "diagnosis": "reconstruction weight 0 (declared 1)"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000016,
+        "c_x0": 2.914335439641036e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.4671792221591784e-15,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 1.942890293094024e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 2.64340883700332e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -2.886579864025407e-15,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 1.1643259481511223e-15,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -0.9999999999999999,
+        "c_x0": 0.0,
+        "c_1": 3.3306690738754696e-16
+      },
+      "fit_residual": 3.996063983993935e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999989,
+        "c_x0": 5.551115123125783e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 1.0676542489334728e-15,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000007,
+        "c_x0": 2.220446049250313e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 6.668107675715972e-16,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999984,
+        "c_eps": -0.9999999999999993,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 7.958972597253684e-16,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 2.2969292006104887e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999976,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 7.819639371026138e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": -0.9999999999999998,
+        "c_x0": 6.938893903907228e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 3.6661234094085283e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000016,
+        "c_x0": 2.914335439641036e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.4671792221591784e-15,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 1.942890293094024e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 2.64340883700332e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -2.886579864025407e-15,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 1.1643259481511223e-15,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -0.9999999999999999,
+        "c_x0": 0.0,
+        "c_1": 3.3306690738754696e-16
+      },
+      "fit_residual": 3.996063983993935e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999989,
+        "c_x0": 5.551115123125783e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 1.0676542489334728e-15,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000007,
+        "c_x0": 2.220446049250313e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 6.668107675715972e-16,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999984,
+        "c_eps": -0.9999999999999993,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 7.958972597253684e-16,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 2.2969292006104887e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999976,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 7.819639371026138e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": -0.9999999999999998,
+        "c_x0": 6.938893903907228e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 3.6661234094085283e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000016,
+        "c_x0": 2.914335439641036e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.418554244350847e-15,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 1.942890293094024e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 2.365322166221912e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -2.886579864025407e-15,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 1.1608748527553787e-15,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 1.1102230246251565e-16,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 3.266025595928926e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999996,
+        "c_eps": -0.9999999999999989,
+        "c_x0": -1.6653345369377348e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 1.1161164310238087e-15,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -1.0000000000000007,
+        "c_x0": 6.938893903907228e-17,
+        "c_1": 0.0
+      },
+      "fit_residual": 6.199116481119679e-16,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999986,
+        "c_eps": -0.9999999999999993,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 8.297340841486416e-16,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0,
+        "c_x0": -1.1102230246251565e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.3135932542801355e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999976,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 7.863545171016236e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": -0.9999999999999999,
+        "c_x0": -1.3877787807814457e-17,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 3.9139250772046047e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -1.000000000000001,
+        "c_x0": 6.938893903907228e-17,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 1.075988402104662e-15,
+      "condition": 1.499728001646074,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999996,
+        "c_eps": -0.9999999999999999,
+        "c_x0": -8.326672684688674e-17,
+        "c_1": -3.3306690738754696e-16
+      },
+      "fit_residual": 3.271951329312302e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999999,
+        "c_eps": -1.0000000000000007,
+        "c_x0": -1.2212453270876722e-15,
+        "c_1": -5.551115123125783e-16
+      },
+      "fit_residual": 8.989015108428052e-16,
+      "condition": 1.3476210054447741,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.000000000000001,
+        "c_eps": -1.0000000000000004,
+        "c_x0": -2.220446049250313e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 5.424719226996078e-16,
+      "condition": 1.1882785451090572,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999992,
+        "c_eps": -0.9999999999999988,
+        "c_x0": 0.0,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 1.1939557007820003e-15,
+      "condition": 1.7980997593148937,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 5.551115123125783e-17,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 5.492231049484664e-16,
+      "condition": 2.0714343709100196,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999986,
+        "c_eps": -0.9999999999999992,
+        "c_x0": -2.220446049250313e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 8.771372841769439e-16,
+      "condition": 1.5484375693586727,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -0.9999999999999996,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 4.2801789514925794e-16,
+      "condition": 1.1908851209543512,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999982,
+        "c_eps": -0.9999999999999993,
+        "c_x0": -2.7755575615628914e-17,
+        "c_1": 0.0
+      },
+      "fit_residual": 8.124921424579959e-16,
+      "condition": 1.687303218905704,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 5.551115123125783e-17,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 4.104454823833388e-16,
+      "condition": 1.1942069338804182,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.3877787807814457e-17,
+        "c_x0": -1.0000000000000013,
+        "c_1": 6.938893903907228e-17
+      },
+      "fit_residual": 1.114789883589473e-15,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70000,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999996,
+        "c_eps": -8.326672684688674e-17,
+        "c_x0": -1.0000000000000009,
+        "c_1": 2.7755575615628914e-16
+      },
+      "fit_residual": 8.491234792667405e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70001,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": 0.0,
+        "c_x0": -1.0000000000000002,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 4.2826782130913933e-16,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70002,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.1102230246251565e-16,
+        "c_x0": -0.9999999999999998,
+        "c_1": 0.0
+      },
+      "fit_residual": 4.594748726483646e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70003,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.6653345369377348e-16,
+        "c_x0": -0.9999999999999991,
+        "c_1": 6.106226635438361e-16
+      },
+      "fit_residual": 9.363226196579749e-16,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70004,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.000000000000001,
+        "c_eps": 9.71445146547012e-17,
+        "c_x0": -1.000000000000001,
+        "c_1": -1.6653345369377348e-16
+      },
+      "fit_residual": 1.151979521730144e-15,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70005,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999986,
+        "c_eps": -1.1102230246251565e-16,
+        "c_x0": -1.0000000000000009,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 1.1495437527144716e-15,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70006,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": 5.551115123125783e-17,
+        "c_x0": -0.9999999999999998,
+        "c_1": -5.551115123125783e-17
+      },
+      "fit_residual": 2.8958186206951094e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70007,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999984,
+        "c_eps": 5.551115123125783e-17,
+        "c_x0": -1.0000000000000002,
+        "c_1": -1.3877787807814457e-16
+      },
+      "fit_residual": 9.013167633334586e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70008,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.3877787807814457e-17,
+        "c_x0": -0.9999999999999998,
+        "c_1": 2.7755575615628914e-17
+      },
+      "fit_residual": 2.229107240931989e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 70009,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.9999999999955,
+        "c_eps": -3072.0000000000027,
+        "c_x0": 8.526512829121202e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 9.358457516329468e-16,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70000,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.999999999998,
+        "c_eps": -3072.0000000000036,
+        "c_x0": -3.979039320256561e-13,
+        "c_1": -4.547473508864641e-13
+      },
+      "fit_residual": 1.077820739623097e-15,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70001,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.999999999999,
+        "c_eps": -3072.0,
+        "c_x0": -6.821210263296962e-12,
+        "c_1": -1.1368683772161603e-12
+      },
+      "fit_residual": 9.20313453105584e-16,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70002,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0,
+        "c_eps": -3072.000000000003,
+        "c_x0": 0.0,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 9.72216142762096e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70003,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000014,
+        "c_eps": -3072.0000000000005,
+        "c_x0": -4.547473508864641e-13,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 2.78524606002665e-16,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70004,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000014,
+        "c_eps": -3072.0,
+        "c_x0": 5.684341886080801e-13,
+        "c_1": -4.547473508864641e-13
+      },
+      "fit_residual": 1.9467362937091415e-16,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70005,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.9999999999986,
+        "c_eps": -3071.9999999999964,
+        "c_x0": 1.1368683772161603e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.181098560076749e-15,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70006,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000023,
+        "c_eps": -3071.9999999999973,
+        "c_x0": -4.547473508864641e-13,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 9.246335372299338e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70007,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.999999999996,
+        "c_eps": -3072.000000000002,
+        "c_x0": -1.7053025658242404e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 6.465619738618576e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70008,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000027,
+        "c_eps": -3071.999999999998,
+        "c_x0": -5.684341886080802e-14,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 6.740831939906951e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 70009,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999998,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 3.191891195797325e-16,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 4.617459956654014e-16,
+      "condition": 1.4997280016460737,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70000,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.0000000000000004,
+        "c_x0": -2.7755575615628914e-17,
+        "c_1": -0.09999999999999998
+      },
+      "fit_residual": 4.995479444178119e-16,
+      "condition": 1.734909465705141,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70001,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999993,
+        "c_eps": -0.9999999999999996,
+        "c_x0": -2.3314683517128287e-15,
+        "c_1": -0.10000000000000048
+      },
+      "fit_residual": 1.081508388389409e-15,
+      "condition": 1.3476210054447744,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70002,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -1.1102230246251565e-16,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 3.0171502448676375e-16,
+      "condition": 1.1882785451090574,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70003,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000013,
+        "c_eps": -0.9999999999999997,
+        "c_x0": 1.6653345369377348e-16,
+        "c_1": -0.10000000000000009
+      },
+      "fit_residual": 5.084359051951271e-16,
+      "condition": 1.7980997593148942,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70004,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.999999999999999,
+        "c_eps": -0.9999999999999999,
+        "c_x0": -4.163336342344337e-17,
+        "c_1": -0.09999999999999976
+      },
+      "fit_residual": 3.380622345681055e-16,
+      "condition": 2.0714343709100205,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70005,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999989,
+        "c_eps": -0.999999999999999,
+        "c_x0": 0.0,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 1.0198109277539997e-15,
+      "condition": 1.548437569358673,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70006,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.999999999999999,
+        "c_eps": -0.9999999999999991,
+        "c_x0": -1.1102230246251565e-16,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 8.990140102520277e-16,
+      "condition": 1.190885120954351,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70007,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.999999999999999,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.249000902703301e-16,
+        "c_1": -0.1000000000000002
+      },
+      "fit_residual": 5.977811220065941e-16,
+      "condition": 1.6873032189057044,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70008,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 6.938893903907228e-17,
+        "c_1": -0.09999999999999998
+      },
+      "fit_residual": 8.548605063701347e-16,
+      "condition": 1.194206933880418,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 70009,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70000,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70001,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70002,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70003,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70004,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70005,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70006,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70007,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70008,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 70009,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000033,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.3877787807814457e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 6.329048061133528e-16,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999992,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -1.0408340855860843e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 2.6066789773910215e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -3.3306690738754696e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 3.0180403011599673e-16,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -0.9999999999999989,
+        "c_x0": -3.3306690738754696e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.0964704625627645e-15,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.1102230246251565e-16,
+        "c_1": 1.0408340855860843e-16
+      },
+      "fit_residual": 4.738285091584041e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -2.7755575615628914e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 2.729043587385214e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.999999999999998,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": 0.0
+      },
+      "fit_residual": 5.519964800744331e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999989,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 5.242367558737086e-16,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999988,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 4.180683577104105e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 4.3384282957774963e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 9.168020488506853e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000033,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.3877787807814457e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 6.329048061133528e-16,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999992,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -1.0408340855860843e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 2.6066789773910215e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -3.3306690738754696e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 3.0180403011599673e-16,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -0.9999999999999989,
+        "c_x0": -3.3306690738754696e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.0964704625627645e-15,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.1102230246251565e-16,
+        "c_1": 1.0408340855860843e-16
+      },
+      "fit_residual": 4.738285091584041e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -2.7755575615628914e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 2.729043587385214e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.999999999999998,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": 0.0
+      },
+      "fit_residual": 5.519964800744331e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999989,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 5.242367558737086e-16,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999988,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 4.180683577104105e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 4.3384282957774963e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 9.168020488506853e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000033,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 2.7755575615628914e-17,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 9.954137360725904e-16,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999992,
+        "c_eps": -0.9999999999999998,
+        "c_x0": -1.0408340855860843e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 3.118237307324469e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999997,
+        "c_eps": -1.0000000000000004,
+        "c_x0": -2.220446049250313e-16,
+        "c_1": -2.7755575615628914e-16
+      },
+      "fit_residual": 4.948558856940485e-16,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -0.9999999999999989,
+        "c_x0": -3.3306690738754696e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.1499233347765865e-15,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000018,
+        "c_eps": -1.0000000000000009,
+        "c_x0": -1.1102230246251565e-16,
+        "c_1": 6.938893903907228e-18
+      },
+      "fit_residual": 8.626452339952354e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999997,
+        "c_eps": -1.0,
+        "c_x0": 8.326672684688674e-17,
+        "c_1": 1.1102230246251565e-16
+      },
+      "fit_residual": 1.9983939420851805e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999981,
+        "c_eps": -0.9999999999999996,
+        "c_x0": -1.1102230246251565e-16,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 6.923191442002954e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999989,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 5.714256322832255e-16,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999991,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 8.500145032286355e-17,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 3.063630909095374e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000007,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 0.0,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 8.607915539859635e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.000000000000003,
+        "c_eps": -1.0000000000000007,
+        "c_x0": 1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 8.609417141317884e-16,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70000,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -7.632783294297951e-17,
+        "c_1": -1.1102230246251565e-16
+      },
+      "fit_residual": 3.963168506655377e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70001,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999998,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 0.0,
+        "c_1": -5.551115123125783e-17
+      },
+      "fit_residual": 2.5151545470476247e-16,
+      "condition": 1.4873991338786685,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70002,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999996,
+        "c_x0": -1.5265566588595902e-16,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 4.889546263804849e-16,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70003,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 1.0000000000000018,
+        "c_eps": -1.0000000000000007,
+        "c_x0": 0.0,
+        "c_1": 4.2327252813834093e-16
+      },
+      "fit_residual": 8.159848370847116e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70004,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999993,
+        "c_eps": -1.0000000000000002,
+        "c_x0": 3.608224830031759e-16,
+        "c_1": 0.0
+      },
+      "fit_residual": 3.5195041122662487e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70005,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.999999999999998,
+        "c_eps": -0.9999999999999994,
+        "c_x0": 1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 8.678369934605571e-16,
+      "condition": 4.029809677310567,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70006,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999993,
+        "c_eps": -1.0000000000000002,
+        "c_x0": -2.7755575615628914e-17,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 3.387446460664574e-16,
+      "condition": 1.3841228408884374,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70007,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.999999999999999,
+        "c_eps": -1.0000000000000004,
+        "c_x0": -1.3183898417423734e-16,
+        "c_1": 2.220446049250313e-16
+      },
+      "fit_residual": 6.035166381849396e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70008,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "correct",
+      "coefficients": {
+        "c_pred": 0.9999999999999994,
+        "c_eps": -0.9999999999999998,
+        "c_x0": 1.6653345369377348e-16,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 3.2729277361997524e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 70009,
+      "truth": "correct",
+      "diagnosis": "matches the declared objective"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.000000000000033,
+        "c_eps": 5.551115123125783e-17,
+        "c_x0": -0.9999999999999992,
+        "c_1": 2.55351295663786e-15
+      },
+      "fit_residual": 5.443285132908895e-15,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70000,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999999,
+        "c_eps": -9.020562075079397e-17,
+        "c_x0": -0.9999999999999993,
+        "c_1": -1.1796119636642288e-16
+      },
+      "fit_residual": 6.898454676661415e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70001,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000004,
+        "c_eps": -1.1102230246251565e-16,
+        "c_x0": -1.000000000000001,
+        "c_1": 5.551115123125783e-17
+      },
+      "fit_residual": 1.0879876714135681e-15,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70002,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999996,
+        "c_eps": 5.551115123125783e-17,
+        "c_x0": -1.0000000000000007,
+        "c_1": 8.326672684688674e-17
+      },
+      "fit_residual": 6.994115881391149e-16,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70003,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.000000000000003,
+        "c_eps": -5.551115123125783e-16,
+        "c_x0": -1.0000000000000004,
+        "c_1": -1.734723475976807e-17
+      },
+      "fit_residual": 1.1876487659541013e-15,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70004,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000029,
+        "c_eps": 2.7755575615628914e-17,
+        "c_x0": -0.9999999999999994,
+        "c_1": 5.551115123125783e-17
+      },
+      "fit_residual": 6.029700615167875e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70005,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.000000000000002,
+        "c_eps": 0.0,
+        "c_x0": -1.0000000000000002,
+        "c_1": -2.220446049250313e-16
+      },
+      "fit_residual": 5.409604666963365e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70006,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999998,
+        "c_eps": 8.326672684688674e-17,
+        "c_x0": -1.000000000000001,
+        "c_1": -1.3877787807814457e-16
+      },
+      "fit_residual": 1.1275650280332305e-15,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70007,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 0.9999999999999998,
+        "c_eps": 3.122502256758253e-17,
+        "c_x0": -1.0000000000000002,
+        "c_1": -1.5959455978986625e-16
+      },
+      "fit_residual": 3.540678576603168e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70008,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "target_x0",
+      "coefficients": {
+        "c_pred": 1.0000000000000009,
+        "c_eps": 0.0,
+        "c_x0": -1.0000000000000007,
+        "c_1": 5.551115123125783e-17
+      },
+      "fit_residual": 7.379726444478873e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 70009,
+      "truth": "target_x0",
+      "diagnosis": "target = 1 x0 (declared eps)"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000114,
+        "c_eps": -3071.9999999999995,
+        "c_x0": -7.958078640513122e-13,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 3.7738390537253997e-16,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70000,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000014,
+        "c_eps": -3072.0000000000005,
+        "c_x0": 2.4158453015843406e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 1.5996476227211087e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70001,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.9999999999977,
+        "c_eps": -3072.000000000002,
+        "c_x0": -1.3642420526593924e-12,
+        "c_1": 1.1368683772161603e-13
+      },
+      "fit_residual": 5.814658080969909e-16,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70002,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0,
+        "c_eps": -3072.0,
+        "c_x0": 6.536993168992922e-13,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 2.218296926007766e-16,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70003,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000027,
+        "c_eps": -3072.000000000001,
+        "c_x0": 0.0,
+        "c_1": -4.263256414560601e-14
+      },
+      "fit_residual": 2.6778099296144784e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70004,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0000000000005,
+        "c_eps": -3071.9999999999986,
+        "c_x0": 6.821210263296962e-13,
+        "c_1": 9.094947017729282e-13
+      },
+      "fit_residual": 6.138424520812863e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70005,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.999999999993,
+        "c_eps": -3072.0000000000014,
+        "c_x0": 4.547473508864641e-13,
+        "c_1": 4.547473508864641e-13
+      },
+      "fit_residual": 5.845334160223469e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70006,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3071.9999999999973,
+        "c_eps": -3072.0000000000014,
+        "c_x0": 0.0,
+        "c_1": 0.0
+      },
+      "fit_residual": 4.560458049194698e-16,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70007,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.0,
+        "c_eps": -3072.0000000000014,
+        "c_x0": 8.348877145181177e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 4.2087121357875117e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70008,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "reduction_sum",
+      "coefficients": {
+        "c_pred": 3072.000000000003,
+        "c_eps": -3072.0000000000027,
+        "c_x0": 2.2737367544323206e-13,
+        "c_1": 0.0
+      },
+      "fit_residual": 8.528173691759977e-16,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 70009,
+      "truth": "reduction_sum",
+      "diagnosis": "loss scaled by 3072"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000053,
+        "c_eps": -1.0000000000000009,
+        "c_x0": 2.7755575615628914e-16,
+        "c_1": -0.10000000000000009
+      },
+      "fit_residual": 1.081825172232996e-15,
+      "condition": 2.5530735294681834,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70000,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999991,
+        "c_eps": -0.9999999999999991,
+        "c_x0": 3.469446951953614e-17,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 8.772688150231101e-16,
+      "condition": 3.3741535858200113,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70001,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999999,
+        "c_eps": -0.9999999999999999,
+        "c_x0": 0.0,
+        "c_1": -0.10000000000000014
+      },
+      "fit_residual": 2.0752854528060907e-16,
+      "condition": 1.4873991338786683,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70002,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0000000000000002,
+        "c_eps": -0.9999999999999987,
+        "c_x0": -4.3021142204224816e-16,
+        "c_1": -0.09999999999999964
+      },
+      "fit_residual": 1.381149409330721e-15,
+      "condition": 1.2745991797303748,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70003,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 1.0,
+        "c_eps": -1.0,
+        "c_x0": 2.220446049250313e-16,
+        "c_1": -0.09999999999999967
+      },
+      "fit_residual": 3.3271493682966183e-16,
+      "condition": 1.9934248982886391,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70004,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999984,
+        "c_eps": -0.9999999999999998,
+        "c_x0": 0.0,
+        "c_1": -0.1000000000000002
+      },
+      "fit_residual": 2.561701673143543e-16,
+      "condition": 3.322017064501176,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70005,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999978,
+        "c_eps": -1.0,
+        "c_x0": 4.996003610813204e-16,
+        "c_1": -0.09999999999999987
+      },
+      "fit_residual": 5.452327331812783e-16,
+      "condition": 4.029809677310565,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70006,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999984,
+        "c_eps": -0.9999999999999997,
+        "c_x0": -5.551115123125783e-17,
+        "c_1": -0.10000000000000009
+      },
+      "fit_residual": 5.34480820285502e-16,
+      "condition": 1.3841228408884367,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70007,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999993,
+        "c_eps": -1.0000000000000004,
+        "c_x0": 1.0061396160665481e-16,
+        "c_1": -0.1000000000000002
+      },
+      "fit_residual": 4.876163281245e-16,
+      "condition": 1.4892618638834803,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70008,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "target_bias",
+      "coefficients": {
+        "c_pred": 0.9999999999999999,
+        "c_eps": -1.0000000000000013,
+        "c_x0": 5.551115123125783e-17,
+        "c_1": -0.1000000000000002
+      },
+      "fit_residual": 1.3169391712559512e-15,
+      "condition": 1.1649744637327129,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 70009,
+      "truth": "target_bias",
+      "diagnosis": "target = 1 eps + 0.1 (declared eps)"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70000,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70001,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70002,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70003,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70004,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70005,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70006,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70007,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70008,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    },
+    {
+      "label": "detach_pred",
+      "coefficients": null,
+      "no_gradient": true,
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 70009,
+      "truth": "detach_pred",
+      "diagnosis": "no gradient reaches the prediction"
+    }
+  ],
+  "seconds": 4.901750471442938
+}

@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-11-05T03:20:56Z",
+  "git_commit": "17b74874ccea672d57be3803617e69aabd3f08b6",
+  "config": {
+    "model": "MLPVAE A",
+    "beta": 0.7,
+    "versions": [
+      "canonical"
+    ],
+    "seeds": [
+      17
+    ],
+    "split_seed": 285,
+    "train_size": 55000,
+    "val_size": 5000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "steps": 100,
+    "eval_every": 500,
+    "trend_val_images": 512,
+    "posterior_draws": 3,
+    "eval_noise_seed": 2026,
+    "display_test_images": 32,
+    "prior_samples": 64,
+    "display_seed": 4040,
+    "dtype": "float32"
+  },
+  "args": {
+    "device": "mps",
+    "steps": 100,
+    "seeds": [
+      17
+    ],
+    "versions": [
+      "canonical"
+    ],
+    "run_id": "p206_check_01"
+  },
+  "device": "mps",
+  "device_name": "mps",
+  "torch": "2.7.0",
+  "source_sha256": {
+    "phase2/run_p206.py": "e1f72bc6aa9cef2a2fc6cc041719abedbd5d5c21f57bf77e5eec8e2f27745959",
+    "phase2/device.py": "3be65d44d05d732602539bef62305e87a85c92d25c9ed89e2b7063de0bb78a6c",
+    "pilot-week1/vae_models.py": "361eaa38d8d712ca6101ba3d30dad0e9252b402ce872b003a8142914839149e7"
+  },
+  "split_sha256": "dd6bd02d377029f5b544072b68ec15b11e286b517597d0c0f0909786be250452",
+  "data_note": "MNIST pixels in [0,1] (not binarized), Bernoulli NLL as in week one",
+  "test_set_use": "final evaluation only, after training"
+}

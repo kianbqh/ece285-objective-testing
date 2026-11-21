@@ -1,0 +1,7806 @@
+{
+  "experiment": "a2_generic_baselines",
+  "finished_utc": "2026-11-14T03:39:54Z",
+  "git": {
+    "commit": "c0cca13a4c080a9992a24ecacfced9654f82e638",
+    "branch": "exp/final-experiments",
+    "dirty": false
+  },
+  "torch": "2.2.1+cu121",
+  "settings": {
+    "init_factor": 2.0,
+    "adam_lr": 0.001,
+    "overfit_steps": 300,
+    "overfit_drop": 0.5
+  },
+  "seed_base": 60000,
+  "summary": [
+    {
+      "family": "vae",
+      "case": "canonical",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "equivalent_reduction",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "distribution_kl",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "frozen_encoder",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "beta_all",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "kl_omitted",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "kl_sign",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "vae",
+      "case": "detach_recon",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 20,
+      "overfit_one_batch": 20
+    },
+    {
+      "family": "ddpm",
+      "case": "canonical",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "equivalent_reduction",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "weighted_mse",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "microbatch_equivalent",
+      "bug": false,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "target_x0",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 19,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "reduction_sum",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 20,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "target_bias",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 0,
+      "overfit_one_batch": 0
+    },
+    {
+      "family": "ddpm",
+      "case": "detach_pred",
+      "bug": true,
+      "probes": 20,
+      "init_loss": 0,
+      "params_change": 20,
+      "overfit_one_batch": 20
+    }
+  ],
+  "rows": [
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9647827148438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9647827148438,
+        "last": 45.02067184448242
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0641479492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0641479492188,
+        "last": 43.142333984375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.71240234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.71240234375,
+        "last": 60.075721740722656
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.8357543945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.8357543945312,
+        "last": 49.02702713012695
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.1087646484375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.1087646484375,
+        "last": 37.46181106567383
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.3129272460938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.3129272460938,
+        "last": 62.22951126098633
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0274047851562,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.0274047851562,
+        "last": 41.382572174072266
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7924194335938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7924194335938,
+        "last": 62.27446365356445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.647216796875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.647216796875,
+        "last": 50.971763610839844
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.85546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.85546875,
+        "last": 46.4783935546875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9647827148438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9647827148438,
+        "last": 45.02067565917969
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0641479492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0641479492188,
+        "last": 43.142333984375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.7123413085938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.7123413085938,
+        "last": 60.075721740722656
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.8357543945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.8357543945312,
+        "last": 49.02703094482422
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.1087646484375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.1087646484375,
+        "last": 37.46180725097656
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.31298828125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.31298828125,
+        "last": 62.229515075683594
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0274658203125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.0274658203125,
+        "last": 41.38257598876953
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.79248046875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.79248046875,
+        "last": 62.27446365356445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.647216796875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.647216796875,
+        "last": 50.97176742553711
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.85546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.85546875,
+        "last": 46.4783935546875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9647827148438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9647827148438,
+        "last": 45.02067184448242
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0641479492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0641479492188,
+        "last": 43.142333984375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.71240234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.71240234375,
+        "last": 60.075721740722656
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.8357543945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.8357543945312,
+        "last": 49.02702713012695
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.1087646484375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.1087646484375,
+        "last": 37.46181106567383
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.3129272460938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.3129272460938,
+        "last": 62.22951126098633
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0274047851562,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.0274047851562,
+        "last": 41.382572174072266
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7924194335938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7924194335938,
+        "last": 62.27446365356445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.647216796875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.647216796875,
+        "last": 50.971763610839844
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "distribution_kl",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.85546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.85546875,
+        "last": 46.4783935546875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9647827148438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9647827148438,
+        "last": 45.61855697631836
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0641479492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0641479492188,
+        "last": 45.83938980102539
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.71240234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.71240234375,
+        "last": 61.56389236450195
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.8357543945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.8357543945312,
+        "last": 51.33174133300781
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.1087646484375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.1087646484375,
+        "last": 41.59971618652344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.3129272460938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.3129272460938,
+        "last": 62.74472427368164
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0274047851562,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.0274047851562,
+        "last": 47.50010299682617
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7924194335938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7924194335938,
+        "last": 70.48810577392578
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.647216796875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.647216796875,
+        "last": 51.88053894042969
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "frozen_encoder",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.85546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 4
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.85546875,
+        "last": 49.96430969238281
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 384.2810974121094,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 384.2810974121094,
+        "last": 31.80536651611328
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 385.7537536621094,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 385.7537536621094,
+        "last": 30.50677490234375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 384.1099548339844,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 384.1099548339844,
+        "last": 42.5291748046875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 383.49237060546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 383.49237060546875,
+        "last": 34.83998107910156
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 383.6822509765625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 383.6822509765625,
+        "last": 26.787569046020508
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 383.1263122558594,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 383.1263122558594,
+        "last": 44.077735900878906
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 384.3273010253906,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 384.3273010253906,
+        "last": 29.50404167175293
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 383.4645080566406,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 383.4645080566406,
+        "last": 44.13984298706055
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 384.06341552734375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 384.06341552734375,
+        "last": 35.90133285522461
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "beta_all",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 385.6116027832031,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 385.6116027832031,
+        "last": 33.049354553222656
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.945556640625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.945556640625,
+        "last": 39.655731201171875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0346069335938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0346069335938,
+        "last": 37.17540740966797
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.6748657226562,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.6748657226562,
+        "last": 54.36809539794922
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.811279296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.811279296875,
+        "last": 42.1719856262207
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.0885620117188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.0885620117188,
+        "last": 30.122026443481445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.2887573242188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.2887573242188,
+        "last": 55.53209686279297
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0004272460938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.0004272460938,
+        "last": 34.53339385986328
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7595825195312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7595825195312,
+        "last": 54.8375244140625
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.612548828125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.612548828125,
+        "last": 45.13323211669922
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_omitted",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.81298828125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.81298828125,
+        "last": 39.10523223876953
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9263305664062,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9263305664062,
+        "last": -3.5936461967603804e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0050659179688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 551.0050659179688,
+        "last": -3.64266157366483e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.6373291015625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.6373291015625,
+        "last": -2.2235063993862556e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7868041992188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7868041992188,
+        "last": -3.4729634627257146e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.068359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.068359375,
+        "last": -2.2079610993724795e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.2645874023438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.2645874023438,
+        "last": -3.6826618700151906e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9734497070312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.9734497070312,
+        "last": -3.5882947945031574e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7267456054688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 547.7267456054688,
+        "last": -3.2485252242158177e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.577880859375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 548.577880859375,
+        "last": -2.3369694128582838e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "kl_sign",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.7705078125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 550.7705078125,
+        "last": -3.3464481168136413e+22
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.9647827148438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 548.9647827148438,
+        "last": 549.0894775390625
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 551.0641479492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 551.0641479492188,
+        "last": 551.2013549804688
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.71240234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 548.71240234375,
+        "last": 548.4285278320312
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.8357543945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 547.8357543945312,
+        "last": 547.7664794921875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.1087646484375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 548.1087646484375,
+        "last": 547.9249267578125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.3129272460938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 547.3129272460938,
+        "last": 547.2418212890625
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.0274047851562,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 549.0274047851562,
+        "last": 548.8903198242188
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 547.7924194335938,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 547.7924194335938,
+        "last": 547.7366943359375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 548.647216796875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 548.647216796875,
+        "last": 548.2046508789062
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "case": "detach_recon",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 550.85546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "decoder.0.weight",
+          "decoder.0.bias",
+          "decoder.2.weight",
+          "decoder.2.bias"
+        ],
+        "trainable": 10
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 550.85546875,
+        "last": 550.8839111328125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.6803894042969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.6803894042969,
+        "last": 42.71044158935547
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7695617675781,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.7695617675781,
+        "last": 39.321468353271484
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.5120849609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.5120849609375,
+        "last": 58.3970947265625
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.951904296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.951904296875,
+        "last": 45.34126281738281
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.386474609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.386474609375,
+        "last": 33.01964569091797
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8995971679688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.8995971679688,
+        "last": 57.70372009277344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1813354492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1813354492188,
+        "last": 38.19731521606445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2991943359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2991943359375,
+        "last": 56.69745635986328
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4635925292969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.4635925292969,
+        "last": 47.176605224609375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8873901367188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8873901367188,
+        "last": 41.79698181152344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.680419921875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.680419921875,
+        "last": 42.71044158935547
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.76953125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.76953125,
+        "last": 39.32147216796875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.5120849609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.5120849609375,
+        "last": 58.397098541259766
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.951904296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.951904296875,
+        "last": 45.34126281738281
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.3865356445312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.3865356445312,
+        "last": 33.01964569091797
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8995971679688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.8995971679688,
+        "last": 57.703712463378906
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1813354492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1813354492188,
+        "last": 38.19731521606445
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2991638183594,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2991638183594,
+        "last": 56.697452545166016
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4635925292969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.4635925292969,
+        "last": 47.176605224609375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8872680664062,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8872680664062,
+        "last": 41.79698181152344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.6803894042969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.6803894042969,
+        "last": 42.71153259277344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7695617675781,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.7695617675781,
+        "last": 39.32179641723633
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.5120849609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.5120849609375,
+        "last": 58.3978271484375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.951904296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.951904296875,
+        "last": 45.34313201904297
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.386474609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.386474609375,
+        "last": 32.9766960144043
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8995971679688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.8995971679688,
+        "last": 57.68516540527344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1813354492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1813354492188,
+        "last": 38.197288513183594
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2991943359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2991943359375,
+        "last": 56.69745635986328
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4635925292969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.4635925292969,
+        "last": 47.07223892211914
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "distribution_kl",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8873901367188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8873901367188,
+        "last": 41.79977035522461
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.6803894042969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.6803894042969,
+        "last": 42.512691497802734
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7695617675781,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.7695617675781,
+        "last": 39.588584899902344
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.5120849609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.5120849609375,
+        "last": 58.00448989868164
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.951904296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.951904296875,
+        "last": 44.95490646362305
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.386474609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.386474609375,
+        "last": 33.01737976074219
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8995971679688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.8995971679688,
+        "last": 57.44593048095703
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1813354492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1813354492188,
+        "last": 37.7885627746582
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2991943359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2991943359375,
+        "last": 56.74155044555664
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4635925292969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.4635925292969,
+        "last": 46.6982307434082
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "frozen_encoder",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8873901367188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 8
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8873901367188,
+        "last": 41.46922302246094
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 347.6810302734375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 347.6810302734375,
+        "last": 29.924476623535156
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 334.445068359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 334.445068359375,
+        "last": 27.56645965576172
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 421.7697448730469,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 421.7697448730469,
+        "last": 40.93975830078125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 384.9728088378906,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 384.9728088378906,
+        "last": 31.66510581970215
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 425.8760681152344,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 425.8760681152344,
+        "last": 23.126510620117188
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 427.6373291015625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 427.6373291015625,
+        "last": 40.378692626953125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 416.63214111328125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 416.63214111328125,
+        "last": 26.7550048828125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 338.31689453125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 338.31689453125,
+        "last": 39.6783561706543
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 333.53411865234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 333.53411865234375,
+        "last": 32.94176483154297
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "beta_all",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 414.3262939453125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 414.3262939453125,
+        "last": 29.21810531616211
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.66448974609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.66448974609375,
+        "last": 42.042213439941406
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7483215332031,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.7483215332031,
+        "last": 38.610107421875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.4744262695312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.4744262695312,
+        "last": 57.2734489440918
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.9302978515625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.9302978515625,
+        "last": 44.417701721191406
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.367919921875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.367919921875,
+        "last": 32.458316802978516
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.874267578125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.874267578125,
+        "last": 57.09358215332031
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1638793945312,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1638793945312,
+        "last": 37.14379119873047
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2744140625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2744140625,
+        "last": 56.416282653808594
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4315185546875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.4315185546875,
+        "last": 46.387351989746094
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_omitted",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8702392578125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8702392578125,
+        "last": 41.252586364746094
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.6485900878906,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 496.6485900878906,
+        "last": -1.3478208301933045e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7270812988281,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 477.7270812988281,
+        "last": -1.200819960656211e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.436767578125,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 602.436767578125,
+        "last": -9.692761819079791e+20
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.90869140625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 549.90869140625,
+        "last": -1.517684082501256e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.349365234375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 608.349365234375,
+        "last": -1.240266989792349e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8489379882812,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 610.8489379882812,
+        "last": -1.9375815566212832e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1464233398438,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 595.1464233398438,
+        "last": -8.512423948053884e+20
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2496337890625,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 483.2496337890625,
+        "last": -1.1965346448732796e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.3994445800781,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 476.3994445800781,
+        "last": -1.6432979203579204e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "kl_sign",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8530883789062,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 591.8530883789062,
+        "last": -1.240323144050203e+21
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 496.6803894042969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 496.6803894042969,
+        "last": 496.66326904296875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 477.7695617675781,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 477.7695617675781,
+        "last": 477.7295227050781
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 602.5120849609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 602.5120849609375,
+        "last": 602.4534912109375
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 549.951904296875,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 549.951904296875,
+        "last": 549.9345703125
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 608.386474609375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 608.386474609375,
+        "last": 608.3707885742188
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 610.8995971679688,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 610.8995971679688,
+        "last": 610.8338012695312
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 595.1813354492188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 595.1813354492188,
+        "last": 595.1618041992188
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 483.2991943359375,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 483.2991943359375,
+        "last": 483.2664794921875
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 476.4635925292969,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 476.4635925292969,
+        "last": 476.4674072265625
+      }
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "case": "detach_recon",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 591.8873901367188,
+        "expected": 543.4273895589971
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "latent_projection.0.weight",
+          "latent_projection.0.bias",
+          "latent_projection.2.weight",
+          "latent_projection.2.bias",
+          "image_decoder.0.weight",
+          "image_decoder.0.bias",
+          "image_decoder.2.weight",
+          "image_decoder.2.bias"
+        ],
+        "trainable": 16
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 591.8873901367188,
+        "last": 591.8373413085938
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.107503890991211,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.107503890991211,
+        "last": 0.07434406876564026
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0532598495483398,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0532598495483398,
+        "last": 0.06904821842908859
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.103771448135376,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.103771448135376,
+        "last": 0.06548203527927399
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1548608541488647,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1548608541488647,
+        "last": 0.07175560295581818
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1070446968078613,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1070446968078613,
+        "last": 0.06161091476678848
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1596753597259521,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1596753597259521,
+        "last": 0.0588105246424675
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0722990036010742,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0722990036010742,
+        "last": 0.06318189203739166
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1273272037506104,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1273272037506104,
+        "last": 0.06567056477069855
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1713318824768066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1713318824768066,
+        "last": 0.06430049985647202
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "canonical",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1369423866271973,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1369423866271973,
+        "last": 0.06290202587842941
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1075040102005005,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1075040102005005,
+        "last": 0.07434407621622086
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0532597303390503,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0532597303390503,
+        "last": 0.06904821842908859
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1037715673446655,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1037715673446655,
+        "last": 0.06548204272985458
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1548608541488647,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1548608541488647,
+        "last": 0.07175561040639877
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1070448160171509,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1070448160171509,
+        "last": 0.06161091849207878
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1596752405166626,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1596752405166626,
+        "last": 0.0588105283677578
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0722991228103638,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0722991228103638,
+        "last": 0.06318189203739166
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1273270845413208,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1273270845413208,
+        "last": 0.06567057222127914
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.171331763267517,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.171331763267517,
+        "last": 0.06430049985647202
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "equivalent_reduction",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1369425058364868,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1369425058364868,
+        "last": 0.06290202587842941
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6635622978210449,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6635622978210449,
+        "last": 0.04163583740592003
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6314398050308228,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6314398050308228,
+        "last": 0.037742141634225845
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6624202728271484,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6624202728271484,
+        "last": 0.03769367188215256
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6923534870147705,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6923534870147705,
+        "last": 0.038009997457265854
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6655448079109192,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6655448079109192,
+        "last": 0.03755365312099457
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6963173747062683,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6963173747062683,
+        "last": 0.03472985327243805
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6429129242897034,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6429129242897034,
+        "last": 0.038844864815473557
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6778117418289185,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6778117418289185,
+        "last": 0.038234643638134
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.7040043473243713,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.7040043473243713,
+        "last": 0.03848910331726074
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "weighted_mse",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6828311681747437,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6828311681747437,
+        "last": 0.03812579810619354
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.107503890991211,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.107503890991211,
+        "last": 0.07082010060548782
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0532598495483398,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0532598495483398,
+        "last": 0.0691194161772728
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.103771448135376,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.103771448135376,
+        "last": 0.06283044815063477
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1548608541488647,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1548608541488647,
+        "last": 0.06920938193798065
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1070446968078613,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1070446968078613,
+        "last": 0.0628071129322052
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1596753597259521,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1596753597259521,
+        "last": 0.06015018746256828
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0722990036010742,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0722990036010742,
+        "last": 0.06324589997529984
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1273270845413208,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1273270845413208,
+        "last": 0.06680843979120255
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1713318824768066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1713318824768066,
+        "last": 0.06485037505626678
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "microbatch_equivalent",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1369423866271973,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1369423866271973,
+        "last": 0.06513899564743042
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60000,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.4482056796550751,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.4482056796550751,
+        "last": 0.007231461815536022
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60001,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.46544599533081055,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.46544599533081055,
+        "last": 0.005512556992471218
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60002,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.3204623758792877,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.3204623758792877,
+        "last": 0.005466753616929054
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60003,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.38727375864982605,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.38727375864982605,
+        "last": 0.006644624285399914
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60004,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.3746669888496399,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.3746669888496399,
+        "last": 0.006518990732729435
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60005,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.38335731625556946,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.38335731625556946,
+        "last": 0.004830873105674982
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60006,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.27910518646240234,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.27910518646240234,
+        "last": 0.0053437212482094765
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60007,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.31657910346984863,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.31657910346984863,
+        "last": 0.005726488307118416
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.5532714128494263,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.5532714128494263,
+        "last": 0.009830094873905182
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_x0",
+      "seed": 60009,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.32921743392944336,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.32921743392944336,
+        "last": 0.005842830520123243
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60000,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3402.251953125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3402.251953125,
+        "last": 216.24786376953125
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60001,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3235.614013671875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3235.614013671875,
+        "last": 205.26409912109375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60002,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3390.7861328125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3390.7861328125,
+        "last": 197.89175415039062
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60003,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3547.732421875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3547.732421875,
+        "last": 210.0707244873047
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60004,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3400.84130859375,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3400.84130859375,
+        "last": 193.57162475585938
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60005,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3562.522705078125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3562.522705078125,
+        "last": 182.51220703125
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60006,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3294.1025390625,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3294.1025390625,
+        "last": 197.12142944335938
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60007,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3463.149169921875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3463.149169921875,
+        "last": 206.46444702148438
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60008,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3598.331298828125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3598.331298828125,
+        "last": 197.274169921875
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "reduction_sum",
+      "seed": 60009,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3492.68701171875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3492.68701171875,
+        "last": 194.2389373779297
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.096155047416687,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.096155047416687,
+        "last": 0.07116538286209106
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0753471851348877,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0753471851348877,
+        "last": 0.06755290925502777
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0931992530822754,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0931992530822754,
+        "last": 0.061506982892751694
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1889629364013672,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1889629364013672,
+        "last": 0.06508572399616241
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1098408699035645,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1098408699035645,
+        "last": 0.06277985870838165
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.159395456314087,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.159395456314087,
+        "last": 0.055801477283239365
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0775796175003052,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0775796175003052,
+        "last": 0.06444547325372696
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1455538272857666,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1455538272857666,
+        "last": 0.06685848534107208
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.2160979509353638,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.2160979509353638,
+        "last": 0.06893879175186157
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "target_bias",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1618289947509766,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1618289947509766,
+        "last": 0.060871969908475876
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.107503890991211,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.107503890991211,
+        "last": 1.107503890991211
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0532598495483398,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0532598495483398,
+        "last": 1.0532598495483398
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.103771448135376,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.103771448135376,
+        "last": 1.103771448135376
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1548608541488647,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1548608541488647,
+        "last": 1.1548608541488647
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1070446968078613,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1070446968078613,
+        "last": 1.1070446968078613
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1596753597259521,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1596753597259521,
+        "last": 1.1596753597259521
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0722990036010742,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0722990036010742,
+        "last": 1.0722990036010742
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1273272037506104,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1273272037506104,
+        "last": 1.1273272037506104
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1713318824768066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1713318824768066,
+        "last": 1.1713318824768066
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "case": "detach_pred",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1369423866271973,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_embedding.1.weight",
+          "time_embedding.1.bias",
+          "time_embedding.3.weight",
+          "time_embedding.3.bias",
+          "input_conv.weight",
+          "input_conv.bias",
+          "encoder.norm1.weight",
+          "encoder.norm1.bias",
+          "encoder.conv1.weight",
+          "encoder.conv1.bias",
+          "encoder.time_projection.weight",
+          "encoder.time_projection.bias",
+          "encoder.norm2.weight",
+          "encoder.norm2.bias",
+          "encoder.conv2.weight",
+          "encoder.conv2.bias",
+          "downsample.weight",
+          "downsample.bias",
+          "bottleneck.norm1.weight",
+          "bottleneck.norm1.bias",
+          "bottleneck.conv1.weight",
+          "bottleneck.conv1.bias",
+          "bottleneck.time_projection.weight",
+          "bottleneck.time_projection.bias",
+          "bottleneck.norm2.weight",
+          "bottleneck.norm2.bias",
+          "bottleneck.conv2.weight",
+          "bottleneck.conv2.bias",
+          "upsample_conv.weight",
+          "upsample_conv.bias",
+          "decoder.norm1.weight",
+          "decoder.norm1.bias",
+          "decoder.conv1.weight",
+          "decoder.conv1.bias",
+          "decoder.time_projection.weight",
+          "decoder.time_projection.bias",
+          "decoder.norm2.weight",
+          "decoder.norm2.bias",
+          "decoder.conv2.weight",
+          "decoder.conv2.bias",
+          "decoder.skip.weight",
+          "decoder.skip.bias",
+          "output_norm.weight",
+          "output_norm.bias",
+          "output_conv.weight",
+          "output_conv.bias"
+        ],
+        "trainable": 46
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.1369423866271973,
+        "last": 1.1369423866271973
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0413932800292969,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0413932800292969,
+        "last": 0.16282576322555542
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0534253120422363,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0534253120422363,
+        "last": 0.1402699500322342
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.021945834159851,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.021945834159851,
+        "last": 0.15206396579742432
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0270922183990479,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0270922183990479,
+        "last": 0.13277550041675568
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0366472005844116,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0366472005844116,
+        "last": 0.14439475536346436
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.04803466796875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.04803466796875,
+        "last": 0.12454862147569656
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0720202922821045,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0720202922821045,
+        "last": 0.1589529663324356
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.050028681755066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.050028681755066,
+        "last": 0.15831653773784637
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0824275016784668,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0824275016784668,
+        "last": 0.12420760840177536
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "canonical",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0317628383636475,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0317628383636475,
+        "last": 0.1633637398481369
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0413933992385864,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0413933992385864,
+        "last": 0.1628257781267166
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0534253120422363,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0534253120422363,
+        "last": 0.1402699500322342
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.021945834159851,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.021945834159851,
+        "last": 0.15206396579742432
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0270923376083374,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0270923376083374,
+        "last": 0.13277548551559448
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0366473197937012,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0366473197937012,
+        "last": 0.14439474046230316
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0480345487594604,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0480345487594604,
+        "last": 0.12454861402511597
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0720202922821045,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0720202922821045,
+        "last": 0.15895295143127441
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.050028681755066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.050028681755066,
+        "last": 0.15831653773784637
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0824276208877563,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0824276208877563,
+        "last": 0.12420761585235596
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "equivalent_reduction",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0317628383636475,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0317628383636475,
+        "last": 0.1633637398481369
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6254492402076721,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6254492402076721,
+        "last": 0.0952000841498375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6310034394264221,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6310034394264221,
+        "last": 0.08370514959096909
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6131295561790466,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6131295561790466,
+        "last": 0.08821935951709747
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6168803572654724,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6168803572654724,
+        "last": 0.08039575070142746
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6221673488616943,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6221673488616943,
+        "last": 0.08297814428806305
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6284404397010803,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6284404397010803,
+        "last": 0.0742981806397438
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6439065933227539,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6439065933227539,
+        "last": 0.09256581217050552
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6309161186218262,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6309161186218262,
+        "last": 0.09420539438724518
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6493092775344849,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6493092775344849,
+        "last": 0.07424372434616089
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "weighted_mse",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 0.6196000576019287,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.6196000576019287,
+        "last": 0.09629587829113007
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0413932800292969,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0413932800292969,
+        "last": 0.16303667426109314
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0534251928329468,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0534251928329468,
+        "last": 0.14154282212257385
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.021945834159851,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.021945834159851,
+        "last": 0.15247951447963715
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0270922183990479,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0270922183990479,
+        "last": 0.13320159912109375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0366473197937012,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0366473197937012,
+        "last": 0.14075025916099548
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.04803466796875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.04803466796875,
+        "last": 0.12453271448612213
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0720202922821045,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0720202922821045,
+        "last": 0.16733498871326447
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0500285625457764,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0500285625457764,
+        "last": 0.16208553314208984
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0824276208877563,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0824276208877563,
+        "last": 0.12811309099197388
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "microbatch_equivalent",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0317628383636475,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0317628383636475,
+        "last": 0.16364450752735138
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60000,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.37874138355255127,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.37874138355255127,
+        "last": 0.014207392930984497
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60001,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.4799734055995941,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.4799734055995941,
+        "last": 0.00928423646837473
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60002,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.20630505681037903,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.20630505681037903,
+        "last": 0.008044464513659477
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60003,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.4050600826740265,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.4050600826740265,
+        "last": 0.011827001348137856
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60004,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.3417019248008728,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.3417019248008728,
+        "last": 0.011911557987332344
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60005,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.3347833454608917,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.3347833454608917,
+        "last": 0.009118921123445034
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60006,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.23465822637081146,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.23465822637081146,
+        "last": 0.009598617441952229
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60007,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.24693210422992706,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.24693210422992706,
+        "last": 0.009623129852116108
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60008,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.47913894057273865,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.47913894057273865,
+        "last": 0.011419165879487991
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_x0",
+      "seed": 60009,
+      "init_loss": {
+        "status": "fail",
+        "loss": 0.2602677643299103,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 0.2602677643299103,
+        "last": 0.0118467528373003
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60000,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3199.16064453125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3199.16064453125,
+        "last": 498.3460693359375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60001,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3236.122314453125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3236.122314453125,
+        "last": 444.2869873046875
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60002,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3139.417724609375,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3139.417724609375,
+        "last": 466.78094482421875
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60003,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3155.227294921875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3155.227294921875,
+        "last": 415.3456726074219
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60004,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3184.580322265625,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3184.580322265625,
+        "last": 432.0315246582031
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60005,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3219.562255859375,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3219.562255859375,
+        "last": 382.1107177734375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60006,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3293.246337890625,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3293.246337890625,
+        "last": 486.4864807128906
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60007,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3225.688232421875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3225.688232421875,
+        "last": 495.359619140625
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60008,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3325.21728515625,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3325.21728515625,
+        "last": 380.31829833984375
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "reduction_sum",
+      "seed": 60009,
+      "init_loss": {
+        "status": "fail",
+        "loss": 3169.575439453125,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 3169.575439453125,
+        "last": 503.0478515625
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0595920085906982,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0595920085906982,
+        "last": 0.16253170371055603
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.08439040184021,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.08439040184021,
+        "last": 0.14180408418178558
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0297820568084717,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0297820568084717,
+        "last": 0.15307186543941498
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.063370943069458,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.063370943069458,
+        "last": 0.13682034611701965
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.040245532989502,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.040245532989502,
+        "last": 0.14122167229652405
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0141432285308838,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0141432285308838,
+        "last": 0.12234299629926682
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0831048488616943,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0831048488616943,
+        "last": 0.15890593826770782
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.023754358291626,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.023754358291626,
+        "last": 0.1467011272907257
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.1171813011169434,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.1171813011169434,
+        "last": 0.12942254543304443
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "target_bias",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0498019456863403,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "pass",
+        "unchanged": [],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "pass",
+        "first": 1.0498019456863403,
+        "last": 0.15958450734615326
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60000,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0413932800292969,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0413932800292969,
+        "last": 1.0413932800292969
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60001,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0534253120422363,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0534253120422363,
+        "last": 1.0534253120422363
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60002,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.021945834159851,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.021945834159851,
+        "last": 1.021945834159851
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60003,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0270922183990479,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0270922183990479,
+        "last": 1.0270922183990479
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60004,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0366472005844116,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0366472005844116,
+        "last": 1.0366472005844116
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60005,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.04803466796875,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.04803466796875,
+        "last": 1.04803466796875
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60006,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0720202922821045,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0720202922821045,
+        "last": 1.0720202922821045
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60007,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.050028681755066,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.050028681755066,
+        "last": 1.050028681755066
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60008,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0824275016784668,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0824275016784668,
+        "last": 1.0824275016784668
+      }
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "case": "detach_pred",
+      "seed": 60009,
+      "init_loss": {
+        "status": "pass",
+        "loss": 1.0317628383636475,
+        "expected": 1.0
+      },
+      "params_change": {
+        "status": "fail",
+        "unchanged": [
+          "time_features.1.weight",
+          "time_features.1.bias",
+          "stem.weight",
+          "stem.bias",
+          "blocks.0.normalization.weight",
+          "blocks.0.normalization.bias",
+          "blocks.0.modulation.weight",
+          "blocks.0.modulation.bias",
+          "blocks.0.spatial.weight",
+          "blocks.0.spatial.bias",
+          "blocks.0.output.weight",
+          "blocks.0.output.bias",
+          "blocks.1.normalization.weight",
+          "blocks.1.normalization.bias",
+          "blocks.1.modulation.weight",
+          "blocks.1.modulation.bias",
+          "blocks.1.spatial.weight",
+          "blocks.1.spatial.bias",
+          "blocks.1.output.weight",
+          "blocks.1.output.bias",
+          "blocks.2.normalization.weight",
+          "blocks.2.normalization.bias",
+          "blocks.2.modulation.weight",
+          "blocks.2.modulation.bias",
+          "blocks.2.spatial.weight",
+          "blocks.2.spatial.bias",
+          "blocks.2.output.weight",
+          "blocks.2.output.bias",
+          "readout.1.weight",
+          "readout.1.bias"
+        ],
+        "trainable": 30
+      },
+      "overfit_one_batch": {
+        "status": "fail",
+        "first": 1.0317628383636475,
+        "last": 1.0317628383636475
+      }
+    }
+  ],
+  "seconds": 639.9038560837507
+}

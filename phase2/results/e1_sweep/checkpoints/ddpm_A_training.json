@@ -1,0 +1,19 @@
+{
+  "family": "ddpm",
+  "implementation": "A",
+  "steps": [
+    0,
+    100,
+    1000,
+    5000
+  ],
+  "saved": {
+    "step_0": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/ddpm_A_step_0.pt",
+    "step_100": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/ddpm_A_step_100.pt",
+    "step_1000": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/ddpm_A_step_1000.pt",
+    "step_5000": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints/ddpm_A_step_5000.pt"
+  },
+  "seconds": 67.39028736203909,
+  "loss_first20_mean": 0.862339335680008,
+  "loss_last100_mean": 0.04612920131534338
+}

@@ -1,0 +1,187 @@
+{
+  "experiment": "c2_check_cost",
+  "finished_utc": "2026-11-14T04:18:29Z",
+  "git": {
+    "commit": "9f7d6cdde877eb2827284943d2e89e9a0bb34516",
+    "branch": "exp/final-experiments",
+    "dirty": false
+  },
+  "torch": "2.2.1+cu121",
+  "records": [
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "S-finite",
+      "seconds": 0.0015346519649028778,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "S-grad",
+      "seconds": 0.0359320342540741,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "M",
+      "seconds": 0.0029169078916311264,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "Decoder rule",
+      "seconds": 0.0023496542125940323,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "Encoder rule",
+      "seconds": 0.00292976014316082,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "a",
+      "check": "C1",
+      "seconds": 0.005135510116815567,
+      "train_step_seconds": 0.002445204183459282
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "S-finite",
+      "seconds": 0.0029299501329660416,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "S-grad",
+      "seconds": 0.048720876686275005,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "M",
+      "seconds": 0.005083298310637474,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "Decoder rule",
+      "seconds": 0.004640543833374977,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "Encoder rule",
+      "seconds": 0.005814090371131897,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "vae",
+      "impl": "b",
+      "check": "C1",
+      "seconds": 0.009244579821825027,
+      "train_step_seconds": 0.006841477006673813
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "check": "S-finite",
+      "seconds": 0.012967629358172417,
+      "train_step_seconds": 0.03268697299063206
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "check": "S-grad",
+      "seconds": 0.12203298974782228,
+      "train_step_seconds": 0.03268697299063206
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "check": "M",
+      "seconds": 0.0214285459369421,
+      "train_step_seconds": 0.03268697299063206
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "check": "Fixed-x_t rule",
+      "seconds": 0.034398674964904785,
+      "train_step_seconds": 0.03268697299063206
+    },
+    {
+      "family": "ddpm",
+      "impl": "a",
+      "check": "C1",
+      "seconds": 0.03424173593521118,
+      "train_step_seconds": 0.03268697299063206
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "check": "S-finite",
+      "seconds": 0.019065476953983307,
+      "train_step_seconds": 0.07276894338428974
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "check": "S-grad",
+      "seconds": 0.15462102182209492,
+      "train_step_seconds": 0.07276894338428974
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "check": "M",
+      "seconds": 0.02935005910694599,
+      "train_step_seconds": 0.07276894338428974
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "check": "Fixed-x_t rule",
+      "seconds": 0.04366271570324898,
+      "train_step_seconds": 0.07276894338428974
+    },
+    {
+      "family": "ddpm",
+      "impl": "b",
+      "check": "C1",
+      "seconds": 0.04506906867027283,
+      "train_step_seconds": 0.07276894338428974
+    }
+  ],
+  "e1_gpu_median_seconds": {
+    "vae|A|S-finite": 0.009743258357048035,
+    "vae|A|S-grad": 0.07220961898565292,
+    "vae|A|M": 0.035476090386509895,
+    "vae|A|Decoder rule": 0.009633690118789673,
+    "vae|A|Encoder rule": 0.017735538072884083,
+    "vae|B|S-finite": 0.01205180212855339,
+    "vae|B|S-grad": 0.10157143697142601,
+    "vae|B|M": 0.05219551920890808,
+    "vae|B|Decoder rule": 0.012517496943473816,
+    "vae|B|Encoder rule": 0.020255504176020622,
+    "ddpm|A|S-finite": 0.020249713212251663,
+    "ddpm|A|S-grad": 0.1532188169658184,
+    "ddpm|A|M": 0.10990851931273937,
+    "ddpm|A|Fixed-x_t rule": 0.04141774773597717,
+    "ddpm|B|S-finite": 0.016999054700136185,
+    "ddpm|B|S-grad": 0.17152494192123413,
+    "ddpm|B|M": 0.07663174346089363,
+    "ddpm|B|Fixed-x_t rule": 0.039250463247299194
+  },
+  "seconds": 6.277272388339043
+}

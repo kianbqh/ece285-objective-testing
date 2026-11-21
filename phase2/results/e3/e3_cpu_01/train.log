@@ -1,0 +1,365 @@
+E3 e3_cpu_01: 3 seeds x 11 versions x 5000 steps on cpu (x86_64)
+canonical    seed 17 step   500  R   140.09  K    17.65  R+0.7K   152.44  AU 8  agg-KL     5.08     1.4s
+canonical    seed 17 step  1000  R   124.80  K    17.17  R+0.7K   136.82  AU 8  agg-KL     2.81     2.9s
+canonical    seed 17 step  1500  R   119.04  K    16.93  R+0.7K   130.89  AU 8  agg-KL     1.81     4.3s
+canonical    seed 17 step  2000  R   115.91  K    16.11  R+0.7K   127.19  AU 8  agg-KL     1.13     5.7s
+canonical    seed 17 step  2500  R   113.32  K    16.00  R+0.7K   124.52  AU 8  agg-KL     0.81     7.1s
+canonical    seed 17 step  3000  R   111.31  K    16.23  R+0.7K   122.68  AU 8  agg-KL     0.69     8.5s
+canonical    seed 17 step  3500  R   109.45  K    16.39  R+0.7K   120.93  AU 8  agg-KL     0.52     9.9s
+canonical    seed 17 step  4000  R   108.43  K    16.24  R+0.7K   119.80  AU 8  agg-KL     0.46    11.3s
+canonical    seed 17 step  4500  R   107.10  K    16.41  R+0.7K   118.58  AU 8  agg-KL     0.38    12.7s
+canonical    seed 17 step  5000  R   106.36  K    16.37  R+0.7K   117.82  AU 8  agg-KL     0.31    14.1s
+FINAL canonical seed 17 test: R 107.34  K 16.42  R+K 123.76  R+0.7K 118.83  AU 8  agg-KL 0.32  (14s)
+beta_all     seed 17 step   500  R   143.02  K    14.57  R+0.7K   153.22  AU 8  agg-KL     3.63     1.4s
+beta_all     seed 17 step  1000  R   126.84  K    14.76  R+0.7K   137.17  AU 8  agg-KL     1.89     2.8s
+beta_all     seed 17 step  1500  R   120.93  K    14.63  R+0.7K   131.17  AU 8  agg-KL     1.25     4.2s
+beta_all     seed 17 step  2000  R   117.22  K    14.12  R+0.7K   127.10  AU 8  agg-KL     0.69     5.6s
+beta_all     seed 17 step  2500  R   115.07  K    13.91  R+0.7K   124.80  AU 8  agg-KL     0.41     7.0s
+beta_all     seed 17 step  3000  R   112.83  K    14.28  R+0.7K   122.83  AU 8  agg-KL     0.40     8.3s
+beta_all     seed 17 step  3500  R   110.94  K    14.43  R+0.7K   121.04  AU 8  agg-KL     0.28     9.6s
+beta_all     seed 17 step  4000  R   109.93  K    14.28  R+0.7K   119.93  AU 8  agg-KL     0.25    10.9s
+beta_all     seed 17 step  4500  R   108.55  K    14.56  R+0.7K   118.75  AU 8  agg-KL     0.20    12.2s
+beta_all     seed 17 step  5000  R   107.70  K    14.55  R+0.7K   117.88  AU 8  agg-KL     0.17    13.5s
+FINAL beta_all seed 17 test: R 108.93  K 14.61  R+K 123.54  R+0.7K 119.16  AU 8  agg-KL 0.16  (14s)
+kl_omitted   seed 17 step   500  R   140.66  K   211.57  R+0.7K   288.76  AU 8  agg-KL   172.17     1.2s
+kl_omitted   seed 17 step  1000  R   123.36  K   255.67  R+0.7K   302.33  AU 8  agg-KL   204.75     2.5s
+kl_omitted   seed 17 step  1500  R   117.36  K   272.67  R+0.7K   308.23  AU 8  agg-KL   214.78     3.8s
+kl_omitted   seed 17 step  2000  R   114.37  K   275.22  R+0.7K   307.02  AU 8  agg-KL   213.53     5.0s
+kl_omitted   seed 17 step  2500  R   112.46  K   273.86  R+0.7K   304.16  AU 8  agg-KL   208.78     6.3s
+kl_omitted   seed 17 step  3000  R   110.48  K   282.03  R+0.7K   307.90  AU 8  agg-KL   213.10     7.6s
+kl_omitted   seed 17 step  3500  R   109.02  K   283.62  R+0.7K   307.56  AU 8  agg-KL   211.91     8.8s
+kl_omitted   seed 17 step  4000  R   108.18  K   277.68  R+0.7K   302.56  AU 8  agg-KL   204.33    10.1s
+kl_omitted   seed 17 step  4500  R   107.17  K   279.42  R+0.7K   302.77  AU 8  agg-KL   203.32    11.3s
+kl_omitted   seed 17 step  5000  R   106.44  K   274.70  R+0.7K   298.73  AU 8  agg-KL   197.07    12.5s
+FINAL kl_omitted seed 17 test: R 107.76  K 277.14  R+K 384.89  R+0.7K 301.75  AU 8  agg-KL 198.41  (13s)
+kl_sign      seed 17 step   500  R 66637880490.86  K 38808041554287228092416.00  R+0.7K 27165629088067695411200.00  AU 8  agg-KL 38808041554287219703808.00     1.4s
+kl_sign      seed 17 step  1000  R 108473977493.81  K 38846136616376223137792.00  R+0.7K 27192295631571826769920.00  AU 8  agg-KL 38846136616376223137792.00     3.0s
+kl_sign      seed 17 step  1500  R 50950259347.33  K 38867321641620595539968.00  R+0.7K 27207125149185363410944.00  AU 8  agg-KL 38867321641620595539968.00     4.5s
+kl_sign      seed 17 step  2000  R 33023942667.03  K 38923377171331981246464.00  R+0.7K 27246364019965411983360.00  AU 8  agg-KL 38923377171331981246464.00     6.0s
+kl_sign      seed 17 step  2500  R 41568020685.82  K 38964853144719003222016.00  R+0.7K 27275397201344868646912.00  AU 8  agg-KL 38964853144719003222016.00     7.5s
+kl_sign      seed 17 step  3000  R 47326281792.15  K 38977818102636470075392.00  R+0.7K 27284472671892850868224.00  AU 8  agg-KL 38977818102636470075392.00     9.0s
+kl_sign      seed 17 step  3500  R 30915912028.12  K 38981978574565427642368.00  R+0.7K 27287385002226713886720.00  AU 8  agg-KL 38981978574565427642368.00    10.5s
+kl_sign      seed 17 step  4000  R 55446942376.38  K 38985039129278972690432.00  R+0.7K 27289527390550727065600.00  AU 8  agg-KL 38985039129278964301824.00    12.0s
+kl_sign      seed 17 step  4500  R 65314795455.77  K 38988131361618709708800.00  R+0.7K 27291691953198410498048.00  AU 8  agg-KL 38988131361618701320192.00    13.5s
+kl_sign      seed 17 step  5000  R 93303861308.43  K 38990172773098578771968.00  R+0.7K 27293120941262305755136.00  AU 8  agg-KL 38990172773098578771968.00    14.9s
+FINAL kl_sign seed 17 test: R 2306746670504.30  K 553957312095418754267086848.00  R+K 553957312095421090729295872.00  R+0.7K 387770118466795457577222144.00  AU 8  agg-KL 553957312095419029144993792.00  (15s)
+detach_recon seed 17 step   500  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     1.0s
+detach_recon seed 17 step  1000  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     1.9s
+detach_recon seed 17 step  1500  R   548.14  K     0.00  R+0.7K   548.14  AU 0  agg-KL     0.00     2.9s
+detach_recon seed 17 step  2000  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     3.9s
+detach_recon seed 17 step  2500  R   548.14  K     0.00  R+0.7K   548.14  AU 0  agg-KL     0.00     4.9s
+detach_recon seed 17 step  3000  R   548.14  K     0.00  R+0.7K   548.14  AU 0  agg-KL     0.00     5.8s
+detach_recon seed 17 step  3500  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     6.8s
+detach_recon seed 17 step  4000  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     7.7s
+detach_recon seed 17 step  4500  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     8.7s
+detach_recon seed 17 step  5000  R   548.15  K     0.00  R+0.7K   548.15  AU 0  agg-KL     0.00     9.7s
+FINAL detach_recon seed 17 test: R 548.17  K 0.00  R+K 548.17  R+0.7K 548.17  AU 0  agg-KL 0.00  (10s)
+sweep_b0     seed 17 step   500  R   140.66  K   211.57  R+0.7K   288.76  AU 8  agg-KL   172.17     1.3s
+sweep_b0     seed 17 step  1000  R   123.36  K   255.67  R+0.7K   302.33  AU 8  agg-KL   204.75     2.6s
+sweep_b0     seed 17 step  1500  R   117.36  K   272.67  R+0.7K   308.23  AU 8  agg-KL   214.78     3.8s
+sweep_b0     seed 17 step  2000  R   114.37  K   275.22  R+0.7K   307.02  AU 8  agg-KL   213.53     5.1s
+sweep_b0     seed 17 step  2500  R   112.46  K   273.86  R+0.7K   304.16  AU 8  agg-KL   208.78     6.4s
+sweep_b0     seed 17 step  3000  R   110.48  K   282.03  R+0.7K   307.90  AU 8  agg-KL   213.10     7.7s
+sweep_b0     seed 17 step  3500  R   109.02  K   283.62  R+0.7K   307.56  AU 8  agg-KL   211.91     8.9s
+sweep_b0     seed 17 step  4000  R   108.18  K   277.68  R+0.7K   302.56  AU 8  agg-KL   204.33    10.2s
+sweep_b0     seed 17 step  4500  R   107.17  K   279.42  R+0.7K   302.77  AU 8  agg-KL   203.32    11.5s
+sweep_b0     seed 17 step  5000  R   106.44  K   274.70  R+0.7K   298.73  AU 8  agg-KL   197.07    12.8s
+FINAL sweep_b0 seed 17 test: R 107.76  K 277.14  R+K 384.89  R+0.7K 301.75  AU 8  agg-KL 198.41  (13s)
+sweep_b0.1   seed 17 step   500  R   139.06  K    45.20  R+0.7K   170.70  AU 8  agg-KL    24.77     1.3s
+sweep_b0.1   seed 17 step  1000  R   122.26  K    41.02  R+0.7K   150.98  AU 8  agg-KL    18.52     2.6s
+sweep_b0.1   seed 17 step  1500  R   117.08  K    37.90  R+0.7K   143.61  AU 8  agg-KL    14.11     3.9s
+sweep_b0.1   seed 17 step  2000  R   114.00  K    35.39  R+0.7K   138.78  AU 8  agg-KL    11.53     5.1s
+sweep_b0.1   seed 17 step  2500  R   112.26  K    33.48  R+0.7K   135.70  AU 8  agg-KL     9.22     6.4s
+sweep_b0.1   seed 17 step  3000  R   110.71  K    32.10  R+0.7K   133.18  AU 8  agg-KL     7.82     7.7s
+sweep_b0.1   seed 17 step  3500  R   109.31  K    31.38  R+0.7K   131.27  AU 8  agg-KL     6.95     9.0s
+sweep_b0.1   seed 17 step  4000  R   108.46  K    30.41  R+0.7K   129.75  AU 8  agg-KL     6.05    10.3s
+sweep_b0.1   seed 17 step  4500  R   107.55  K    30.29  R+0.7K   128.75  AU 8  agg-KL     5.56    11.6s
+sweep_b0.1   seed 17 step  5000  R   106.72  K    30.13  R+0.7K   127.82  AU 8  agg-KL     5.21    12.9s
+FINAL sweep_b0.1 seed 17 test: R 107.90  K 30.30  R+K 138.20  R+0.7K 129.11  AU 8  agg-KL 5.26  (13s)
+sweep_b0.3   seed 17 step   500  R   137.67  K    26.95  R+0.7K   156.54  AU 8  agg-KL    11.04     1.3s
+sweep_b0.3   seed 17 step  1000  R   123.23  K    24.35  R+0.7K   140.27  AU 8  agg-KL     6.59     2.6s
+sweep_b0.3   seed 17 step  1500  R   118.39  K    23.19  R+0.7K   134.62  AU 8  agg-KL     4.47     3.8s
+sweep_b0.3   seed 17 step  2000  R   115.24  K    22.14  R+0.7K   130.74  AU 8  agg-KL     3.49     5.1s
+sweep_b0.3   seed 17 step  2500  R   113.10  K    21.72  R+0.7K   128.30  AU 8  agg-KL     2.70     6.4s
+sweep_b0.3   seed 17 step  3000  R   111.42  K    21.25  R+0.7K   126.30  AU 8  agg-KL     2.09     7.7s
+sweep_b0.3   seed 17 step  3500  R   109.76  K    21.44  R+0.7K   124.76  AU 8  agg-KL     1.84     8.9s
+sweep_b0.3   seed 17 step  4000  R   108.84  K    20.91  R+0.7K   123.48  AU 8  agg-KL     1.51    10.2s
+sweep_b0.3   seed 17 step  4500  R   107.37  K    21.20  R+0.7K   122.21  AU 8  agg-KL     1.34    11.4s
+sweep_b0.3   seed 17 step  5000  R   106.49  K    21.37  R+0.7K   121.45  AU 8  agg-KL     1.23    12.7s
+FINAL sweep_b0.3 seed 17 test: R 107.23  K 21.43  R+K 128.66  R+0.7K 122.23  AU 8  agg-KL 1.26  (13s)
+sweep_b1     seed 17 step   500  R   143.02  K    14.57  R+0.7K   153.22  AU 8  agg-KL     3.63     1.3s
+sweep_b1     seed 17 step  1000  R   126.84  K    14.76  R+0.7K   137.17  AU 8  agg-KL     1.89     2.6s
+sweep_b1     seed 17 step  1500  R   120.93  K    14.63  R+0.7K   131.17  AU 8  agg-KL     1.25     3.9s
+sweep_b1     seed 17 step  2000  R   117.22  K    14.12  R+0.7K   127.10  AU 8  agg-KL     0.69     5.1s
+sweep_b1     seed 17 step  2500  R   115.07  K    13.91  R+0.7K   124.80  AU 8  agg-KL     0.41     6.4s
+sweep_b1     seed 17 step  3000  R   112.83  K    14.28  R+0.7K   122.83  AU 8  agg-KL     0.40     7.7s
+sweep_b1     seed 17 step  3500  R   110.94  K    14.43  R+0.7K   121.04  AU 8  agg-KL     0.28     9.0s
+sweep_b1     seed 17 step  4000  R   109.93  K    14.28  R+0.7K   119.93  AU 8  agg-KL     0.25    10.3s
+sweep_b1     seed 17 step  4500  R   108.55  K    14.56  R+0.7K   118.75  AU 8  agg-KL     0.20    11.5s
+sweep_b1     seed 17 step  5000  R   107.70  K    14.55  R+0.7K   117.88  AU 8  agg-KL     0.17    12.8s
+FINAL sweep_b1 seed 17 test: R 108.93  K 14.61  R+K 123.54  R+0.7K 119.16  AU 8  agg-KL 0.16  (13s)
+sweep_b2     seed 17 step   500  R   152.27  K     9.66  R+0.7K   159.03  AU 8  agg-KL     2.36     1.3s
+sweep_b2     seed 17 step  1000  R   133.36  K    10.69  R+0.7K   140.84  AU 8  agg-KL     1.09     2.6s
+sweep_b2     seed 17 step  1500  R   126.63  K    10.59  R+0.7K   134.04  AU 8  agg-KL     0.52     3.9s
+sweep_b2     seed 17 step  2000  R   123.23  K    10.19  R+0.7K   130.36  AU 8  agg-KL     0.20     5.2s
+sweep_b2     seed 17 step  2500  R   120.14  K    10.56  R+0.7K   127.53  AU 8  agg-KL     0.12     6.5s
+sweep_b2     seed 17 step  3000  R   117.60  K    10.87  R+0.7K   125.21  AU 8  agg-KL     0.11     7.8s
+sweep_b2     seed 17 step  3500  R   116.34  K    10.97  R+0.7K   124.02  AU 8  agg-KL     0.09     9.0s
+sweep_b2     seed 17 step  4000  R   115.66  K    10.92  R+0.7K   123.30  AU 8  agg-KL     0.10    10.3s
+sweep_b2     seed 17 step  4500  R   114.55  K    11.01  R+0.7K   122.26  AU 8  agg-KL     0.06    11.6s
+sweep_b2     seed 17 step  5000  R   113.89  K    11.02  R+0.7K   121.61  AU 8  agg-KL     0.06    12.9s
+FINAL sweep_b2 seed 17 test: R 115.17  K 11.06  R+K 126.22  R+0.7K 122.91  AU 8  agg-KL 0.05  (13s)
+sweep_b4     seed 17 step   500  R   167.63  K     5.72  R+0.7K   171.63  AU 8  agg-KL     1.54     1.3s
+sweep_b4     seed 17 step  1000  R   148.53  K     6.19  R+0.7K   152.86  AU 8  agg-KL     0.42     2.6s
+sweep_b4     seed 17 step  1500  R   138.73  K     6.58  R+0.7K   143.33  AU 8  agg-KL     0.08     3.9s
+sweep_b4     seed 17 step  2000  R   134.63  K     6.77  R+0.7K   139.37  AU 8  agg-KL     0.06     5.2s
+sweep_b4     seed 17 step  2500  R   131.30  K     7.10  R+0.7K   136.27  AU 8  agg-KL     0.05     6.4s
+sweep_b4     seed 17 step  3000  R   128.48  K     7.41  R+0.7K   133.66  AU 8  agg-KL     0.06     7.7s
+sweep_b4     seed 17 step  3500  R   127.33  K     7.41  R+0.7K   132.52  AU 8  agg-KL     0.05     9.0s
+sweep_b4     seed 17 step  4000  R   126.20  K     7.48  R+0.7K   131.43  AU 8  agg-KL     0.04    10.3s
+sweep_b4     seed 17 step  4500  R   125.41  K     7.53  R+0.7K   130.68  AU 8  agg-KL     0.03    11.6s
+sweep_b4     seed 17 step  5000  R   124.62  K     7.52  R+0.7K   129.88  AU 8  agg-KL     0.03    12.9s
+FINAL sweep_b4 seed 17 test: R 125.70  K 7.56  R+K 133.26  R+0.7K 130.99  AU 8  agg-KL 0.02  (13s)
+canonical    seed 29 step   500  R   141.31  K    18.44  R+0.7K   154.22  AU 8  agg-KL     6.45     1.3s
+canonical    seed 29 step  1000  R   124.70  K    18.02  R+0.7K   137.31  AU 8  agg-KL     3.31     2.6s
+canonical    seed 29 step  1500  R   119.42  K    16.67  R+0.7K   131.09  AU 8  agg-KL     1.90     3.9s
+canonical    seed 29 step  2000  R   115.79  K    16.45  R+0.7K   127.30  AU 8  agg-KL     1.24     5.2s
+canonical    seed 29 step  2500  R   113.50  K    16.11  R+0.7K   124.78  AU 8  agg-KL     0.87     6.5s
+canonical    seed 29 step  3000  R   111.80  K    16.04  R+0.7K   123.03  AU 8  agg-KL     0.62     7.8s
+canonical    seed 29 step  3500  R   110.43  K    16.15  R+0.7K   121.74  AU 8  agg-KL     0.46     9.0s
+canonical    seed 29 step  4000  R   109.27  K    15.99  R+0.7K   120.46  AU 8  agg-KL     0.37    10.3s
+canonical    seed 29 step  4500  R   108.23  K    16.31  R+0.7K   119.65  AU 8  agg-KL     0.30    11.6s
+canonical    seed 29 step  5000  R   107.35  K    16.34  R+0.7K   118.79  AU 8  agg-KL     0.29    12.9s
+FINAL canonical seed 29 test: R 108.39  K 16.46  R+K 124.85  R+0.7K 119.91  AU 8  agg-KL 0.29  (13s)
+beta_all     seed 29 step   500  R   144.87  K    15.10  R+0.7K   155.44  AU 8  agg-KL     4.86     1.3s
+beta_all     seed 29 step  1000  R   126.55  K    15.26  R+0.7K   137.23  AU 8  agg-KL     2.26     2.6s
+beta_all     seed 29 step  1500  R   121.21  K    14.39  R+0.7K   131.29  AU 8  agg-KL     1.21     3.8s
+beta_all     seed 29 step  2000  R   117.42  K    14.18  R+0.7K   127.34  AU 8  agg-KL     0.71     5.1s
+beta_all     seed 29 step  2500  R   115.35  K    13.81  R+0.7K   125.02  AU 8  agg-KL     0.43     6.4s
+beta_all     seed 29 step  3000  R   113.36  K    14.09  R+0.7K   123.22  AU 8  agg-KL     0.30     7.7s
+beta_all     seed 29 step  3500  R   111.85  K    14.26  R+0.7K   121.84  AU 8  agg-KL     0.23     9.0s
+beta_all     seed 29 step  4000  R   110.67  K    14.23  R+0.7K   120.63  AU 8  agg-KL     0.20    10.3s
+beta_all     seed 29 step  4500  R   109.32  K    14.59  R+0.7K   119.53  AU 8  agg-KL     0.18    11.5s
+beta_all     seed 29 step  5000  R   108.33  K    14.68  R+0.7K   118.61  AU 8  agg-KL     0.14    12.8s
+FINAL beta_all seed 29 test: R 109.27  K 14.78  R+K 124.05  R+0.7K 119.62  AU 8  agg-KL 0.15  (13s)
+kl_omitted   seed 29 step   500  R   139.71  K   217.26  R+0.7K   291.79  AU 8  agg-KL   169.60     1.2s
+kl_omitted   seed 29 step  1000  R   124.15  K   243.74  R+0.7K   294.77  AU 8  agg-KL   184.11     2.5s
+kl_omitted   seed 29 step  1500  R   118.40  K   257.84  R+0.7K   298.88  AU 8  agg-KL   189.87     3.7s
+kl_omitted   seed 29 step  2000  R   115.42  K   263.53  R+0.7K   299.89  AU 8  agg-KL   189.42     5.0s
+kl_omitted   seed 29 step  2500  R   113.35  K   268.51  R+0.7K   301.30  AU 8  agg-KL   189.95     6.2s
+kl_omitted   seed 29 step  3000  R   111.77  K   271.27  R+0.7K   301.66  AU 8  agg-KL   190.20     7.4s
+kl_omitted   seed 29 step  3500  R   110.36  K   267.39  R+0.7K   297.54  AU 8  agg-KL   184.45     8.7s
+kl_omitted   seed 29 step  4000  R   109.06  K   265.99  R+0.7K   295.26  AU 8  agg-KL   182.37     9.9s
+kl_omitted   seed 29 step  4500  R   108.20  K   265.77  R+0.7K   294.24  AU 8  agg-KL   180.16    11.2s
+kl_omitted   seed 29 step  5000  R   107.41  K   267.51  R+0.7K   294.66  AU 8  agg-KL   180.37    12.4s
+FINAL kl_omitted seed 29 test: R 108.30  K 272.04  R+K 380.34  R+0.7K 298.73  AU 8  agg-KL 183.33  (12s)
+kl_sign      seed 29 step   500  R 27851434603.06  K 1664910748279914364928.00  R+0.7K 1165437523823791439872.00  AU 8  agg-KL 1664910748279914364928.00     1.5s
+kl_sign      seed 29 step  1000  R 22167310340.19  K 1817294162826265624576.00  R+0.7K 1272105914000553279488.00  AU 8  agg-KL 1817294162826265886720.00     3.0s
+kl_sign      seed 29 step  1500  R 16273400239.64  K 1828733086505773301760.00  R+0.7K 1280113160570314686464.00  AU 8  agg-KL 1828733086505773301760.00     4.5s
+kl_sign      seed 29 step  2000  R 15089007826.32  K 1832123239728477110272.00  R+0.7K 1282486267825022828544.00  AU 8  agg-KL 1832123239728477110272.00     6.0s
+kl_sign      seed 29 step  2500  R 29204336357.06  K 1834003354416194519040.00  R+0.7K 1283802348120540446720.00  AU 8  agg-KL 1834003354416194519040.00     7.5s
+kl_sign      seed 29 step  3000  R 25189721608.16  K 1840801597928484110336.00  R+0.7K 1288561118575128477696.00  AU 8  agg-KL 1840801597928483848192.00     9.0s
+kl_sign      seed 29 step  3500  R 23507170393.80  K 1841988364708566794240.00  R+0.7K 1289391855319503863808.00  AU 8  agg-KL 1841988364708567056384.00    10.5s
+kl_sign      seed 29 step  4000  R 22216487309.31  K 1848227286401186529280.00  R+0.7K 1293759100503047012352.00  AU 8  agg-KL 1848227286401186529280.00    12.0s
+kl_sign      seed 29 step  4500  R 23183343398.26  K 1851269891292598108160.00  R+0.7K 1295888923928001773568.00  AU 8  agg-KL 1851269891292597583872.00    13.5s
+kl_sign      seed 29 step  5000  R 20484301163.83  K 1863282788467996360704.00  R+0.7K 1304297951948081463296.00  AU 8  agg-KL 1863282788467996360704.00    15.0s
+FINAL kl_sign seed 29 test: R 297285849097.41  K 7979773750813594793017344.00  R+K 7979773750813892219502592.00  R+0.7K 5585841625569813029978112.00  AU 8  agg-KL 7979773750813595866759168.00  (15s)
+detach_recon seed 29 step   500  R   545.72  K     0.00  R+0.7K   545.72  AU 0  agg-KL     0.00     1.0s
+detach_recon seed 29 step  1000  R   545.73  K     0.00  R+0.7K   545.73  AU 0  agg-KL     0.00     1.9s
+detach_recon seed 29 step  1500  R   545.73  K     0.00  R+0.7K   545.73  AU 0  agg-KL     0.00     2.9s
+detach_recon seed 29 step  2000  R   545.73  K     0.00  R+0.7K   545.73  AU 0  agg-KL     0.00     3.9s
+detach_recon seed 29 step  2500  R   545.72  K     0.00  R+0.7K   545.72  AU 0  agg-KL     0.00     4.8s
+detach_recon seed 29 step  3000  R   545.72  K     0.00  R+0.7K   545.72  AU 0  agg-KL     0.00     5.8s
+detach_recon seed 29 step  3500  R   545.72  K     0.00  R+0.7K   545.72  AU 0  agg-KL     0.00     6.7s
+detach_recon seed 29 step  4000  R   545.72  K     0.00  R+0.7K   545.72  AU 0  agg-KL     0.00     7.7s
+detach_recon seed 29 step  4500  R   545.73  K     0.00  R+0.7K   545.73  AU 0  agg-KL     0.00     8.7s
+detach_recon seed 29 step  5000  R   545.73  K     0.00  R+0.7K   545.73  AU 0  agg-KL     0.00     9.6s
+FINAL detach_recon seed 29 test: R 545.63  K 0.00  R+K 545.63  R+0.7K 545.63  AU 0  agg-KL 0.00  (10s)
+sweep_b0     seed 29 step   500  R   139.71  K   217.26  R+0.7K   291.79  AU 8  agg-KL   169.60     1.3s
+sweep_b0     seed 29 step  1000  R   124.15  K   243.74  R+0.7K   294.77  AU 8  agg-KL   184.11     2.6s
+sweep_b0     seed 29 step  1500  R   118.40  K   257.84  R+0.7K   298.88  AU 8  agg-KL   189.87     3.9s
+sweep_b0     seed 29 step  2000  R   115.42  K   263.53  R+0.7K   299.89  AU 8  agg-KL   189.42     5.1s
+sweep_b0     seed 29 step  2500  R   113.35  K   268.51  R+0.7K   301.30  AU 8  agg-KL   189.95     6.4s
+sweep_b0     seed 29 step  3000  R   111.77  K   271.27  R+0.7K   301.66  AU 8  agg-KL   190.20     7.7s
+sweep_b0     seed 29 step  3500  R   110.36  K   267.39  R+0.7K   297.54  AU 8  agg-KL   184.45     9.0s
+sweep_b0     seed 29 step  4000  R   109.06  K   265.99  R+0.7K   295.26  AU 8  agg-KL   182.37    10.3s
+sweep_b0     seed 29 step  4500  R   108.20  K   265.77  R+0.7K   294.24  AU 8  agg-KL   180.16    11.6s
+sweep_b0     seed 29 step  5000  R   107.41  K   267.51  R+0.7K   294.66  AU 8  agg-KL   180.37    12.9s
+FINAL sweep_b0 seed 29 test: R 108.30  K 272.04  R+K 380.34  R+0.7K 298.73  AU 8  agg-KL 183.33  (13s)
+sweep_b0.1   seed 29 step   500  R   136.34  K    49.22  R+0.7K   170.79  AU 8  agg-KL    28.50     1.3s
+sweep_b0.1   seed 29 step  1000  R   123.11  K    42.65  R+0.7K   152.97  AU 8  agg-KL    19.65     2.5s
+sweep_b0.1   seed 29 step  1500  R   118.74  K    37.79  R+0.7K   145.20  AU 8  agg-KL    14.40     3.8s
+sweep_b0.1   seed 29 step  2000  R   115.37  K    35.77  R+0.7K   140.41  AU 8  agg-KL    11.87     5.1s
+sweep_b0.1   seed 29 step  2500  R   112.81  K    33.95  R+0.7K   136.57  AU 8  agg-KL    10.11     6.4s
+sweep_b0.1   seed 29 step  3000  R   110.45  K    33.33  R+0.7K   133.78  AU 8  agg-KL     9.07     7.7s
+sweep_b0.1   seed 29 step  3500  R   108.70  K    32.83  R+0.7K   131.68  AU 8  agg-KL     8.08     8.9s
+sweep_b0.1   seed 29 step  4000  R   107.57  K    31.80  R+0.7K   129.83  AU 8  agg-KL     7.08    10.2s
+sweep_b0.1   seed 29 step  4500  R   106.58  K    31.08  R+0.7K   128.34  AU 8  agg-KL     6.24    11.5s
+sweep_b0.1   seed 29 step  5000  R   105.67  K    30.48  R+0.7K   127.01  AU 8  agg-KL     5.82    12.8s
+FINAL sweep_b0.1 seed 29 test: R 106.43  K 30.53  R+K 136.95  R+0.7K 127.79  AU 8  agg-KL 5.73  (13s)
+sweep_b0.3   seed 29 step   500  R   136.84  K    28.79  R+0.7K   156.99  AU 8  agg-KL    12.81     1.3s
+sweep_b0.3   seed 29 step  1000  R   122.69  K    25.97  R+0.7K   140.87  AU 8  agg-KL     7.47     2.6s
+sweep_b0.3   seed 29 step  1500  R   117.36  K    23.43  R+0.7K   133.76  AU 8  agg-KL     4.96     3.8s
+sweep_b0.3   seed 29 step  2000  R   113.59  K    22.85  R+0.7K   129.58  AU 8  agg-KL     3.92     5.1s
+sweep_b0.3   seed 29 step  2500  R   111.65  K    22.24  R+0.7K   127.22  AU 8  agg-KL     3.17     6.4s
+sweep_b0.3   seed 29 step  3000  R   109.94  K    21.84  R+0.7K   125.23  AU 8  agg-KL     2.49     7.7s
+sweep_b0.3   seed 29 step  3500  R   108.71  K    21.78  R+0.7K   123.96  AU 8  agg-KL     2.00     9.0s
+sweep_b0.3   seed 29 step  4000  R   107.67  K    21.22  R+0.7K   122.53  AU 8  agg-KL     1.71    10.3s
+sweep_b0.3   seed 29 step  4500  R   106.63  K    21.28  R+0.7K   121.52  AU 8  agg-KL     1.38    11.5s
+sweep_b0.3   seed 29 step  5000  R   106.02  K    21.20  R+0.7K   120.86  AU 8  agg-KL     1.30    12.8s
+FINAL sweep_b0.3 seed 29 test: R 107.18  K 21.22  R+K 128.40  R+0.7K 122.03  AU 8  agg-KL 1.29  (13s)
+sweep_b1     seed 29 step   500  R   144.87  K    15.10  R+0.7K   155.44  AU 8  agg-KL     4.86     1.3s
+sweep_b1     seed 29 step  1000  R   126.55  K    15.26  R+0.7K   137.23  AU 8  agg-KL     2.26     2.6s
+sweep_b1     seed 29 step  1500  R   121.21  K    14.39  R+0.7K   131.29  AU 8  agg-KL     1.21     3.8s
+sweep_b1     seed 29 step  2000  R   117.42  K    14.18  R+0.7K   127.34  AU 8  agg-KL     0.71     5.1s
+sweep_b1     seed 29 step  2500  R   115.35  K    13.81  R+0.7K   125.02  AU 8  agg-KL     0.43     6.4s
+sweep_b1     seed 29 step  3000  R   113.36  K    14.09  R+0.7K   123.22  AU 8  agg-KL     0.30     7.6s
+sweep_b1     seed 29 step  3500  R   111.85  K    14.26  R+0.7K   121.84  AU 8  agg-KL     0.23     8.9s
+sweep_b1     seed 29 step  4000  R   110.67  K    14.23  R+0.7K   120.63  AU 8  agg-KL     0.20    10.2s
+sweep_b1     seed 29 step  4500  R   109.32  K    14.59  R+0.7K   119.53  AU 8  agg-KL     0.18    11.5s
+sweep_b1     seed 29 step  5000  R   108.33  K    14.68  R+0.7K   118.61  AU 8  agg-KL     0.14    12.8s
+FINAL sweep_b1 seed 29 test: R 109.27  K 14.78  R+K 124.05  R+0.7K 119.62  AU 8  agg-KL 0.15  (13s)
+sweep_b2     seed 29 step   500  R   156.80  K     9.46  R+0.7K   163.43  AU 8  agg-KL     2.67     1.3s
+sweep_b2     seed 29 step  1000  R   134.88  K    10.57  R+0.7K   142.28  AU 8  agg-KL     1.15     2.6s
+sweep_b2     seed 29 step  1500  R   128.13  K    10.22  R+0.7K   135.28  AU 8  agg-KL     0.55     3.9s
+sweep_b2     seed 29 step  2000  R   124.02  K    10.32  R+0.7K   131.24  AU 8  agg-KL     0.29     5.2s
+sweep_b2     seed 29 step  2500  R   121.22  K    10.36  R+0.7K   128.48  AU 8  agg-KL     0.17     6.5s
+sweep_b2     seed 29 step  3000  R   118.98  K    10.56  R+0.7K   126.37  AU 8  agg-KL     0.12     7.8s
+sweep_b2     seed 29 step  3500  R   117.03  K    10.85  R+0.7K   124.63  AU 8  agg-KL     0.09     9.1s
+sweep_b2     seed 29 step  4000  R   116.18  K    10.79  R+0.7K   123.73  AU 8  agg-KL     0.07    10.4s
+sweep_b2     seed 29 step  4500  R   114.47  K    11.04  R+0.7K   122.20  AU 8  agg-KL     0.07    11.7s
+sweep_b2     seed 29 step  5000  R   113.80  K    11.08  R+0.7K   121.56  AU 8  agg-KL     0.05    13.0s
+FINAL sweep_b2 seed 29 test: R 114.99  K 11.18  R+K 126.17  R+0.7K 122.82  AU 8  agg-KL 0.06  (13s)
+sweep_b4     seed 29 step   500  R   171.78  K     5.42  R+0.7K   175.57  AU 8  agg-KL     1.51     1.3s
+sweep_b4     seed 29 step  1000  R   154.86  K     5.52  R+0.7K   158.73  AU 8  agg-KL     0.47     2.6s
+sweep_b4     seed 29 step  1500  R   144.17  K     5.84  R+0.7K   148.26  AU 8  agg-KL     0.12     3.9s
+sweep_b4     seed 29 step  2000  R   138.03  K     6.30  R+0.7K   142.44  AU 8  agg-KL     0.07     5.2s
+sweep_b4     seed 29 step  2500  R   133.92  K     6.63  R+0.7K   138.56  AU 8  agg-KL     0.06     6.4s
+sweep_b4     seed 29 step  3000  R   131.00  K     6.92  R+0.7K   135.84  AU 8  agg-KL     0.05     7.7s
+sweep_b4     seed 29 step  3500  R   127.78  K     7.40  R+0.7K   132.96  AU 8  agg-KL     0.05     9.0s
+sweep_b4     seed 29 step  4000  R   127.85  K     7.14  R+0.7K   132.85  AU 8  agg-KL     0.03    10.3s
+sweep_b4     seed 29 step  4500  R   125.93  K     7.39  R+0.7K   131.10  AU 8  agg-KL     0.03    11.5s
+sweep_b4     seed 29 step  5000  R   125.13  K     7.45  R+0.7K   130.34  AU 8  agg-KL     0.02    12.8s
+FINAL sweep_b4 seed 29 test: R 126.50  K 7.50  R+K 134.00  R+0.7K 131.75  AU 8  agg-KL 0.03  (13s)
+canonical    seed 43 step   500  R   141.10  K    18.16  R+0.7K   153.81  AU 8  agg-KL     6.03     1.3s
+canonical    seed 43 step  1000  R   124.84  K    17.55  R+0.7K   137.12  AU 8  agg-KL     3.43     2.6s
+canonical    seed 43 step  1500  R   118.60  K    16.78  R+0.7K   130.35  AU 8  agg-KL     1.92     3.9s
+canonical    seed 43 step  2000  R   115.34  K    16.38  R+0.7K   126.80  AU 8  agg-KL     1.27     5.2s
+canonical    seed 43 step  2500  R   113.07  K    16.21  R+0.7K   124.42  AU 8  agg-KL     0.93     6.5s
+canonical    seed 43 step  3000  R   111.14  K    16.12  R+0.7K   122.42  AU 8  agg-KL     0.68     7.7s
+canonical    seed 43 step  3500  R   110.17  K    16.00  R+0.7K   121.37  AU 8  agg-KL     0.52     9.0s
+canonical    seed 43 step  4000  R   108.57  K    16.09  R+0.7K   119.83  AU 8  agg-KL     0.37    10.3s
+canonical    seed 43 step  4500  R   107.60  K    16.35  R+0.7K   119.05  AU 8  agg-KL     0.35    11.6s
+canonical    seed 43 step  5000  R   106.92  K    16.05  R+0.7K   118.15  AU 8  agg-KL     0.30    12.9s
+FINAL canonical seed 43 test: R 107.92  K 16.11  R+K 124.03  R+0.7K 119.19  AU 8  agg-KL 0.30  (13s)
+beta_all     seed 43 step   500  R   143.57  K    15.09  R+0.7K   154.13  AU 8  agg-KL     4.42     1.3s
+beta_all     seed 43 step  1000  R   126.83  K    15.00  R+0.7K   137.33  AU 8  agg-KL     2.41     2.6s
+beta_all     seed 43 step  1500  R   120.37  K    14.54  R+0.7K   130.55  AU 8  agg-KL     1.26     3.9s
+beta_all     seed 43 step  2000  R   117.11  K    14.23  R+0.7K   127.07  AU 8  agg-KL     0.75     5.2s
+beta_all     seed 43 step  2500  R   114.78  K    14.09  R+0.7K   124.64  AU 8  agg-KL     0.45     6.4s
+beta_all     seed 43 step  3000  R   112.78  K    14.15  R+0.7K   122.69  AU 8  agg-KL     0.34     7.7s
+beta_all     seed 43 step  3500  R   111.81  K    14.14  R+0.7K   121.71  AU 8  agg-KL     0.26     9.0s
+beta_all     seed 43 step  4000  R   110.16  K    14.21  R+0.7K   120.10  AU 8  agg-KL     0.18    10.3s
+beta_all     seed 43 step  4500  R   109.15  K    14.43  R+0.7K   119.26  AU 8  agg-KL     0.18    11.6s
+beta_all     seed 43 step  5000  R   108.53  K    14.28  R+0.7K   118.53  AU 8  agg-KL     0.17    12.9s
+FINAL beta_all seed 43 test: R 109.61  K 14.34  R+K 123.96  R+0.7K 119.65  AU 8  agg-KL 0.16  (13s)
+kl_omitted   seed 43 step   500  R   139.80  K   201.63  R+0.7K   280.95  AU 8  agg-KL   155.12     1.3s
+kl_omitted   seed 43 step  1000  R   123.79  K   235.68  R+0.7K   288.77  AU 8  agg-KL   175.79     2.5s
+kl_omitted   seed 43 step  1500  R   119.82  K   244.37  R+0.7K   290.88  AU 8  agg-KL   177.03     3.7s
+kl_omitted   seed 43 step  2000  R   116.99  K   255.00  R+0.7K   295.49  AU 8  agg-KL   181.96     5.0s
+kl_omitted   seed 43 step  2500  R   115.07  K   255.72  R+0.7K   294.07  AU 8  agg-KL   178.90     6.3s
+kl_omitted   seed 43 step  3000  R   113.22  K   257.42  R+0.7K   293.42  AU 8  agg-KL   176.62     7.5s
+kl_omitted   seed 43 step  3500  R   111.77  K   258.06  R+0.7K   292.41  AU 8  agg-KL   175.76     8.8s
+kl_omitted   seed 43 step  4000  R   110.13  K   256.42  R+0.7K   289.62  AU 8  agg-KL   173.37    10.0s
+kl_omitted   seed 43 step  4500  R   109.03  K   257.32  R+0.7K   289.15  AU 8  agg-KL   171.99    11.3s
+kl_omitted   seed 43 step  5000  R   107.98  K   263.99  R+0.7K   292.77  AU 8  agg-KL   175.47    12.6s
+FINAL kl_omitted seed 43 test: R 109.18  K 266.51  R+K 375.68  R+0.7K 295.73  AU 8  agg-KL 176.02  (13s)
+kl_sign      seed 43 step   500  R   503.19  K 80437635.37  R+0.7K 56306847.95  AU 8  agg-KL 80438485.18     1.3s
+kl_sign      seed 43 step  1000  R   537.37  K 1336637468.24  R+0.7K 935646765.13  AU 8  agg-KL 1336813053.95     2.7s
+kl_sign      seed 43 step  1500  R   372.50  K 6176344368.58  R+0.7K 4323441430.51  AU 8  agg-KL 6177282964.55     4.0s
+kl_sign      seed 43 step  2000  R   307.54  K 17288360964.82  R+0.7K 12101852982.91  AU 8  agg-KL 17291109334.56     5.4s
+kl_sign      seed 43 step  2500  R   273.48  K 37320411880.61  R+0.7K 26124288589.91  AU 8  agg-KL 37326470330.10     6.7s
+kl_sign      seed 43 step  3000  R   252.90  K 68681411059.78  R+0.7K 48076987994.74  AU 8  agg-KL 68692694342.43     8.0s
+kl_sign      seed 43 step  3500  R   239.61  K 114082208739.86  R+0.7K 79857546357.52  AU 8  agg-KL 114101084270.82     9.3s
+kl_sign      seed 43 step  4000  R   230.55  K 175644123625.08  R+0.7K 122950886768.11  AU 8  agg-KL 175673333689.22    10.8s
+kl_sign      seed 43 step  4500  R   224.18  K 255824532123.15  R+0.7K 179077172710.38  AU 8  agg-KL 255867208205.04    12.3s
+kl_sign      seed 43 step  5000  R   219.55  K 357464984830.45  R+0.7K 250225489600.87  AU 8  agg-KL 357524747636.66    13.7s
+FINAL kl_sign seed 43 test: R 220.17  K 374144302728.34  R+K 374144302948.51  R+0.7K 261901012130.01  AU 8  agg-KL 374146985810.78  (14s)
+detach_recon seed 43 step   500  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     1.0s
+detach_recon seed 43 step  1000  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     1.9s
+detach_recon seed 43 step  1500  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     2.9s
+detach_recon seed 43 step  2000  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     3.8s
+detach_recon seed 43 step  2500  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     4.8s
+detach_recon seed 43 step  3000  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     5.7s
+detach_recon seed 43 step  3500  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     6.7s
+detach_recon seed 43 step  4000  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     7.7s
+detach_recon seed 43 step  4500  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     8.6s
+detach_recon seed 43 step  5000  R   547.10  K     0.00  R+0.7K   547.10  AU 0  agg-KL     0.00     9.6s
+FINAL detach_recon seed 43 test: R 547.36  K 0.00  R+K 547.36  R+0.7K 547.36  AU 0  agg-KL 0.00  (10s)
+sweep_b0     seed 43 step   500  R   139.80  K   201.63  R+0.7K   280.95  AU 8  agg-KL   155.12     1.3s
+sweep_b0     seed 43 step  1000  R   123.79  K   235.68  R+0.7K   288.77  AU 8  agg-KL   175.79     2.6s
+sweep_b0     seed 43 step  1500  R   119.82  K   244.37  R+0.7K   290.88  AU 8  agg-KL   177.03     3.8s
+sweep_b0     seed 43 step  2000  R   116.99  K   255.00  R+0.7K   295.49  AU 8  agg-KL   181.96     5.1s
+sweep_b0     seed 43 step  2500  R   115.07  K   255.72  R+0.7K   294.07  AU 8  agg-KL   178.90     6.4s
+sweep_b0     seed 43 step  3000  R   113.22  K   257.42  R+0.7K   293.42  AU 8  agg-KL   176.62     7.6s
+sweep_b0     seed 43 step  3500  R   111.77  K   258.06  R+0.7K   292.41  AU 8  agg-KL   175.76     8.9s
+sweep_b0     seed 43 step  4000  R   110.13  K   256.42  R+0.7K   289.62  AU 8  agg-KL   173.37    10.2s
+sweep_b0     seed 43 step  4500  R   109.03  K   257.32  R+0.7K   289.15  AU 8  agg-KL   171.99    11.5s
+sweep_b0     seed 43 step  5000  R   107.98  K   263.99  R+0.7K   292.77  AU 8  agg-KL   175.47    12.8s
+FINAL sweep_b0 seed 43 test: R 109.18  K 266.51  R+K 375.68  R+0.7K 295.73  AU 8  agg-KL 176.02  (13s)
+sweep_b0.1   seed 43 step   500  R   135.25  K    49.22  R+0.7K   169.70  AU 8  agg-KL    28.02     1.3s
+sweep_b0.1   seed 43 step  1000  R   119.59  K    43.48  R+0.7K   150.03  AU 8  agg-KL    20.36     2.6s
+sweep_b0.1   seed 43 step  1500  R   114.59  K    39.28  R+0.7K   142.08  AU 8  agg-KL    15.68     3.8s
+sweep_b0.1   seed 43 step  2000  R   111.55  K    36.13  R+0.7K   136.84  AU 8  agg-KL    12.15     5.1s
+sweep_b0.1   seed 43 step  2500  R   109.44  K    34.83  R+0.7K   133.82  AU 8  agg-KL    10.50     6.4s
+sweep_b0.1   seed 43 step  3000  R   108.03  K    33.03  R+0.7K   131.15  AU 8  agg-KL     8.74     7.7s
+sweep_b0.1   seed 43 step  3500  R   107.06  K    32.32  R+0.7K   129.68  AU 8  agg-KL     7.88     8.9s
+sweep_b0.1   seed 43 step  4000  R   105.74  K    31.75  R+0.7K   127.97  AU 8  agg-KL     7.04    10.2s
+sweep_b0.1   seed 43 step  4500  R   105.15  K    31.29  R+0.7K   127.06  AU 8  agg-KL     6.32    11.4s
+sweep_b0.1   seed 43 step  5000  R   104.48  K    30.49  R+0.7K   125.82  AU 8  agg-KL     5.84    12.7s
+FINAL sweep_b0.1 seed 43 test: R 105.76  K 30.57  R+K 136.33  R+0.7K 127.16  AU 8  agg-KL 5.82  (13s)
+sweep_b0.3   seed 43 step   500  R   137.31  K    28.32  R+0.7K   157.14  AU 8  agg-KL    12.26     1.3s
+sweep_b0.3   seed 43 step  1000  R   121.63  K    25.63  R+0.7K   139.57  AU 8  agg-KL     7.70     2.6s
+sweep_b0.3   seed 43 step  1500  R   116.01  K    23.72  R+0.7K   132.61  AU 8  agg-KL     5.18     3.8s
+sweep_b0.3   seed 43 step  2000  R   113.10  K    22.64  R+0.7K   128.94  AU 8  agg-KL     3.65     5.1s
+sweep_b0.3   seed 43 step  2500  R   111.23  K    21.96  R+0.7K   126.61  AU 8  agg-KL     2.81     6.4s
+sweep_b0.3   seed 43 step  3000  R   109.59  K    21.49  R+0.7K   124.64  AU 8  agg-KL     2.17     7.7s
+sweep_b0.3   seed 43 step  3500  R   108.62  K    20.92  R+0.7K   123.26  AU 8  agg-KL     1.92     9.0s
+sweep_b0.3   seed 43 step  4000  R   107.22  K    21.18  R+0.7K   122.05  AU 8  agg-KL     1.67    10.3s
+sweep_b0.3   seed 43 step  4500  R   106.37  K    20.98  R+0.7K   121.06  AU 8  agg-KL     1.39    11.5s
+sweep_b0.3   seed 43 step  5000  R   105.82  K    20.96  R+0.7K   120.49  AU 8  agg-KL     1.34    12.8s
+FINAL sweep_b0.3 seed 43 test: R 107.62  K 20.94  R+K 128.56  R+0.7K 122.28  AU 8  agg-KL 1.34  (13s)
+sweep_b1     seed 43 step   500  R   143.57  K    15.09  R+0.7K   154.13  AU 8  agg-KL     4.42     1.3s
+sweep_b1     seed 43 step  1000  R   126.83  K    15.00  R+0.7K   137.33  AU 8  agg-KL     2.41     2.6s
+sweep_b1     seed 43 step  1500  R   120.37  K    14.54  R+0.7K   130.55  AU 8  agg-KL     1.26     3.9s
+sweep_b1     seed 43 step  2000  R   117.11  K    14.23  R+0.7K   127.07  AU 8  agg-KL     0.75     5.2s
+sweep_b1     seed 43 step  2500  R   114.78  K    14.09  R+0.7K   124.64  AU 8  agg-KL     0.45     6.5s
+sweep_b1     seed 43 step  3000  R   112.78  K    14.15  R+0.7K   122.69  AU 8  agg-KL     0.34     7.8s
+sweep_b1     seed 43 step  3500  R   111.81  K    14.14  R+0.7K   121.71  AU 8  agg-KL     0.26     9.1s
+sweep_b1     seed 43 step  4000  R   110.16  K    14.21  R+0.7K   120.10  AU 8  agg-KL     0.18    10.4s
+sweep_b1     seed 43 step  4500  R   109.15  K    14.43  R+0.7K   119.26  AU 8  agg-KL     0.18    11.7s
+sweep_b1     seed 43 step  5000  R   108.53  K    14.28  R+0.7K   118.53  AU 8  agg-KL     0.17    12.9s
+FINAL sweep_b1 seed 43 test: R 109.61  K 14.34  R+K 123.96  R+0.7K 119.65  AU 8  agg-KL 0.16  (13s)
+sweep_b2     seed 43 step   500  R   153.81  K    10.06  R+0.7K   160.85  AU 8  agg-KL     2.59     1.3s
+sweep_b2     seed 43 step  1000  R   136.27  K    10.30  R+0.7K   143.48  AU 8  agg-KL     1.20     2.6s
+sweep_b2     seed 43 step  1500  R   128.14  K    10.47  R+0.7K   135.47  AU 8  agg-KL     0.53     3.8s
+sweep_b2     seed 43 step  2000  R   124.02  K    10.54  R+0.7K   131.40  AU 8  agg-KL     0.28     5.1s
+sweep_b2     seed 43 step  2500  R   120.80  K    10.61  R+0.7K   128.22  AU 8  agg-KL     0.16     6.4s
+sweep_b2     seed 43 step  3000  R   118.71  K    10.62  R+0.7K   126.15  AU 8  agg-KL     0.12     7.7s
+sweep_b2     seed 43 step  3500  R   116.97  K    10.78  R+0.7K   124.51  AU 8  agg-KL     0.10     9.0s
+sweep_b2     seed 43 step  4000  R   115.56  K    10.89  R+0.7K   123.18  AU 8  agg-KL     0.07    10.3s
+sweep_b2     seed 43 step  4500  R   114.40  K    11.04  R+0.7K   122.13  AU 8  agg-KL     0.07    11.6s
+sweep_b2     seed 43 step  5000  R   113.75  K    11.03  R+0.7K   121.47  AU 8  agg-KL     0.08    12.9s
+FINAL sweep_b2 seed 43 test: R 114.81  K 11.09  R+K 125.90  R+0.7K 122.57  AU 8  agg-KL 0.08  (13s)
+sweep_b4     seed 43 step   500  R   169.18  K     5.81  R+0.7K   173.25  AU 8  agg-KL     1.66     1.3s
+sweep_b4     seed 43 step  1000  R   150.98  K     6.16  R+0.7K   155.29  AU 8  agg-KL     0.66     2.6s
+sweep_b4     seed 43 step  1500  R   141.68  K     6.32  R+0.7K   146.10  AU 8  agg-KL     0.13     3.9s
+sweep_b4     seed 43 step  2000  R   136.69  K     6.70  R+0.7K   141.38  AU 8  agg-KL     0.07     5.2s
+sweep_b4     seed 43 step  2500  R   133.84  K     6.84  R+0.7K   138.63  AU 8  agg-KL     0.04     6.5s
+sweep_b4     seed 43 step  3000  R   130.93  K     7.06  R+0.7K   135.87  AU 8  agg-KL     0.04     7.8s
+sweep_b4     seed 43 step  3500  R   129.24  K     7.15  R+0.7K   134.25  AU 8  agg-KL     0.04     9.1s
+sweep_b4     seed 43 step  4000  R   127.51  K     7.25  R+0.7K   132.59  AU 8  agg-KL     0.03    10.3s
+sweep_b4     seed 43 step  4500  R   126.06  K     7.43  R+0.7K   131.26  AU 8  agg-KL     0.03    11.7s
+sweep_b4     seed 43 step  5000  R   125.11  K     7.50  R+0.7K   130.36  AU 8  agg-KL     0.04    12.9s
+FINAL sweep_b4 seed 43 test: R 125.85  K 7.57  R+K 133.42  R+0.7K 131.15  AU 8  agg-KL 0.04  (13s)
+RUN_FINISHED /home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e3/e3_cpu_01  same init per seed: {'17': True, '29': True, '43': True}

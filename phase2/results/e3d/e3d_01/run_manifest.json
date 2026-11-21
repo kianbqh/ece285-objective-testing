@@ -1,0 +1,39 @@
+{
+  "config": {
+    "steps": 10000,
+    "batch": 128,
+    "lr": 0.0002,
+    "sgd_lr": 0.01,
+    "sgd_momentum": 0.9,
+    "ema": 0.999,
+    "eval_every": 500,
+    "eval_images": 1000,
+    "samples": 10000,
+    "ddim_steps": 100,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "channels": [
+      32,
+      64,
+      128
+    ]
+  },
+  "args": {
+    "run_id": "e3d_01",
+    "pilot": "False",
+    "only": "['canonical', 'target_x0', 'reduction_sum', 'target_bias', 'detach_pred', 'sgd/canonical', 'sgd/reduction_sum', 'bias_0.01', 'bias_0.03']",
+    "seeds": "[17, 29, 43]",
+    "steps": "10000",
+    "samples": "10000",
+    "device": "auto",
+    "data_root": "/home/yul235/private/ECE 285/ece285-objective-testing/pilot-week1/data",
+    "out_root": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e3d"
+  },
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce GTX 1080 Ti",
+  "torch": "2.2.1+cu121",
+  "parameters": 940577
+}

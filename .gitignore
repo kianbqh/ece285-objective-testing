@@ -42,7 +42,11 @@ local-settings.json
 !/pilot-week1/results/external_vae_gpu.json
 !/pilot-week1/results/model_inventory.json
 !/pilot-week1/results/week1_summary.json
-/phase2/results/
+# Results are tracked; the archives are tarballs of the same folders.
+/phase2/results/archives/
+!/phase2/results/**/*.pt
+!/phase2/results/**/*.npz
+!/phase2/results/**/*.log
 /phase2/runs/
 /runs/
 /phase2/e2/targets/
