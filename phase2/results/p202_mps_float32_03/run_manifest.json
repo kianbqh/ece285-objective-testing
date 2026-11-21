@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-07T21:50:46Z",
+  "git_commit": "17b74874ccea672d57be3803617e69aabd3f08b6",
+  "args": {
+    "device": "mps",
+    "family": null,
+    "seeds": null,
+    "run_id": "p202_mps_float32_03"
+  },
+  "device": "mps",
+  "device_name": "mps",
+  "dtype": "float32",
+  "tolerance_profile": {
+    "name": "float32_portable",
+    "atol": 1e-05,
+    "rtol": 0.001,
+    "input_threshold": 1e-05,
+    "gradcheck": false
+  },
+  "torch": "2.7.0",
+  "source_sha256": {
+    "phase2/check_equivalence.py": "14b2bab0a621d3e5c6fdbb4d08769d40df6a99283c4dfb5c7038fcd10bd25c46",
+    "phase2/contracts_c1.py": "35a42b2d2ce4171fa2a4566c2ad8b7dd554790aa727a3478818291efc0391dfd",
+    "phase2/device.py": "3be65d44d05d732602539bef62305e87a85c92d25c9ed89e2b7063de0bb78a6c",
+    "phase2/run_p202.py": "8a3aade8ceb5e143e67d3a9a93e0ee45e2882860fe4ce67534cfd711ec6bfdaa",
+    "pilot-week1/runner.py": "3e22379298875291bd0693b676c29795076b80cac9c5c07f66eddb03c357b002",
+    "pilot-week1/vae_models.py": "361eaa38d8d712ca6101ba3d30dad0e9252b402ce872b003a8142914839149e7",
+    "pilot-week1/ddpm_models.py": "c0687d25e6e8fa21d2ada409678c81cdf55051e762d5e0d0c162977c3c56cfd3",
+    "pilot-week1/math_baselines.py": "3b71519a91041deff63a5c8efc697101865df74811b7720ec5d981b16bc1b6db",
+    "pilot-week1/pilot_preregistration.json": "1d506e4e05d2d3f9a8026f4f57c391ac153f03e39234f1f2120189f860d5107d"
+  },
+  "comparable_with_week1_protocol": false
+}

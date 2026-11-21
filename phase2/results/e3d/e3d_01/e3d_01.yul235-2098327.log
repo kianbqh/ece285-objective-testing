@@ -1,0 +1,585 @@
+=== start Sun Nov 15 00:20:10 PST 2026 on yul235-2098327, commit dabd6ed
+NVIDIA GeForce GTX 1080 Ti, 11264 MiB
+classifier epoch 1: validation accuracy 0.9764
+classifier epoch 2: validation accuracy 0.9814
+E3-D e3d_01_pilot: 1 versions x 1 seeds x 500 steps on NVIDIA GeForce GTX 1080 Ti; 940577 parameters; 0 runs already done
+START canonical seed 17 on yul235-2098327
+canonical          seed 17 step    500 own 0.04903 declared 0.0490 val(EMA) 0.2883 18s
+DONE canonical seed 17: FID 936.6490766057339 failure None (18s train, 7s sampling)
+PILOT: 36.4 ms/step; full grid (9 x 3 x 10000 steps) about 2.7 h of training plus sampling
+classifier epoch 1: validation accuracy 0.9764
+classifier epoch 2: validation accuracy 0.9814
+E3-D e3d_01: 9 versions x 3 seeds x 10000 steps on NVIDIA GeForce GTX 1080 Ti; 940577 parameters; 0 runs already done
+START canonical seed 17 on yul235-2098327
+canonical          seed 17 step    500 own 0.04903 declared 0.0490 val(EMA) 0.2883 18s
+canonical          seed 17 step   1000 own 0.03863 declared 0.0386 val(EMA) 0.0954 36s
+canonical          seed 17 step   1500 own 0.02809 declared 0.0281 val(EMA) 0.0529 54s
+canonical          seed 17 step   2000 own 0.03026 declared 0.0303 val(EMA) 0.0376 73s
+canonical          seed 17 step   2500 own 0.03002 declared 0.0300 val(EMA) 0.0308 93s
+canonical          seed 17 step   3000 own 0.02451 declared 0.0245 val(EMA) 0.0274 114s
+canonical          seed 17 step   3500 own 0.02225 declared 0.0222 val(EMA) 0.0256 136s
+canonical          seed 17 step   4000 own 0.02573 declared 0.0257 val(EMA) 0.0245 155s
+canonical          seed 17 step   4500 own 0.03011 declared 0.0301 val(EMA) 0.0237 175s
+canonical          seed 17 step   5000 own 0.02745 declared 0.0274 val(EMA) 0.0232 195s
+canonical          seed 17 step   5500 own 0.03066 declared 0.0307 val(EMA) 0.0228 215s
+canonical          seed 17 step   6000 own 0.02419 declared 0.0242 val(EMA) 0.0225 235s
+canonical          seed 17 step   6500 own 0.02312 declared 0.0231 val(EMA) 0.0222 254s
+canonical          seed 17 step   7000 own 0.02465 declared 0.0246 val(EMA) 0.0220 274s
+canonical          seed 17 step   7500 own 0.02436 declared 0.0244 val(EMA) 0.0218 294s
+canonical          seed 17 step   8000 own 0.01945 declared 0.0194 val(EMA) 0.0216 314s
+canonical          seed 17 step   8500 own 0.02193 declared 0.0219 val(EMA) 0.0215 334s
+canonical          seed 17 step   9000 own 0.0289 declared 0.0289 val(EMA) 0.0213 352s
+canonical          seed 17 step   9500 own 0.0249 declared 0.0249 val(EMA) 0.0212 370s
+canonical          seed 17 step  10000 own 0.02204 declared 0.0220 val(EMA) 0.0211 388s
+DONE canonical seed 17: FID 20.808307463425535 failure None (388s train, 74s sampling)
+START target_x0 seed 17 on yul235-2098327
+target_x0          seed 17 step    500 own 0.1431 declared 1.7295 val(EMA) 1.3592 18s
+target_x0          seed 17 step   1000 own 0.141 declared 1.7197 val(EMA) 1.5610 37s
+target_x0          seed 17 step   1500 own 0.1541 declared 1.7179 val(EMA) 1.6331 57s
+target_x0          seed 17 step   2000 own 0.1404 declared 1.7459 val(EMA) 1.6679 77s
+target_x0          seed 17 step   2500 own 0.1533 declared 1.7500 val(EMA) 1.6875 97s
+target_x0          seed 17 step   3000 own 0.1535 declared 1.7430 val(EMA) 1.7000 117s
+target_x0          seed 17 step   3500 own 0.1703 declared 1.6996 val(EMA) 1.7075 137s
+target_x0          seed 17 step   4000 own 0.1496 declared 1.7132 val(EMA) 1.7128 157s
+target_x0          seed 17 step   4500 own 0.1389 declared 1.7400 val(EMA) 1.7160 178s
+target_x0          seed 17 step   5000 own 0.1437 declared 1.7468 val(EMA) 1.7186 198s
+target_x0          seed 17 step   5500 own 0.1308 declared 1.7292 val(EMA) 1.7199 218s
+target_x0          seed 17 step   6000 own 0.1475 declared 1.7282 val(EMA) 1.7213 238s
+target_x0          seed 17 step   6500 own 0.1526 declared 1.7424 val(EMA) 1.7218 257s
+target_x0          seed 17 step   7000 own 0.1401 declared 1.7310 val(EMA) 1.7229 275s
+target_x0          seed 17 step   7500 own 0.1526 declared 1.7202 val(EMA) 1.7236 293s
+target_x0          seed 17 step   8000 own 0.1625 declared 1.7201 val(EMA) 1.7241 314s
+target_x0          seed 17 step   8500 own 0.1551 declared 1.7129 val(EMA) 1.7243 334s
+target_x0          seed 17 step   9000 own 0.1373 declared 1.7471 val(EMA) 1.7243 355s
+target_x0          seed 17 step   9500 own 0.137 declared 1.7288 val(EMA) 1.7242 375s
+target_x0          seed 17 step  10000 own 0.1506 declared 1.7161 val(EMA) 1.7244 395s
+DONE target_x0 seed 17: FID 1213.5235378382686 failure None (395s train, 74s sampling)
+START reduction_sum seed 17 on yul235-2098327
+reduction_sum      seed 17 step    500 own 38.44 declared 0.0490 val(EMA) 0.2883 20s
+reduction_sum      seed 17 step   1000 own 30.28 declared 0.0386 val(EMA) 0.0954 39s
+reduction_sum      seed 17 step   1500 own 22.02 declared 0.0281 val(EMA) 0.0529 60s
+reduction_sum      seed 17 step   2000 own 23.72 declared 0.0303 val(EMA) 0.0376 79s
+reduction_sum      seed 17 step   2500 own 23.54 declared 0.0300 val(EMA) 0.0308 97s
+reduction_sum      seed 17 step   3000 own 19.22 declared 0.0245 val(EMA) 0.0274 116s
+reduction_sum      seed 17 step   3500 own 17.44 declared 0.0222 val(EMA) 0.0256 138s
+reduction_sum      seed 17 step   4000 own 20.18 declared 0.0257 val(EMA) 0.0245 160s
+reduction_sum      seed 17 step   4500 own 23.6 declared 0.0301 val(EMA) 0.0237 181s
+reduction_sum      seed 17 step   5000 own 21.52 declared 0.0274 val(EMA) 0.0232 203s
+reduction_sum      seed 17 step   5500 own 24.04 declared 0.0307 val(EMA) 0.0228 222s
+reduction_sum      seed 17 step   6000 own 18.96 declared 0.0242 val(EMA) 0.0225 240s
+reduction_sum      seed 17 step   6500 own 18.12 declared 0.0231 val(EMA) 0.0222 257s
+reduction_sum      seed 17 step   7000 own 19.32 declared 0.0246 val(EMA) 0.0220 275s
+reduction_sum      seed 17 step   7500 own 19.1 declared 0.0244 val(EMA) 0.0218 293s
+reduction_sum      seed 17 step   8000 own 15.25 declared 0.0194 val(EMA) 0.0216 311s
+reduction_sum      seed 17 step   8500 own 17.19 declared 0.0219 val(EMA) 0.0215 328s
+reduction_sum      seed 17 step   9000 own 22.66 declared 0.0289 val(EMA) 0.0213 346s
+reduction_sum      seed 17 step   9500 own 19.52 declared 0.0249 val(EMA) 0.0212 364s
+reduction_sum      seed 17 step  10000 own 17.28 declared 0.0220 val(EMA) 0.0211 382s
+DONE reduction_sum seed 17: FID 20.803021617341074 failure None (382s train, 74s sampling)
+START target_bias seed 17 on yul235-2098327
+target_bias        seed 17 step    500 own 0.04715 declared 0.0521 val(EMA) 0.2822 18s
+target_bias        seed 17 step   1000 own 0.0384 declared 0.0474 val(EMA) 0.0946 36s
+target_bias        seed 17 step   1500 own 0.02794 declared 0.0376 val(EMA) 0.0580 54s
+target_bias        seed 17 step   2000 own 0.03021 declared 0.0421 val(EMA) 0.0452 71s
+target_bias        seed 17 step   2500 own 0.02985 declared 0.0418 val(EMA) 0.0392 90s
+target_bias        seed 17 step   3000 own 0.02462 declared 0.0383 val(EMA) 0.0360 108s
+target_bias        seed 17 step   3500 own 0.02185 declared 0.0363 val(EMA) 0.0342 125s
+target_bias        seed 17 step   4000 own 0.026 declared 0.0330 val(EMA) 0.0332 143s
+target_bias        seed 17 step   4500 own 0.02972 declared 0.0399 val(EMA) 0.0327 162s
+target_bias        seed 17 step   5000 own 0.02767 declared 0.0360 val(EMA) 0.0323 179s
+target_bias        seed 17 step   5500 own 0.03073 declared 0.0415 val(EMA) 0.0321 197s
+target_bias        seed 17 step   6000 own 0.02402 declared 0.0340 val(EMA) 0.0319 215s
+target_bias        seed 17 step   6500 own 0.02322 declared 0.0331 val(EMA) 0.0317 233s
+target_bias        seed 17 step   7000 own 0.02469 declared 0.0331 val(EMA) 0.0316 251s
+target_bias        seed 17 step   7500 own 0.02419 declared 0.0333 val(EMA) 0.0315 269s
+target_bias        seed 17 step   8000 own 0.01939 declared 0.0312 val(EMA) 0.0314 288s
+target_bias        seed 17 step   8500 own 0.02206 declared 0.0298 val(EMA) 0.0313 309s
+target_bias        seed 17 step   9000 own 0.02891 declared 0.0384 val(EMA) 0.0312 328s
+target_bias        seed 17 step   9500 own 0.02494 declared 0.0352 val(EMA) 0.0311 347s
+target_bias        seed 17 step  10000 own 0.02174 declared 0.0328 val(EMA) 0.0310 366s
+DONE target_bias seed 17: FID 779.4145793027235 failure None (366s train, 74s sampling)
+START detach_pred seed 17 on yul235-2098327
+detach_pred        seed 17 step    500 own 1.112 declared 1.1122 val(EMA) 1.1098 19s
+detach_pred        seed 17 step   1000 own 1.113 declared 1.1125 val(EMA) 1.1098 37s
+detach_pred        seed 17 step   1500 own 1.106 declared 1.1057 val(EMA) 1.1098 55s
+detach_pred        seed 17 step   2000 own 1.107 declared 1.1067 val(EMA) 1.1098 75s
+detach_pred        seed 17 step   2500 own 1.11 declared 1.1105 val(EMA) 1.1098 94s
+detach_pred        seed 17 step   3000 own 1.107 declared 1.1067 val(EMA) 1.1098 114s
+detach_pred        seed 17 step   3500 own 1.115 declared 1.1148 val(EMA) 1.1098 134s
+detach_pred        seed 17 step   4000 own 1.112 declared 1.1124 val(EMA) 1.1098 153s
+detach_pred        seed 17 step   4500 own 1.111 declared 1.1114 val(EMA) 1.1098 174s
+detach_pred        seed 17 step   5000 own 1.112 declared 1.1118 val(EMA) 1.1098 194s
+detach_pred        seed 17 step   5500 own 1.109 declared 1.1093 val(EMA) 1.1098 214s
+detach_pred        seed 17 step   6000 own 1.099 declared 1.0991 val(EMA) 1.1098 234s
+detach_pred        seed 17 step   6500 own 1.097 declared 1.0972 val(EMA) 1.1098 253s
+detach_pred        seed 17 step   7000 own 1.108 declared 1.1079 val(EMA) 1.1098 274s
+detach_pred        seed 17 step   7500 own 1.106 declared 1.1062 val(EMA) 1.1098 294s
+detach_pred        seed 17 step   8000 own 1.109 declared 1.1095 val(EMA) 1.1098 315s
+detach_pred        seed 17 step   8500 own 1.112 declared 1.1124 val(EMA) 1.1098 335s
+detach_pred        seed 17 step   9000 own 1.117 declared 1.1168 val(EMA) 1.1098 356s
+detach_pred        seed 17 step   9500 own 1.114 declared 1.1136 val(EMA) 1.1098 379s
+detach_pred        seed 17 step  10000 own 1.103 declared 1.1030 val(EMA) 1.1098 401s
+DONE detach_pred seed 17: FID 677.2126175572199 failure None (401s train, 74s sampling)
+START sgd/canonical seed 17 on yul235-2098327
+sgd/canonical      seed 17 step    500 own 0.05679 declared 0.0568 val(EMA) 0.2750 19s
+sgd/canonical      seed 17 step   1000 own 0.0472 declared 0.0472 val(EMA) 0.1358 39s
+sgd/canonical      seed 17 step   1500 own 0.03647 declared 0.0365 val(EMA) 0.0800 59s
+sgd/canonical      seed 17 step   2000 own 0.03696 declared 0.0370 val(EMA) 0.0538 77s
+sgd/canonical      seed 17 step   2500 own 0.03859 declared 0.0386 val(EMA) 0.0416 95s
+sgd/canonical      seed 17 step   3000 own 0.03001 declared 0.0300 val(EMA) 0.0358 114s
+sgd/canonical      seed 17 step   3500 own 0.02736 declared 0.0274 val(EMA) 0.0328 132s
+sgd/canonical      seed 17 step   4000 own 0.03257 declared 0.0326 val(EMA) 0.0312 151s
+sgd/canonical      seed 17 step   4500 own 0.03568 declared 0.0357 val(EMA) 0.0302 169s
+sgd/canonical      seed 17 step   5000 own 0.03536 declared 0.0354 val(EMA) 0.0294 189s
+sgd/canonical      seed 17 step   5500 own 0.03684 declared 0.0368 val(EMA) 0.0289 209s
+sgd/canonical      seed 17 step   6000 own 0.02921 declared 0.0292 val(EMA) 0.0284 228s
+sgd/canonical      seed 17 step   6500 own 0.02911 declared 0.0291 val(EMA) 0.0280 248s
+sgd/canonical      seed 17 step   7000 own 0.03043 declared 0.0304 val(EMA) 0.0276 268s
+sgd/canonical      seed 17 step   7500 own 0.03088 declared 0.0309 val(EMA) 0.0272 288s
+sgd/canonical      seed 17 step   8000 own 0.02322 declared 0.0232 val(EMA) 0.0269 308s
+sgd/canonical      seed 17 step   8500 own 0.02732 declared 0.0273 val(EMA) 0.0266 327s
+sgd/canonical      seed 17 step   9000 own 0.03496 declared 0.0350 val(EMA) 0.0264 346s
+sgd/canonical      seed 17 step   9500 own 0.0312 declared 0.0312 val(EMA) 0.0261 366s
+sgd/canonical      seed 17 step  10000 own 0.0268 declared 0.0268 val(EMA) 0.0259 386s
+DONE sgd/canonical seed 17: FID 145.31626424827596 failure None (386s train, 74s sampling)
+START sgd/reduction_sum seed 17 on yul235-2098327
+DONE sgd/reduction_sum seed 17: FID None failure {'step': 4, 'error': 'non-finite loss'} (0s train, 73s sampling)
+START bias_0.01 seed 17 on yul235-2098327
+bias_0.01          seed 17 step    500 own 0.04777 declared 0.0476 val(EMA) 0.2871 19s
+bias_0.01          seed 17 step   1000 own 0.03854 declared 0.0387 val(EMA) 0.0946 39s
+bias_0.01          seed 17 step   1500 own 0.02811 declared 0.0282 val(EMA) 0.0525 59s
+bias_0.01          seed 17 step   2000 own 0.03033 declared 0.0307 val(EMA) 0.0375 78s
+bias_0.01          seed 17 step   2500 own 0.03001 declared 0.0304 val(EMA) 0.0307 97s
+bias_0.01          seed 17 step   3000 own 0.02449 declared 0.0249 val(EMA) 0.0274 115s
+bias_0.01          seed 17 step   3500 own 0.02223 declared 0.0228 val(EMA) 0.0255 133s
+bias_0.01          seed 17 step   4000 own 0.02576 declared 0.0257 val(EMA) 0.0245 151s
+bias_0.01          seed 17 step   4500 own 0.03014 declared 0.0303 val(EMA) 0.0237 169s
+bias_0.01          seed 17 step   5000 own 0.02746 declared 0.0274 val(EMA) 0.0232 188s
+bias_0.01          seed 17 step   5500 own 0.03069 declared 0.0309 val(EMA) 0.0229 207s
+bias_0.01          seed 17 step   6000 own 0.0241 declared 0.0242 val(EMA) 0.0225 227s
+bias_0.01          seed 17 step   6500 own 0.02311 declared 0.0232 val(EMA) 0.0223 247s
+bias_0.01          seed 17 step   7000 own 0.02461 declared 0.0246 val(EMA) 0.0221 267s
+bias_0.01          seed 17 step   7500 own 0.02443 declared 0.0244 val(EMA) 0.0219 288s
+bias_0.01          seed 17 step   8000 own 0.01943 declared 0.0197 val(EMA) 0.0217 307s
+bias_0.01          seed 17 step   8500 own 0.02193 declared 0.0219 val(EMA) 0.0215 327s
+bias_0.01          seed 17 step   9000 own 0.02887 declared 0.0289 val(EMA) 0.0214 347s
+bias_0.01          seed 17 step   9500 own 0.02493 declared 0.0251 val(EMA) 0.0213 366s
+bias_0.01          seed 17 step  10000 own 0.02196 declared 0.0221 val(EMA) 0.0212 386s
+DONE bias_0.01 seed 17: FID 54.51525275325912 failure None (386s train, 74s sampling)
+START bias_0.03 seed 17 on yul235-2098327
+bias_0.03          seed 17 step    500 own 0.04908 declared 0.0482 val(EMA) 0.2853 21s
+bias_0.03          seed 17 step   1000 own 0.03865 declared 0.0395 val(EMA) 0.0935 40s
+bias_0.03          seed 17 step   1500 own 0.02809 declared 0.0288 val(EMA) 0.0524 58s
+bias_0.03          seed 17 step   2000 own 0.03037 declared 0.0321 val(EMA) 0.0378 77s
+bias_0.03          seed 17 step   2500 own 0.02991 declared 0.0314 val(EMA) 0.0312 97s
+bias_0.03          seed 17 step   3000 own 0.02443 declared 0.0261 val(EMA) 0.0279 118s
+bias_0.03          seed 17 step   3500 own 0.02219 declared 0.0246 val(EMA) 0.0260 138s
+bias_0.03          seed 17 step   4000 own 0.02586 declared 0.0260 val(EMA) 0.0250 159s
+bias_0.03          seed 17 step   4500 own 0.03038 declared 0.0314 val(EMA) 0.0243 179s
+bias_0.03          seed 17 step   5000 own 0.02747 declared 0.0281 val(EMA) 0.0239 197s
+bias_0.03          seed 17 step   5500 own 0.03071 declared 0.0320 val(EMA) 0.0235 214s
+bias_0.03          seed 17 step   6000 own 0.02406 declared 0.0249 val(EMA) 0.0232 232s
+bias_0.03          seed 17 step   6500 own 0.02309 declared 0.0239 val(EMA) 0.0230 250s
+bias_0.03          seed 17 step   7000 own 0.02456 declared 0.0253 val(EMA) 0.0228 268s
+bias_0.03          seed 17 step   7500 own 0.02437 declared 0.0248 val(EMA) 0.0226 285s
+bias_0.03          seed 17 step   8000 own 0.01936 declared 0.0209 val(EMA) 0.0225 303s
+bias_0.03          seed 17 step   8500 own 0.02195 declared 0.0223 val(EMA) 0.0223 321s
+bias_0.03          seed 17 step   9000 own 0.02884 declared 0.0295 val(EMA) 0.0222 339s
+bias_0.03          seed 17 step   9500 own 0.02499 declared 0.0261 val(EMA) 0.0221 357s
+bias_0.03          seed 17 step  10000 own 0.02193 declared 0.0231 val(EMA) 0.0220 374s
+DONE bias_0.03 seed 17: FID 225.36623997183528 failure None (374s train, 74s sampling)
+START canonical seed 29 on yul235-2098327
+canonical          seed 29 step    500 own 0.04875 declared 0.0487 val(EMA) 0.2818 18s
+canonical          seed 29 step   1000 own 0.03715 declared 0.0372 val(EMA) 0.0905 36s
+canonical          seed 29 step   1500 own 0.03173 declared 0.0317 val(EMA) 0.0514 55s
+canonical          seed 29 step   2000 own 0.0336 declared 0.0336 val(EMA) 0.0377 74s
+canonical          seed 29 step   2500 own 0.02319 declared 0.0232 val(EMA) 0.0314 92s
+canonical          seed 29 step   3000 own 0.02646 declared 0.0265 val(EMA) 0.0279 111s
+canonical          seed 29 step   3500 own 0.02165 declared 0.0217 val(EMA) 0.0260 129s
+canonical          seed 29 step   4000 own 0.02421 declared 0.0242 val(EMA) 0.0247 147s
+canonical          seed 29 step   4500 own 0.02543 declared 0.0254 val(EMA) 0.0239 165s
+canonical          seed 29 step   5000 own 0.02229 declared 0.0223 val(EMA) 0.0233 185s
+canonical          seed 29 step   5500 own 0.0279 declared 0.0279 val(EMA) 0.0229 205s
+canonical          seed 29 step   6000 own 0.02526 declared 0.0253 val(EMA) 0.0225 225s
+canonical          seed 29 step   6500 own 0.02765 declared 0.0277 val(EMA) 0.0222 245s
+canonical          seed 29 step   7000 own 0.02872 declared 0.0287 val(EMA) 0.0220 265s
+canonical          seed 29 step   7500 own 0.02568 declared 0.0257 val(EMA) 0.0218 285s
+canonical          seed 29 step   8000 own 0.02434 declared 0.0243 val(EMA) 0.0216 305s
+canonical          seed 29 step   8500 own 0.02039 declared 0.0204 val(EMA) 0.0215 325s
+canonical          seed 29 step   9000 own 0.02581 declared 0.0258 val(EMA) 0.0213 342s
+canonical          seed 29 step   9500 own 0.0207 declared 0.0207 val(EMA) 0.0212 361s
+canonical          seed 29 step  10000 own 0.01987 declared 0.0199 val(EMA) 0.0211 379s
+DONE canonical seed 29: FID 26.148308579083505 failure None (379s train, 73s sampling)
+START target_x0 seed 29 on yul235-2098327
+target_x0          seed 29 step    500 own 0.1439 declared 1.7147 val(EMA) 1.3893 18s
+target_x0          seed 29 step   1000 own 0.1589 declared 1.6915 val(EMA) 1.5460 39s
+target_x0          seed 29 step   1500 own 0.1474 declared 1.7182 val(EMA) 1.6176 61s
+target_x0          seed 29 step   2000 own 0.139 declared 1.7282 val(EMA) 1.6580 82s
+target_x0          seed 29 step   2500 own 0.1608 declared 1.7329 val(EMA) 1.6820 103s
+target_x0          seed 29 step   3000 own 0.1654 declared 1.7086 val(EMA) 1.6960 124s
+target_x0          seed 29 step   3500 own 0.1606 declared 1.6932 val(EMA) 1.7051 145s
+target_x0          seed 29 step   4000 own 0.1554 declared 1.7210 val(EMA) 1.7114 165s
+target_x0          seed 29 step   4500 own 0.15 declared 1.7459 val(EMA) 1.7154 186s
+target_x0          seed 29 step   5000 own 0.1611 declared 1.7108 val(EMA) 1.7178 207s
+target_x0          seed 29 step   5500 own 0.1306 declared 1.7256 val(EMA) 1.7189 227s
+target_x0          seed 29 step   6000 own 0.1367 declared 1.7415 val(EMA) 1.7196 248s
+target_x0          seed 29 step   6500 own 0.1317 declared 1.7177 val(EMA) 1.7208 268s
+target_x0          seed 29 step   7000 own 0.1343 declared 1.7354 val(EMA) 1.7212 289s
+target_x0          seed 29 step   7500 own 0.148 declared 1.7521 val(EMA) 1.7216 310s
+target_x0          seed 29 step   8000 own 0.1446 declared 1.7277 val(EMA) 1.7220 330s
+target_x0          seed 29 step   8500 own 0.1527 declared 1.7127 val(EMA) 1.7227 349s
+target_x0          seed 29 step   9000 own 0.1347 declared 1.7682 val(EMA) 1.7229 370s
+target_x0          seed 29 step   9500 own 0.1402 declared 1.7260 val(EMA) 1.7235 391s
+target_x0          seed 29 step  10000 own 0.1502 declared 1.7496 val(EMA) 1.7240 410s
+DONE target_x0 seed 29: FID 1272.343932301711 failure None (410s train, 74s sampling)
+START reduction_sum seed 29 on yul235-2098327
+reduction_sum      seed 29 step    500 own 38.22 declared 0.0488 val(EMA) 0.2818 18s
+reduction_sum      seed 29 step   1000 own 29.13 declared 0.0372 val(EMA) 0.0905 38s
+reduction_sum      seed 29 step   1500 own 24.87 declared 0.0317 val(EMA) 0.0514 59s
+reduction_sum      seed 29 step   2000 own 26.34 declared 0.0336 val(EMA) 0.0377 77s
+reduction_sum      seed 29 step   2500 own 18.18 declared 0.0232 val(EMA) 0.0314 94s
+reduction_sum      seed 29 step   3000 own 20.75 declared 0.0265 val(EMA) 0.0279 112s
+reduction_sum      seed 29 step   3500 own 16.98 declared 0.0217 val(EMA) 0.0260 130s
+reduction_sum      seed 29 step   4000 own 18.98 declared 0.0242 val(EMA) 0.0247 148s
+reduction_sum      seed 29 step   4500 own 19.94 declared 0.0254 val(EMA) 0.0239 166s
+reduction_sum      seed 29 step   5000 own 17.48 declared 0.0223 val(EMA) 0.0233 186s
+reduction_sum      seed 29 step   5500 own 21.87 declared 0.0279 val(EMA) 0.0229 206s
+reduction_sum      seed 29 step   6000 own 19.81 declared 0.0253 val(EMA) 0.0225 226s
+reduction_sum      seed 29 step   6500 own 21.68 declared 0.0277 val(EMA) 0.0222 245s
+reduction_sum      seed 29 step   7000 own 22.52 declared 0.0287 val(EMA) 0.0220 263s
+reduction_sum      seed 29 step   7500 own 20.13 declared 0.0257 val(EMA) 0.0218 281s
+reduction_sum      seed 29 step   8000 own 19.09 declared 0.0243 val(EMA) 0.0216 300s
+reduction_sum      seed 29 step   8500 own 15.99 declared 0.0204 val(EMA) 0.0215 320s
+reduction_sum      seed 29 step   9000 own 20.23 declared 0.0258 val(EMA) 0.0213 340s
+reduction_sum      seed 29 step   9500 own 16.23 declared 0.0207 val(EMA) 0.0212 358s
+reduction_sum      seed 29 step  10000 own 15.58 declared 0.0199 val(EMA) 0.0211 376s
+DONE reduction_sum seed 29: FID 26.144600684246598 failure None (376s train, 74s sampling)
+START target_bias seed 29 on yul235-2098327
+target_bias        seed 29 step    500 own 0.04931 declared 0.0573 val(EMA) 0.2837 18s
+target_bias        seed 29 step   1000 own 0.03721 declared 0.0470 val(EMA) 0.0942 36s
+target_bias        seed 29 step   1500 own 0.03159 declared 0.0405 val(EMA) 0.0593 53s
+target_bias        seed 29 step   2000 own 0.03338 declared 0.0419 val(EMA) 0.0473 71s
+target_bias        seed 29 step   2500 own 0.02321 declared 0.0357 val(EMA) 0.0413 89s
+target_bias        seed 29 step   3000 own 0.02658 declared 0.0360 val(EMA) 0.0377 107s
+target_bias        seed 29 step   3500 own 0.02167 declared 0.0294 val(EMA) 0.0357 125s
+target_bias        seed 29 step   4000 own 0.02399 declared 0.0350 val(EMA) 0.0344 143s
+target_bias        seed 29 step   4500 own 0.02562 declared 0.0349 val(EMA) 0.0336 160s
+target_bias        seed 29 step   5000 own 0.02221 declared 0.0315 val(EMA) 0.0330 180s
+target_bias        seed 29 step   5500 own 0.0281 declared 0.0382 val(EMA) 0.0326 200s
+target_bias        seed 29 step   6000 own 0.02513 declared 0.0363 val(EMA) 0.0323 218s
+target_bias        seed 29 step   6500 own 0.02721 declared 0.0374 val(EMA) 0.0320 236s
+target_bias        seed 29 step   7000 own 0.0286 declared 0.0388 val(EMA) 0.0318 254s
+target_bias        seed 29 step   7500 own 0.02565 declared 0.0358 val(EMA) 0.0317 272s
+target_bias        seed 29 step   8000 own 0.02444 declared 0.0355 val(EMA) 0.0315 290s
+target_bias        seed 29 step   8500 own 0.02047 declared 0.0314 val(EMA) 0.0314 308s
+target_bias        seed 29 step   9000 own 0.02581 declared 0.0357 val(EMA) 0.0313 326s
+target_bias        seed 29 step   9500 own 0.02083 declared 0.0282 val(EMA) 0.0312 344s
+target_bias        seed 29 step  10000 own 0.01983 declared 0.0280 val(EMA) 0.0311 362s
+DONE target_bias seed 29: FID 837.1794208331714 failure None (362s train, 73s sampling)
+START detach_pred seed 29 on yul235-2098327
+detach_pred        seed 29 step    500 own 1.096 declared 1.0958 val(EMA) 1.1079 18s
+detach_pred        seed 29 step   1000 own 1.106 declared 1.1064 val(EMA) 1.1079 36s
+detach_pred        seed 29 step   1500 own 1.104 declared 1.1043 val(EMA) 1.1079 55s
+detach_pred        seed 29 step   2000 own 1.11 declared 1.1098 val(EMA) 1.1079 75s
+detach_pred        seed 29 step   2500 own 1.097 declared 1.0965 val(EMA) 1.1079 95s
+detach_pred        seed 29 step   3000 own 1.097 declared 1.0969 val(EMA) 1.1079 116s
+detach_pred        seed 29 step   3500 own 1.107 declared 1.1068 val(EMA) 1.1079 136s
+detach_pred        seed 29 step   4000 own 1.109 declared 1.1093 val(EMA) 1.1079 156s
+detach_pred        seed 29 step   4500 own 1.103 declared 1.1032 val(EMA) 1.1079 176s
+detach_pred        seed 29 step   5000 own 1.097 declared 1.0972 val(EMA) 1.1079 195s
+detach_pred        seed 29 step   5500 own 1.102 declared 1.1017 val(EMA) 1.1079 212s
+detach_pred        seed 29 step   6000 own 1.116 declared 1.1159 val(EMA) 1.1079 230s
+detach_pred        seed 29 step   6500 own 1.099 declared 1.0994 val(EMA) 1.1079 249s
+detach_pred        seed 29 step   7000 own 1.115 declared 1.1150 val(EMA) 1.1079 269s
+detach_pred        seed 29 step   7500 own 1.11 declared 1.1102 val(EMA) 1.1079 288s
+detach_pred        seed 29 step   8000 own 1.096 declared 1.0956 val(EMA) 1.1079 306s
+detach_pred        seed 29 step   8500 own 1.107 declared 1.1074 val(EMA) 1.1079 325s
+detach_pred        seed 29 step   9000 own 1.115 declared 1.1151 val(EMA) 1.1079 345s
+detach_pred        seed 29 step   9500 own 1.109 declared 1.1088 val(EMA) 1.1079 367s
+detach_pred        seed 29 step  10000 own 1.102 declared 1.1022 val(EMA) 1.1079 386s
+DONE detach_pred seed 29: FID 762.4579032573453 failure None (386s train, 73s sampling)
+START sgd/canonical seed 29 on yul235-2098327
+sgd/canonical      seed 29 step    500 own 0.05696 declared 0.0570 val(EMA) 0.1925 20s
+sgd/canonical      seed 29 step   1000 own 0.04341 declared 0.0434 val(EMA) 0.0928 39s
+sgd/canonical      seed 29 step   1500 own 0.03627 declared 0.0363 val(EMA) 0.0604 59s
+sgd/canonical      seed 29 step   2000 own 0.04157 declared 0.0416 val(EMA) 0.0457 78s
+sgd/canonical      seed 29 step   2500 own 0.02812 declared 0.0281 val(EMA) 0.0384 97s
+sgd/canonical      seed 29 step   3000 own 0.0312 declared 0.0312 val(EMA) 0.0345 117s
+sgd/canonical      seed 29 step   3500 own 0.02637 declared 0.0264 val(EMA) 0.0322 137s
+sgd/canonical      seed 29 step   4000 own 0.02946 declared 0.0295 val(EMA) 0.0308 155s
+sgd/canonical      seed 29 step   4500 own 0.03245 declared 0.0325 val(EMA) 0.0298 175s
+sgd/canonical      seed 29 step   5000 own 0.02614 declared 0.0261 val(EMA) 0.0291 196s
+sgd/canonical      seed 29 step   5500 own 0.03356 declared 0.0336 val(EMA) 0.0285 216s
+sgd/canonical      seed 29 step   6000 own 0.03036 declared 0.0304 val(EMA) 0.0280 234s
+sgd/canonical      seed 29 step   6500 own 0.03314 declared 0.0331 val(EMA) 0.0275 253s
+sgd/canonical      seed 29 step   7000 own 0.03415 declared 0.0341 val(EMA) 0.0271 273s
+sgd/canonical      seed 29 step   7500 own 0.0302 declared 0.0302 val(EMA) 0.0268 292s
+sgd/canonical      seed 29 step   8000 own 0.02943 declared 0.0294 val(EMA) 0.0265 311s
+sgd/canonical      seed 29 step   8500 own 0.02494 declared 0.0249 val(EMA) 0.0263 330s
+sgd/canonical      seed 29 step   9000 own 0.03032 declared 0.0303 val(EMA) 0.0260 349s
+sgd/canonical      seed 29 step   9500 own 0.02481 declared 0.0248 val(EMA) 0.0258 369s
+sgd/canonical      seed 29 step  10000 own 0.02425 declared 0.0243 val(EMA) 0.0256 388s
+DONE sgd/canonical seed 29: FID 143.51607144723857 failure None (388s train, 74s sampling)
+START sgd/reduction_sum seed 29 on yul235-2098327
+DONE sgd/reduction_sum seed 29: FID None failure {'step': 4, 'error': 'non-finite loss'} (0s train, 73s sampling)
+START bias_0.01 seed 29 on yul235-2098327
+bias_0.01          seed 29 step    500 own 0.04917 declared 0.0493 val(EMA) 0.2812 20s
+bias_0.01          seed 29 step   1000 own 0.03698 declared 0.0369 val(EMA) 0.0898 39s
+bias_0.01          seed 29 step   1500 own 0.03171 declared 0.0319 val(EMA) 0.0512 59s
+bias_0.01          seed 29 step   2000 own 0.03362 declared 0.0334 val(EMA) 0.0378 79s
+bias_0.01          seed 29 step   2500 own 0.02318 declared 0.0235 val(EMA) 0.0315 99s
+bias_0.01          seed 29 step   3000 own 0.02649 declared 0.0266 val(EMA) 0.0280 119s
+bias_0.01          seed 29 step   3500 own 0.02164 declared 0.0216 val(EMA) 0.0260 139s
+bias_0.01          seed 29 step   4000 own 0.02425 declared 0.0244 val(EMA) 0.0248 159s
+bias_0.01          seed 29 step   4500 own 0.02547 declared 0.0256 val(EMA) 0.0240 179s
+bias_0.01          seed 29 step   5000 own 0.02233 declared 0.0224 val(EMA) 0.0234 198s
+bias_0.01          seed 29 step   5500 own 0.02788 declared 0.0280 val(EMA) 0.0230 218s
+bias_0.01          seed 29 step   6000 own 0.02529 declared 0.0255 val(EMA) 0.0226 240s
+bias_0.01          seed 29 step   6500 own 0.02765 declared 0.0278 val(EMA) 0.0223 260s
+bias_0.01          seed 29 step   7000 own 0.02879 declared 0.0291 val(EMA) 0.0221 280s
+bias_0.01          seed 29 step   7500 own 0.02565 declared 0.0257 val(EMA) 0.0219 301s
+bias_0.01          seed 29 step   8000 own 0.0243 declared 0.0245 val(EMA) 0.0217 320s
+bias_0.01          seed 29 step   8500 own 0.02046 declared 0.0206 val(EMA) 0.0216 338s
+bias_0.01          seed 29 step   9000 own 0.0258 declared 0.0259 val(EMA) 0.0214 358s
+bias_0.01          seed 29 step   9500 own 0.02077 declared 0.0206 val(EMA) 0.0213 378s
+bias_0.01          seed 29 step  10000 own 0.01988 declared 0.0199 val(EMA) 0.0212 398s
+DONE bias_0.01 seed 29: FID 64.80911535728751 failure None (398s train, 74s sampling)
+START bias_0.03 seed 29 on yul235-2098327
+bias_0.03          seed 29 step    500 own 0.04884 declared 0.0498 val(EMA) 0.2799 19s
+bias_0.03          seed 29 step   1000 own 0.03705 declared 0.0378 val(EMA) 0.0888 38s
+bias_0.03          seed 29 step   1500 own 0.03184 declared 0.0320 val(EMA) 0.0515 58s
+bias_0.03          seed 29 step   2000 own 0.03362 declared 0.0335 val(EMA) 0.0385 77s
+bias_0.03          seed 29 step   2500 own 0.02312 declared 0.0246 val(EMA) 0.0323 96s
+bias_0.03          seed 29 step   3000 own 0.02651 declared 0.0272 val(EMA) 0.0288 115s
+bias_0.03          seed 29 step   3500 own 0.02164 declared 0.0219 val(EMA) 0.0268 135s
+bias_0.03          seed 29 step   4000 own 0.02424 declared 0.0252 val(EMA) 0.0255 154s
+bias_0.03          seed 29 step   4500 own 0.0255 declared 0.0265 val(EMA) 0.0247 174s
+bias_0.03          seed 29 step   5000 own 0.02238 declared 0.0231 val(EMA) 0.0241 192s
+bias_0.03          seed 29 step   5500 own 0.02784 declared 0.0288 val(EMA) 0.0236 209s
+bias_0.03          seed 29 step   6000 own 0.02529 declared 0.0266 val(EMA) 0.0233 227s
+bias_0.03          seed 29 step   6500 own 0.02758 declared 0.0285 val(EMA) 0.0230 245s
+bias_0.03          seed 29 step   7000 own 0.02875 declared 0.0303 val(EMA) 0.0228 264s
+bias_0.03          seed 29 step   7500 own 0.02557 declared 0.0265 val(EMA) 0.0226 282s
+bias_0.03          seed 29 step   8000 own 0.02425 declared 0.0255 val(EMA) 0.0225 301s
+bias_0.03          seed 29 step   8500 own 0.02052 declared 0.0218 val(EMA) 0.0223 319s
+bias_0.03          seed 29 step   9000 own 0.02581 declared 0.0267 val(EMA) 0.0222 341s
+bias_0.03          seed 29 step   9500 own 0.02078 declared 0.0209 val(EMA) 0.0221 360s
+bias_0.03          seed 29 step  10000 own 0.01985 declared 0.0204 val(EMA) 0.0220 380s
+DONE bias_0.03 seed 29: FID 206.27534476263781 failure None (380s train, 74s sampling)
+START canonical seed 43 on yul235-2098327
+canonical          seed 43 step    500 own 0.039 declared 0.0390 val(EMA) 0.2742 21s
+canonical          seed 43 step   1000 own 0.02328 declared 0.0233 val(EMA) 0.0875 43s
+canonical          seed 43 step   1500 own 0.03864 declared 0.0386 val(EMA) 0.0503 63s
+canonical          seed 43 step   2000 own 0.02564 declared 0.0256 val(EMA) 0.0371 81s
+canonical          seed 43 step   2500 own 0.02665 declared 0.0267 val(EMA) 0.0307 99s
+canonical          seed 43 step   3000 own 0.02091 declared 0.0209 val(EMA) 0.0273 117s
+canonical          seed 43 step   3500 own 0.02556 declared 0.0256 val(EMA) 0.0254 135s
+canonical          seed 43 step   4000 own 0.02471 declared 0.0247 val(EMA) 0.0243 155s
+canonical          seed 43 step   4500 own 0.02857 declared 0.0286 val(EMA) 0.0235 173s
+canonical          seed 43 step   5000 own 0.022 declared 0.0220 val(EMA) 0.0230 193s
+canonical          seed 43 step   5500 own 0.02572 declared 0.0257 val(EMA) 0.0226 211s
+canonical          seed 43 step   6000 own 0.02182 declared 0.0218 val(EMA) 0.0223 231s
+canonical          seed 43 step   6500 own 0.02536 declared 0.0254 val(EMA) 0.0220 250s
+canonical          seed 43 step   7000 own 0.01996 declared 0.0200 val(EMA) 0.0218 267s
+canonical          seed 43 step   7500 own 0.01972 declared 0.0197 val(EMA) 0.0216 286s
+canonical          seed 43 step   8000 own 0.02855 declared 0.0286 val(EMA) 0.0215 306s
+canonical          seed 43 step   8500 own 0.02415 declared 0.0242 val(EMA) 0.0213 325s
+canonical          seed 43 step   9000 own 0.02224 declared 0.0222 val(EMA) 0.0212 344s
+canonical          seed 43 step   9500 own 0.02318 declared 0.0232 val(EMA) 0.0211 364s
+canonical          seed 43 step  10000 own 0.01917 declared 0.0192 val(EMA) 0.0210 384s
+DONE canonical seed 43: FID 22.420270757647586 failure None (384s train, 74s sampling)
+START target_x0 seed 43 on yul235-2098327
+target_x0          seed 43 step    500 own 0.1564 declared 1.6829 val(EMA) 1.4117 20s
+target_x0          seed 43 step   1000 own 0.1648 declared 1.7154 val(EMA) 1.5796 40s
+target_x0          seed 43 step   1500 own 0.1399 declared 1.7165 val(EMA) 1.6541 60s
+target_x0          seed 43 step   2000 own 0.164 declared 1.7053 val(EMA) 1.6869 80s
+target_x0          seed 43 step   2500 own 0.16 declared 1.7199 val(EMA) 1.7036 98s
+target_x0          seed 43 step   3000 own 0.164 declared 1.7168 val(EMA) 1.7124 117s
+target_x0          seed 43 step   3500 own 0.1624 declared 1.7082 val(EMA) 1.7169 137s
+target_x0          seed 43 step   4000 own 0.1498 declared 1.7284 val(EMA) 1.7193 156s
+target_x0          seed 43 step   4500 own 0.1493 declared 1.7410 val(EMA) 1.7206 176s
+target_x0          seed 43 step   5000 own 0.1449 declared 1.7139 val(EMA) 1.7215 196s
+target_x0          seed 43 step   5500 own 0.1412 declared 1.7398 val(EMA) 1.7218 214s
+target_x0          seed 43 step   6000 own 0.1529 declared 1.7167 val(EMA) 1.7224 233s
+target_x0          seed 43 step   6500 own 0.1426 declared 1.7225 val(EMA) 1.7231 251s
+target_x0          seed 43 step   7000 own 0.1631 declared 1.7072 val(EMA) 1.7234 270s
+target_x0          seed 43 step   7500 own 0.1443 declared 1.7160 val(EMA) 1.7238 288s
+target_x0          seed 43 step   8000 own 0.142 declared 1.7228 val(EMA) 1.7239 306s
+target_x0          seed 43 step   8500 own 0.1458 declared 1.7293 val(EMA) 1.7240 324s
+target_x0          seed 43 step   9000 own 0.1402 declared 1.7228 val(EMA) 1.7241 343s
+target_x0          seed 43 step   9500 own 0.1389 declared 1.7305 val(EMA) 1.7245 362s
+target_x0          seed 43 step  10000 own 0.1692 declared 1.7236 val(EMA) 1.7244 382s
+DONE target_x0 seed 43: FID 1236.275569147618 failure None (382s train, 73s sampling)
+START reduction_sum seed 43 on yul235-2098327
+reduction_sum      seed 43 step    500 own 30.58 declared 0.0390 val(EMA) 0.2742 20s
+reduction_sum      seed 43 step   1000 own 18.25 declared 0.0233 val(EMA) 0.0875 39s
+reduction_sum      seed 43 step   1500 own 30.29 declared 0.0386 val(EMA) 0.0503 59s
+reduction_sum      seed 43 step   2000 own 20.1 declared 0.0256 val(EMA) 0.0371 79s
+reduction_sum      seed 43 step   2500 own 20.9 declared 0.0267 val(EMA) 0.0307 99s
+reduction_sum      seed 43 step   3000 own 16.39 declared 0.0209 val(EMA) 0.0273 119s
+reduction_sum      seed 43 step   3500 own 20.04 declared 0.0256 val(EMA) 0.0254 138s
+reduction_sum      seed 43 step   4000 own 19.37 declared 0.0247 val(EMA) 0.0243 158s
+reduction_sum      seed 43 step   4500 own 22.4 declared 0.0286 val(EMA) 0.0235 178s
+reduction_sum      seed 43 step   5000 own 17.25 declared 0.0220 val(EMA) 0.0230 197s
+reduction_sum      seed 43 step   5500 own 20.16 declared 0.0257 val(EMA) 0.0226 218s
+reduction_sum      seed 43 step   6000 own 17.11 declared 0.0218 val(EMA) 0.0223 237s
+reduction_sum      seed 43 step   6500 own 19.88 declared 0.0254 val(EMA) 0.0220 257s
+reduction_sum      seed 43 step   7000 own 15.65 declared 0.0200 val(EMA) 0.0218 278s
+reduction_sum      seed 43 step   7500 own 15.46 declared 0.0197 val(EMA) 0.0216 298s
+reduction_sum      seed 43 step   8000 own 22.39 declared 0.0286 val(EMA) 0.0215 317s
+reduction_sum      seed 43 step   8500 own 18.93 declared 0.0242 val(EMA) 0.0213 338s
+reduction_sum      seed 43 step   9000 own 17.44 declared 0.0222 val(EMA) 0.0212 358s
+reduction_sum      seed 43 step   9500 own 18.17 declared 0.0232 val(EMA) 0.0211 378s
+reduction_sum      seed 43 step  10000 own 15.03 declared 0.0192 val(EMA) 0.0210 397s
+DONE reduction_sum seed 43: FID 22.417364345300484 failure None (397s train, 74s sampling)
+START target_bias seed 43 on yul235-2098327
+target_bias        seed 43 step    500 own 0.03887 declared 0.0500 val(EMA) 0.2708 18s
+target_bias        seed 43 step   1000 own 0.02279 declared 0.0319 val(EMA) 0.0898 36s
+target_bias        seed 43 step   1500 own 0.03849 declared 0.0478 val(EMA) 0.0595 55s
+target_bias        seed 43 step   2000 own 0.02566 declared 0.0370 val(EMA) 0.0487 73s
+target_bias        seed 43 step   2500 own 0.02646 declared 0.0349 val(EMA) 0.0427 91s
+target_bias        seed 43 step   3000 own 0.02107 declared 0.0304 val(EMA) 0.0391 109s
+target_bias        seed 43 step   3500 own 0.02558 declared 0.0360 val(EMA) 0.0368 126s
+target_bias        seed 43 step   4000 own 0.02468 declared 0.0377 val(EMA) 0.0353 144s
+target_bias        seed 43 step   4500 own 0.02827 declared 0.0390 val(EMA) 0.0343 162s
+target_bias        seed 43 step   5000 own 0.02201 declared 0.0319 val(EMA) 0.0336 180s
+target_bias        seed 43 step   5500 own 0.02538 declared 0.0348 val(EMA) 0.0331 199s
+target_bias        seed 43 step   6000 own 0.02178 declared 0.0313 val(EMA) 0.0327 217s
+target_bias        seed 43 step   6500 own 0.0251 declared 0.0335 val(EMA) 0.0323 237s
+target_bias        seed 43 step   7000 own 0.01986 declared 0.0298 val(EMA) 0.0321 257s
+target_bias        seed 43 step   7500 own 0.01976 declared 0.0311 val(EMA) 0.0318 275s
+target_bias        seed 43 step   8000 own 0.02926 declared 0.0427 val(EMA) 0.0316 294s
+target_bias        seed 43 step   8500 own 0.0244 declared 0.0329 val(EMA) 0.0314 313s
+target_bias        seed 43 step   9000 own 0.02241 declared 0.0325 val(EMA) 0.0313 333s
+target_bias        seed 43 step   9500 own 0.0232 declared 0.0323 val(EMA) 0.0311 353s
+target_bias        seed 43 step  10000 own 0.01924 declared 0.0294 val(EMA) 0.0310 372s
+DONE target_bias seed 43: FID 721.8171893925146 failure None (372s train, 74s sampling)
+START detach_pred seed 43 on yul235-2098327
+detach_pred        seed 43 step    500 own 1.028 declared 1.0283 val(EMA) 1.0303 20s
+detach_pred        seed 43 step   1000 own 1.023 declared 1.0232 val(EMA) 1.0303 40s
+detach_pred        seed 43 step   1500 own 1.037 declared 1.0373 val(EMA) 1.0303 59s
+detach_pred        seed 43 step   2000 own 1.029 declared 1.0287 val(EMA) 1.0303 79s
+detach_pred        seed 43 step   2500 own 1.031 declared 1.0315 val(EMA) 1.0303 99s
+detach_pred        seed 43 step   3000 own 1.026 declared 1.0260 val(EMA) 1.0303 119s
+detach_pred        seed 43 step   3500 own 1.036 declared 1.0358 val(EMA) 1.0303 139s
+detach_pred        seed 43 step   4000 own 1.033 declared 1.0334 val(EMA) 1.0303 157s
+detach_pred        seed 43 step   4500 own 1.033 declared 1.0335 val(EMA) 1.0303 175s
+detach_pred        seed 43 step   5000 own 1.019 declared 1.0195 val(EMA) 1.0303 193s
+detach_pred        seed 43 step   5500 own 1.028 declared 1.0280 val(EMA) 1.0303 213s
+detach_pred        seed 43 step   6000 own 1.03 declared 1.0304 val(EMA) 1.0303 232s
+detach_pred        seed 43 step   6500 own 1.039 declared 1.0393 val(EMA) 1.0303 249s
+detach_pred        seed 43 step   7000 own 1.031 declared 1.0312 val(EMA) 1.0303 267s
+detach_pred        seed 43 step   7500 own 1.024 declared 1.0239 val(EMA) 1.0303 285s
+detach_pred        seed 43 step   8000 own 1.029 declared 1.0293 val(EMA) 1.0303 303s
+detach_pred        seed 43 step   8500 own 1.036 declared 1.0357 val(EMA) 1.0303 321s
+detach_pred        seed 43 step   9000 own 1.024 declared 1.0239 val(EMA) 1.0303 339s
+detach_pred        seed 43 step   9500 own 1.03 declared 1.0297 val(EMA) 1.0303 357s
+detach_pred        seed 43 step  10000 own 1.03 declared 1.0300 val(EMA) 1.0303 374s
+DONE detach_pred seed 43: FID 799.0674496036714 failure None (374s train, 73s sampling)
+START sgd/canonical seed 43 on yul235-2098327
+sgd/canonical      seed 43 step    500 own 0.04959 declared 0.0496 val(EMA) 0.2106 18s
+sgd/canonical      seed 43 step   1000 own 0.02931 declared 0.0293 val(EMA) 0.0977 36s
+sgd/canonical      seed 43 step   1500 own 0.05069 declared 0.0507 val(EMA) 0.0609 53s
+sgd/canonical      seed 43 step   2000 own 0.03273 declared 0.0327 val(EMA) 0.0456 71s
+sgd/canonical      seed 43 step   2500 own 0.0337 declared 0.0337 val(EMA) 0.0383 89s
+sgd/canonical      seed 43 step   3000 own 0.02624 declared 0.0262 val(EMA) 0.0345 106s
+sgd/canonical      seed 43 step   3500 own 0.03156 declared 0.0316 val(EMA) 0.0322 124s
+sgd/canonical      seed 43 step   4000 own 0.03057 declared 0.0306 val(EMA) 0.0308 143s
+sgd/canonical      seed 43 step   4500 own 0.03451 declared 0.0345 val(EMA) 0.0297 163s
+sgd/canonical      seed 43 step   5000 own 0.02643 declared 0.0264 val(EMA) 0.0289 182s
+sgd/canonical      seed 43 step   5500 own 0.03066 declared 0.0307 val(EMA) 0.0283 200s
+sgd/canonical      seed 43 step   6000 own 0.02579 declared 0.0258 val(EMA) 0.0277 218s
+sgd/canonical      seed 43 step   6500 own 0.03015 declared 0.0302 val(EMA) 0.0273 236s
+sgd/canonical      seed 43 step   7000 own 0.02392 declared 0.0239 val(EMA) 0.0269 254s
+sgd/canonical      seed 43 step   7500 own 0.024 declared 0.0240 val(EMA) 0.0266 272s
+sgd/canonical      seed 43 step   8000 own 0.03497 declared 0.0350 val(EMA) 0.0263 292s
+sgd/canonical      seed 43 step   8500 own 0.02924 declared 0.0292 val(EMA) 0.0260 311s
+sgd/canonical      seed 43 step   9000 own 0.02686 declared 0.0269 val(EMA) 0.0257 331s
+sgd/canonical      seed 43 step   9500 own 0.02729 declared 0.0273 val(EMA) 0.0255 350s
+sgd/canonical      seed 43 step  10000 own 0.02346 declared 0.0235 val(EMA) 0.0253 370s
+DONE sgd/canonical seed 43: FID 127.99893075721002 failure None (370s train, 74s sampling)
+START sgd/reduction_sum seed 43 on yul235-2098327
+DONE sgd/reduction_sum seed 43: FID None failure {'step': 4, 'error': 'non-finite loss'} (0s train, 73s sampling)
+START bias_0.01 seed 43 on yul235-2098327
+bias_0.01          seed 43 step    500 own 0.03906 declared 0.0394 val(EMA) 0.2724 20s
+bias_0.01          seed 43 step   1000 own 0.02293 declared 0.0231 val(EMA) 0.0862 39s
+bias_0.01          seed 43 step   1500 own 0.03859 declared 0.0387 val(EMA) 0.0501 59s
+bias_0.01          seed 43 step   2000 own 0.02563 declared 0.0258 val(EMA) 0.0372 79s
+bias_0.01          seed 43 step   2500 own 0.0267 declared 0.0266 val(EMA) 0.0308 99s
+bias_0.01          seed 43 step   3000 own 0.02093 declared 0.0210 val(EMA) 0.0275 119s
+bias_0.01          seed 43 step   3500 own 0.02553 declared 0.0256 val(EMA) 0.0256 139s
+bias_0.01          seed 43 step   4000 own 0.02472 declared 0.0251 val(EMA) 0.0244 159s
+bias_0.01          seed 43 step   4500 own 0.02852 declared 0.0287 val(EMA) 0.0237 178s
+bias_0.01          seed 43 step   5000 own 0.02199 declared 0.0221 val(EMA) 0.0231 198s
+bias_0.01          seed 43 step   5500 own 0.02568 declared 0.0257 val(EMA) 0.0228 216s
+bias_0.01          seed 43 step   6000 own 0.02185 declared 0.0219 val(EMA) 0.0224 235s
+bias_0.01          seed 43 step   6500 own 0.02532 declared 0.0253 val(EMA) 0.0222 255s
+bias_0.01          seed 43 step   7000 own 0.0199 declared 0.0200 val(EMA) 0.0219 274s
+bias_0.01          seed 43 step   7500 own 0.01974 declared 0.0200 val(EMA) 0.0217 292s
+bias_0.01          seed 43 step   8000 own 0.02862 declared 0.0291 val(EMA) 0.0216 311s
+bias_0.01          seed 43 step   8500 own 0.02412 declared 0.0242 val(EMA) 0.0214 331s
+bias_0.01          seed 43 step   9000 own 0.02221 declared 0.0223 val(EMA) 0.0213 352s
+bias_0.01          seed 43 step   9500 own 0.02322 declared 0.0233 val(EMA) 0.0212 372s
+bias_0.01          seed 43 step  10000 own 0.01919 declared 0.0194 val(EMA) 0.0211 392s
+DONE bias_0.01 seed 43: FID 51.802555805398924 failure None (392s train, 73s sampling)
+START bias_0.03 seed 43 on yul235-2098327
+bias_0.03          seed 43 step    500 own 0.03898 declared 0.0404 val(EMA) 0.2701 20s
+bias_0.03          seed 43 step   1000 own 0.0229 declared 0.0237 val(EMA) 0.0851 39s
+bias_0.03          seed 43 step   1500 own 0.03848 declared 0.0395 val(EMA) 0.0506 59s
+bias_0.03          seed 43 step   2000 own 0.02566 declared 0.0268 val(EMA) 0.0381 79s
+bias_0.03          seed 43 step   2500 own 0.02671 declared 0.0272 val(EMA) 0.0319 97s
+bias_0.03          seed 43 step   3000 own 0.02098 declared 0.0217 val(EMA) 0.0285 117s
+bias_0.03          seed 43 step   3500 own 0.02548 declared 0.0265 val(EMA) 0.0266 137s
+bias_0.03          seed 43 step   4000 own 0.02466 declared 0.0263 val(EMA) 0.0254 157s
+bias_0.03          seed 43 step   4500 own 0.02853 declared 0.0295 val(EMA) 0.0246 177s
+bias_0.03          seed 43 step   5000 own 0.02202 declared 0.0229 val(EMA) 0.0241 196s
+bias_0.03          seed 43 step   5500 own 0.02564 declared 0.0264 val(EMA) 0.0237 214s
+bias_0.03          seed 43 step   6000 own 0.02186 declared 0.0225 val(EMA) 0.0233 232s
+bias_0.03          seed 43 step   6500 own 0.02523 declared 0.0257 val(EMA) 0.0231 250s
+bias_0.03          seed 43 step   7000 own 0.0199 declared 0.0207 val(EMA) 0.0228 267s
+bias_0.03          seed 43 step   7500 own 0.0197 declared 0.0209 val(EMA) 0.0226 285s
+bias_0.03          seed 43 step   8000 own 0.02869 declared 0.0306 val(EMA) 0.0224 303s
+bias_0.03          seed 43 step   8500 own 0.02421 declared 0.0248 val(EMA) 0.0223 322s
+bias_0.03          seed 43 step   9000 own 0.02218 declared 0.0232 val(EMA) 0.0221 340s
+bias_0.03          seed 43 step   9500 own 0.02318 declared 0.0239 val(EMA) 0.0220 358s
+bias_0.03          seed 43 step  10000 own 0.01925 declared 0.0204 val(EMA) 0.0219 376s
+DONE bias_0.03 seed 43: FID 189.6369648964835 failure None (376s train, 74s sampling)
+# E3-D report: e3d_01
+
+Small U-Net DDPM on MNIST, seeds [17, 29, 43]. FID: small-classifier features (as in A6), 10,000 DDIM samples (100 steps) from the EMA model against the 10,000 test images. Validation eps-MSE: declared objective on 1,000 held-out images at fixed noise and timesteps, EMA model, last evaluation. Sample mean: average pixel value in [0, 1] (MNIST test mean is about 0.13).
+
+## End state
+
+| Version | Runs | FID | Validation eps-MSE | Sample mean | Stopped early | Train minutes |
+|---|---|---|---|---|---|---|
+| correct (Adam) | 3 | 20.81 to 26.15 | 0.0210 to 0.0211 | 0.163 to 0.165 | none | 6.3 to 6.5 |
+| target_x0 | 3 | 1213.52 to 1272.34 | 1.7240 to 1.7244 | 0.432 to 0.469 | none | 6.4 to 6.8 |
+| reduction_sum | 3 | 20.80 to 26.14 | 0.0210 to 0.0211 | 0.163 to 0.165 | none | 6.3 to 6.6 |
+| target_bias (+0.1) | 3 | 721.82 to 837.18 | 0.0310 to 0.0311 | 0.459 to 0.534 | none | 6.0 to 6.2 |
+| detach_pred | 3 | 677.21 to 799.07 | 1.0303 to 1.1098 | 0.489 to 0.523 | none | 6.2 to 6.7 |
+| correct (SGD) | 3 | 128.00 to 145.32 | 0.0253 to 0.0259 | 0.186 to 0.199 | none | 6.2 to 6.5 |
+| reduction_sum (SGD) | 3 | n/a | n/a | 0.500 | step 4: non-finite loss; step 4: non-finite loss; step 4: non-finite loss | 0.0 |
+| target bias +0.01 | 3 | 51.80 to 64.81 | 0.0211 to 0.0212 | 0.188 to 0.191 | none | 6.4 to 6.6 |
+| target bias +0.03 | 3 | 189.64 to 225.37 | 0.0219 to 0.0220 | 0.284 to 0.321 | none | 6.2 to 6.3 |
+
+## Symptom matrix: what monitoring would have shown
+
+First step at which each signal fires, per seed. Monitors on the own training loss: non-finite, upward trend (100-step mean 2% above its value 500 steps earlier), spike (6 standard deviations above the previous 200 steps), no progress (100-step mean at step 2,000 above 95% of the first 100 steps). Declared objective separates: the plain eps-MSE on the same minibatch stays further from the correct run than 2x the spread between correct runs, for 200 steps (needs a correct implementation).
+
+| Version | Non-finite | Upward trend | Spike | No progress | Declared objective separates |
+|---|---|---|---|---|---|
+| correct (Adam) | never | 4734, 5504, 4173 | never | never | reference |
+| target_x0 | never | 2786, 2258, 5111 | never | never | 3, 3, 2 |
+| reduction_sum | never | 4734, 5504, 4173 | never | never | never |
+| target_bias (+0.1) | never | 4732, 5504, 4172 | never | never | 217, 341, 184 |
+| detach_pred | never | never | never | 2000, 2000, 2000 | 3, 3, 4 |
+| correct (SGD) | never | 4734, 5504, 4172 | never | never | 189, 183, 183 |
+| reduction_sum (SGD) | 4, 4, 4 | never | never | never | never |
+| target bias +0.01 | never | 4734, 5509, 4173 | never | never | never |
+| target bias +0.03 | never | 4733, 5713, 4173 | never | never | never |
+
+## Figures
+
+- `e3d_curves.png`: own training loss and the declared eps-MSE (100-step means) for every run.
+- `e3d_samples.png`: 64 DDIM samples per run; one row per version, one column per seed.
+=== end Sun Nov 15 03:29:20 PST 2026 exit 0

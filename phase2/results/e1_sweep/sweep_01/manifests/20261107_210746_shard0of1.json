@@ -1,0 +1,95 @@
+{
+  "experiment": "E1 sweep",
+  "started_utc": "2026-11-08T05:07:46Z",
+  "args": {
+    "run_id": "sweep_01",
+    "only": null,
+    "family": null,
+    "implementation": null,
+    "scale": 4.0,
+    "shard": "0/1",
+    "device": "cuda",
+    "data_root": "/home/yul235/private/ECE 285/ece285-objective-testing/pilot-week1/data",
+    "out_root": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep",
+    "checkpoint_dir": null,
+    "dry_run": false,
+    "train_only": false,
+    "summarize": false
+  },
+  "git_commit": "75965eb1e9b1c77a2a1d8aca46b04d47d51a79a4",
+  "git_branch": "exp/e1-coverage",
+  "git_dirty": false,
+  "python": "3.11.9",
+  "platform": "Linux-6.1.0-51-amd64-x86_64-with-glibc2.35",
+  "torch": "2.2.1+cu121",
+  "cuda": "12.1",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "settings": {
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "implementations": [
+      "a",
+      "b"
+    ],
+    "timesteps": [
+      25,
+      75,
+      125,
+      175
+    ],
+    "batch": 4,
+    "vae_beta": 0.7,
+    "rule_atol": 1e-07,
+    "rule_rtol": 1e-05,
+    "betas": [
+      0.2,
+      1.3
+    ],
+    "m_atol": 1e-07,
+    "m_rtol": 1e-05,
+    "gradcheck": {
+      "eps": 1e-06,
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "directions": 8
+    },
+    "ddpm_delta_scale": 0.03,
+    "delta_seed": "seed + 2000",
+    "gradcheck_direction_seed": "seed + 1000"
+  },
+  "source_sha256": {
+    "phase2/e1/run_e1.py": "a961716919c9c5fd146550051411b8ddbbd688ff2bea8a5a1b080051b760fc1a",
+    "phase2/e1/rules.py": "dd3748bdb35cef1b9ff720a42c6b5ad08573db230c703ac1079d5ce820420517",
+    "phase2/e1/predictions.py": "e898778c1c0f5f652ae5dbdbdf3a13bff24a603c771f5df0650a9b0e408844ea",
+    "pilot-week1/vae_models.py": "361eaa38d8d712ca6101ba3d30dad0e9252b402ce872b003a8142914839149e7",
+    "pilot-week1/ddpm_models.py": "c0687d25e6e8fa21d2ada409678c81cdf55051e762d5e0d0c162977c3c56cfd3",
+    "pilot-week1/math_baselines.py": "3b71519a91041deff63a5c8efc697101865df74811b7720ec5d981b16bc1b6db",
+    "phase2/e1/sweep_e1.py": "617f630a8d728493cb6dece7d8126b7ab26f25ec0392c1dd7ad18380dc90bc76",
+    "phase2/e1/checkpoints.py": "6d435a19f5792d292955edf6a67a244e84209ec7338240db28ee90681788d56a"
+  },
+  "shard": "0/1",
+  "subs": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "scale": 4.0,
+  "probes_in_shard": 31360,
+  "checkpoint_dir": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e1_sweep/checkpoints",
+  "train": {
+    "seed": 285,
+    "steps": [
+      0,
+      100,
+      1000,
+      5000
+    ],
+    "batch": 64,
+    "lr": 0.001
+  }
+}

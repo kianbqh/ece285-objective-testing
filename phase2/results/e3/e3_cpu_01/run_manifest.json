@@ -1,0 +1,73 @@
+{
+  "started_utc": "2026-11-14T03:21:49Z",
+  "git_commit": "c0cca13a4c080a9992a24ecacfced9654f82e638",
+  "git_dirty": false,
+  "config": {
+    "model": "MLPVAE A",
+    "implementation": "a",
+    "beta": 0.7,
+    "versions": [
+      "canonical",
+      "beta_all",
+      "kl_omitted",
+      "kl_sign",
+      "detach_recon",
+      "sweep_b0",
+      "sweep_b0.1",
+      "sweep_b0.3",
+      "sweep_b1",
+      "sweep_b2",
+      "sweep_b4"
+    ],
+    "beta_sweep": [
+      0.0,
+      0.1,
+      0.3,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "split_seed": 285,
+    "train_size": 55000,
+    "val_size": 5000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "steps": 5000,
+    "eval_every": 500,
+    "trend_val_images": 512,
+    "posterior_draws": 3,
+    "eval_noise_seed": 2026,
+    "noise_seed_offset": 100000,
+    "active_unit_threshold": 0.01,
+    "display_test_images": 32,
+    "prior_samples": 64,
+    "display_seed": 4040,
+    "dtype": "float32"
+  },
+  "args": {
+    "run_id": "e3_cpu_01",
+    "device": "auto",
+    "steps": "5000",
+    "seeds": "[17, 29, 43]",
+    "versions": "['canonical', 'beta_all', 'kl_omitted', 'kl_sign', 'detach_recon', 'sweep_b0', 'sweep_b0.1', 'sweep_b0.3', 'sweep_b1', 'sweep_b2', 'sweep_b4']",
+    "beta_sweep": "True",
+    "data_root": "/home/yul235/private/ECE 285/ece285-objective-testing/pilot-week1/data",
+    "out_root": "/home/yul235/private/ECE 285/ece285-objective-testing/phase2/results/e3"
+  },
+  "device": "cpu",
+  "device_name": "x86_64",
+  "torch": "2.2.1+cu121",
+  "python": "3.11.9",
+  "source_sha256": {
+    "phase2/e3/run_e3.py": "a0d1e3103e88f519194acac01026f33c2db953ded7587ff29cd6aa54324051db",
+    "pilot-week1/vae_models.py": "361eaa38d8d712ca6101ba3d30dad0e9252b402ce872b003a8142914839149e7"
+  },
+  "split_sha256": "dd6bd02d377029f5b544072b68ec15b11e286b517597d0c0f0909786be250452",
+  "data_note": "MNIST pixels in [0, 1], not binarized; Bernoulli NLL as in the pilot",
+  "test_set_use": "final evaluation only, once per model, after training"
+}

@@ -1,0 +1,715 @@
+{
+  "experiment": "a1_ablation",
+  "finished_utc": "2026-11-14T03:29:13Z",
+  "git": {
+    "commit": "c0cca13a4c080a9992a24ecacfced9654f82e638",
+    "branch": "exp/final-experiments",
+    "dirty": false
+  },
+  "torch": "2.2.1+cu121",
+  "probes": 6496,
+  "per_bug": [
+    {
+      "family": "vae",
+      "case": "beta_all",
+      "probes": 406,
+      "caught_by": [
+        "M",
+        "C0",
+        "Enc.",
+        "C1"
+      ],
+      "partial": []
+    },
+    {
+      "family": "vae",
+      "case": "kl_omitted",
+      "probes": 406,
+      "caught_by": [
+        "M",
+        "Enc.",
+        "C1"
+      ],
+      "partial": []
+    },
+    {
+      "family": "vae",
+      "case": "kl_sign",
+      "probes": 406,
+      "caught_by": [
+        "M",
+        "Enc.",
+        "C1"
+      ],
+      "partial": []
+    },
+    {
+      "family": "vae",
+      "case": "detach_recon",
+      "probes": 406,
+      "caught_by": [
+        "S-grad",
+        "M"
+      ],
+      "partial": []
+    },
+    {
+      "family": "ddpm",
+      "case": "target_x0",
+      "probes": 406,
+      "caught_by": [
+        "M",
+        "C0",
+        "C1"
+      ],
+      "partial": []
+    },
+    {
+      "family": "ddpm",
+      "case": "reduction_sum",
+      "probes": 406,
+      "caught_by": [
+        "M",
+        "C0",
+        "C1"
+      ],
+      "partial": []
+    },
+    {
+      "family": "ddpm",
+      "case": "target_bias",
+      "probes": 406,
+      "caught_by": [
+        "M"
+      ],
+      "partial": []
+    },
+    {
+      "family": "ddpm",
+      "case": "detach_pred",
+      "probes": 406,
+      "caught_by": [
+        "S-finite",
+        "S-grad",
+        "M",
+        "C0",
+        "C1"
+      ],
+      "partial": []
+    }
+  ],
+  "per_check": [
+    {
+      "check": "s_finite",
+      "bugs_caught": 1,
+      "false_alarms": 0,
+      "correct_probes": 3248
+    },
+    {
+      "check": "s_gradcheck",
+      "bugs_caught": 2,
+      "false_alarms": 0,
+      "correct_probes": 3248
+    },
+    {
+      "check": "m_reference",
+      "bugs_caught": 8,
+      "false_alarms": 0,
+      "correct_probes": 3248
+    },
+    {
+      "check": "c0",
+      "bugs_caught": 4,
+      "false_alarms": 0,
+      "correct_probes": 3248
+    },
+    {
+      "check": "encoder_rule",
+      "bugs_caught": 3,
+      "false_alarms": 0,
+      "correct_probes": 1218
+    },
+    {
+      "check": "c1",
+      "bugs_caught": 6,
+      "false_alarms": 0,
+      "correct_probes": 3248
+    }
+  ],
+  "minimal_with_m": {
+    "covered": 8,
+    "sets": [
+      [
+        "m_reference"
+      ]
+    ]
+  },
+  "minimal_without_m": {
+    "covered": 7,
+    "sets": [
+      [
+        "s_gradcheck",
+        "c1"
+      ]
+    ],
+    "missed": [
+      "ddpm target_bias"
+    ]
+  },
+  "counts": {
+    "vae/canonical": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "vae/equivalent_reduction": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "vae/distribution_kl": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "vae/frozen_encoder": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "vae/beta_all": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    },
+    "vae/kl_omitted": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    },
+    "vae/kl_sign": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    },
+    "vae/detach_recon": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "encoder_rule": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 0,
+        "other": 406
+      }
+    },
+    "ddpm/canonical": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "ddpm/equivalent_reduction": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "ddpm/weighted_mse": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "ddpm/microbatch_equivalent": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "ddpm/target_x0": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    },
+    "ddpm/reduction_sum": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    },
+    "ddpm/target_bias": {
+      "s_finite": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 0,
+        "pass": 406,
+        "other": 0
+      }
+    },
+    "ddpm/detach_pred": {
+      "s_finite": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "s_gradcheck": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "m_reference": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c0": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      },
+      "c1": {
+        "n": 406,
+        "fail": 406,
+        "pass": 0,
+        "other": 0
+      }
+    }
+  }
+}

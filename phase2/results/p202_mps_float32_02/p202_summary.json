@@ -1,0 +1,563 @@
+{
+  "evaluations": 96,
+  "errors": 0,
+  "tolerance_profile": "float32_portable",
+  "note": "Development ablation on the week-one cases, not unknown-error discovery. Seeds and implementations are repeated probes, not independent errors.",
+  "methods": {
+    "ordinary": {
+      "correct": {
+        "pass": 48
+      },
+      "wrong": {
+        "pass": 42,
+        "fail": 6
+      }
+    },
+    "gradcheck": {
+      "correct": {
+        "not_applicable": 48
+      },
+      "wrong": {
+        "not_applicable": 48
+      }
+    },
+    "math_baseline": {
+      "correct": {
+        "pass": 48
+      },
+      "wrong": {
+        "fail": 48
+      }
+    },
+    "c0": {
+      "correct": {
+        "pass": 48
+      },
+      "wrong": {
+        "fail": 24,
+        "pass": 24
+      }
+    },
+    "encoder": {
+      "correct": {
+        "pass": 18,
+        "not_applicable": 30
+      },
+      "wrong": {
+        "fail": 18,
+        "pass": 6,
+        "not_applicable": 24
+      }
+    },
+    "c1": {
+      "correct": {
+        "pass": 42,
+        "pass_with_gaps": 6
+      },
+      "wrong": {
+        "fail": 36,
+        "pass": 12
+      }
+    }
+  },
+  "case_results": [
+    {
+      "family": "ddpm",
+      "case": "canonical",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "detach_pred",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "fail"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "fail"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "equivalent_reduction",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "microbatch_equivalent",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "reduction_sum",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "fail"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "target_bias",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "target_x0",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "fail"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "ddpm",
+      "case": "weighted_mse",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "beta_all",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "fail"
+        ],
+        "encoder": [
+          "fail"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "canonical",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "pass"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "detach_recon",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "pass"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "distribution_kl",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "pass"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "equivalent_reduction",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "pass"
+        ],
+        "c1": [
+          "pass"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "frozen_encoder",
+      "label": "correct",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "pass"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "not_applicable"
+        ],
+        "c1": [
+          "pass_with_gaps"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "kl_omitted",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "fail"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    },
+    {
+      "family": "vae",
+      "case": "kl_sign",
+      "label": "wrong",
+      "evaluations": 6,
+      "statuses": {
+        "ordinary": [
+          "pass"
+        ],
+        "gradcheck": [
+          "not_applicable"
+        ],
+        "math_baseline": [
+          "fail"
+        ],
+        "c0": [
+          "pass"
+        ],
+        "encoder": [
+          "fail"
+        ],
+        "c1": [
+          "fail"
+        ]
+      }
+    }
+  ],
+  "error_types_detected": {
+    "S-finite": {
+      "detected": 1,
+      "of": 8,
+      "cases": [
+        "detach_pred"
+      ],
+      "correct_types_flagged": []
+    },
+    "S-gradcheck": {
+      "detected": 0,
+      "of": 8,
+      "cases": [],
+      "correct_types_flagged": []
+    },
+    "M": {
+      "detected": 8,
+      "of": 8,
+      "cases": [
+        "detach_pred",
+        "reduction_sum",
+        "target_bias",
+        "target_x0",
+        "beta_all",
+        "detach_recon",
+        "kl_omitted",
+        "kl_sign"
+      ],
+      "correct_types_flagged": []
+    },
+    "C0": {
+      "detected": 4,
+      "of": 8,
+      "cases": [
+        "detach_pred",
+        "reduction_sum",
+        "target_x0",
+        "beta_all"
+      ],
+      "correct_types_flagged": []
+    },
+    "encoder-only": {
+      "detected": 3,
+      "of": 8,
+      "cases": [
+        "beta_all",
+        "kl_omitted",
+        "kl_sign"
+      ],
+      "correct_types_flagged": []
+    },
+    "C1": {
+      "detected": 6,
+      "of": 8,
+      "cases": [
+        "detach_pred",
+        "reduction_sum",
+        "target_x0",
+        "beta_all",
+        "kl_omitted",
+        "kl_sign"
+      ],
+      "correct_types_flagged": []
+    },
+    "S-gradcheck+C1": {
+      "detected": 6,
+      "of": 8,
+      "cases": [
+        "detach_pred",
+        "reduction_sum",
+        "target_x0",
+        "beta_all",
+        "kl_omitted",
+        "kl_sign"
+      ],
+      "correct_types_flagged": []
+    }
+  },
+  "c0_agreement_with_week1": {
+    "matched": 96,
+    "compared": 96
+  }
+}
