@@ -1,0 +1,20 @@
+{
+  "cohorts": [
+    {
+      "cohort": "natural",
+      "model_calls": 48,
+      "supplied_fixtures": 0
+    },
+    {
+      "cohort": "controlled",
+      "model_calls": 18,
+      "supplied_fixtures": 6
+    }
+  ],
+  "model_calls": 66,
+  "input_tokens": 27730,
+  "output_tokens": 15157,
+  "summed_generation_seconds": 1067.7048665999791,
+  "ended_at_cap": 8,
+  "max_output_tokens": 384
+}

@@ -1,0 +1,16 @@
+{
+  "signature": "7b730e0638cd05b0de66e23e2807dfb7cadd05ca97c7719dd81629b18e71e2ae",
+  "seed": 29,
+  "dose": null,
+  "arm": "clean",
+  "checkpoint": "canonical",
+  "prediction_shift": 0.0,
+  "samples": 10000,
+  "feature_fd": 26.074425345549344,
+  "pixel_mean": 0.16495381044686144,
+  "images_sha256": "ed66922277abbfa2fdd1ab0868e4e8d666a7dad6fff80225f87d7de7aad2086e",
+  "first64_float_sha256": "007eba071eba615325d2e0631fdf16c8526ded7c7496f9f564d710053718a5ec",
+  "sampling_seconds": 80.15089829999852,
+  "scoring_seconds": 1.715712799999892,
+  "estimate_sha256": null
+}
