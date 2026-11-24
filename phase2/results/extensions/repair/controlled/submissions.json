@@ -1,0 +1,281 @@
+{
+  "model_revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "seeds": [
+    2701
+  ],
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "planned": 24,
+  "completed": 24,
+  "cohort": "controlled",
+  "model_calls": 18,
+  "records": [
+    {
+      "program_id": "V1-2701",
+      "task": "V1",
+      "arm": "initial",
+      "file": "calls/V1-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "44c7cdad815ff2d794d89bb6afd9b9f094092d14aa80e3c8dcc84c74aca68e85"
+    },
+    {
+      "program_id": "V1-2701",
+      "task": "V1",
+      "arm": "A",
+      "file": "calls/V1-2701-A.json",
+      "response_sha256": "9ab2e65c6dd11f441ecbc767ff4ad8488620d7f8b9cb72b0a9d61338c38537d5",
+      "prompt_sha256": "8df44b65bddb06bd5e9fb2b03e0557013de60a4e1838148f3f2d4c3fc0a5944a",
+      "input_tokens": 358,
+      "output_tokens": 222,
+      "seconds": 15.447976700001163,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V1-2701",
+      "task": "V1",
+      "arm": "B",
+      "file": "calls/V1-2701-B.json",
+      "response_sha256": "2777a04fc537143d45daeaae2034a16bb15380ab0b6c687f532694942de6abe1",
+      "prompt_sha256": "3dbe572f32f607de0707ca1bf1d7c18f83dfc6cdb7cdbd8d32ea2779f791cbb3",
+      "input_tokens": 389,
+      "output_tokens": 315,
+      "seconds": 20.77277790000153,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V1-2701",
+      "task": "V1",
+      "arm": "C",
+      "file": "calls/V1-2701-C.json",
+      "response_sha256": "ca4818180973ef29d7a44edf818bc91497f347e086074cbcb7d5ea02d402719e",
+      "prompt_sha256": "5835aee42e525d34f8f731b5cf576c51b91c1f25039f6eb6be8d0d368b9ab396",
+      "input_tokens": 492,
+      "output_tokens": 384,
+      "seconds": 27.628323900000396,
+      "ended_with_eos": false
+    },
+    {
+      "program_id": "V2-2701",
+      "task": "V2",
+      "arm": "initial",
+      "file": "calls/V2-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "7dbf75600613018cb6ab9fa7f16196c4614656ae6438e7a5d3ed7656de7ae399"
+    },
+    {
+      "program_id": "V2-2701",
+      "task": "V2",
+      "arm": "A",
+      "file": "calls/V2-2701-A.json",
+      "response_sha256": "7c58db0190f4e584342468aaf225d50938739aa6d305c5633250d908c261543f",
+      "prompt_sha256": "890fc775119ccaeccf9322e09ae8a662a6e7caa1a22c8a2b099fcbc35c58c62f",
+      "input_tokens": 390,
+      "output_tokens": 141,
+      "seconds": 9.375772499999584,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V2-2701",
+      "task": "V2",
+      "arm": "B",
+      "file": "calls/V2-2701-B.json",
+      "response_sha256": "a87b708414a6871f49d08721a0bf8e655dda28e01b6750cadef1448d4f7fa18c",
+      "prompt_sha256": "1be37e4684fa0a0461855e0db6a599dd4c5ac2176ccb37431b47c79b4393634e",
+      "input_tokens": 420,
+      "output_tokens": 178,
+      "seconds": 11.787617500001943,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V2-2701",
+      "task": "V2",
+      "arm": "C",
+      "file": "calls/V2-2701-C.json",
+      "response_sha256": "67f1fa8ffe2b11c0aa815d447f8d01aa0075eea980cd81ed6ae81180bfdbac12",
+      "prompt_sha256": "f2bf1e00f74c664e3d1d38c35c1373b39f0043cf8648cbd8bf020a868f76bcd5",
+      "input_tokens": 542,
+      "output_tokens": 257,
+      "seconds": 16.614241299997957,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V3-2701",
+      "task": "V3",
+      "arm": "initial",
+      "file": "calls/V3-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "f49fe6069bb6b59529c72d2f826fa4b2fbec9b462100f4cd979550114ba09456"
+    },
+    {
+      "program_id": "V3-2701",
+      "task": "V3",
+      "arm": "A",
+      "file": "calls/V3-2701-A.json",
+      "response_sha256": "4dd376aba7034af31301c32e57cda1a760e491829773413966d9d8b2d0abb249",
+      "prompt_sha256": "23a4b6d92c18f28decc0afaedade9ddb5874a302f7abbc0aaaae61fd2295ac06",
+      "input_tokens": 390,
+      "output_tokens": 187,
+      "seconds": 12.602534099998593,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V3-2701",
+      "task": "V3",
+      "arm": "B",
+      "file": "calls/V3-2701-B.json",
+      "response_sha256": "605e7cf457b0083226a4254ef722765ac2eb35a032f29b9ce0a6b5887de0515e",
+      "prompt_sha256": "59f60da4e97f06209f0ce2fd4821394699b38ef645e231e6448a3032105eecc3",
+      "input_tokens": 421,
+      "output_tokens": 204,
+      "seconds": 13.278626299997995,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "V3-2701",
+      "task": "V3",
+      "arm": "C",
+      "file": "calls/V3-2701-C.json",
+      "response_sha256": "0cf0726d400c5c162c10e51b597b9d00e380c74de6eacb5a4748eb487961a2d6",
+      "prompt_sha256": "119ab8ea31e9e99b56191de92b8de827035209466a7e398ffb428d98af587e6a",
+      "input_tokens": 558,
+      "output_tokens": 384,
+      "seconds": 26.106505599997035,
+      "ended_with_eos": false
+    },
+    {
+      "program_id": "D1-2701",
+      "task": "D1",
+      "arm": "initial",
+      "file": "calls/D1-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "38957590cea9aeb9e1d30e45ef5cc3eaf915820080b79f114b322b3e22eb9466"
+    },
+    {
+      "program_id": "D1-2701",
+      "task": "D1",
+      "arm": "A",
+      "file": "calls/D1-2701-A.json",
+      "response_sha256": "4c156657c7f2e3960eed74b2327c96a191f7b4bd613e4e0e8155ef3036fa014e",
+      "prompt_sha256": "6a068c7801c482e1ff74ad9223f7ff34256842a75dfc00f509ac04e8fb71287b",
+      "input_tokens": 337,
+      "output_tokens": 111,
+      "seconds": 7.168947800000751,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D1-2701",
+      "task": "D1",
+      "arm": "B",
+      "file": "calls/D1-2701-B.json",
+      "response_sha256": "0bcd84b67a62b647b25e5a8f8e012fb735ab3b913daecb01f8618b7431cdedf6",
+      "prompt_sha256": "9d65c5970091153e4bd02f0a59e8b372762e4ba497e6084741749daad8485104",
+      "input_tokens": 369,
+      "output_tokens": 178,
+      "seconds": 11.853431899999123,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D1-2701",
+      "task": "D1",
+      "arm": "C",
+      "file": "calls/D1-2701-C.json",
+      "response_sha256": "2c5f0cac98d8241f8514024b1e994f8494ac0798fd190edc265853b475979640",
+      "prompt_sha256": "b345a876b6d9aa247b7d4aec0f634ff9692362fe0a6e4132a29a4b00dc84c09a",
+      "input_tokens": 433,
+      "output_tokens": 189,
+      "seconds": 12.326251100002992,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D2-2701",
+      "task": "D2",
+      "arm": "initial",
+      "file": "calls/D2-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "38957590cea9aeb9e1d30e45ef5cc3eaf915820080b79f114b322b3e22eb9466"
+    },
+    {
+      "program_id": "D2-2701",
+      "task": "D2",
+      "arm": "A",
+      "file": "calls/D2-2701-A.json",
+      "response_sha256": "65e7c3641eefd3fa591c79a8489c8142559eb9df25145b33cca2cf8eb9079531",
+      "prompt_sha256": "6427f46a8a2ab9e1538763d8e4dcb7f4cfa065971538347258f05729747ae536",
+      "input_tokens": 333,
+      "output_tokens": 147,
+      "seconds": 9.615340899999865,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D2-2701",
+      "task": "D2",
+      "arm": "B",
+      "file": "calls/D2-2701-B.json",
+      "response_sha256": "deb81d1048c0f0ad1eddc4147eedb547b5e9cda539c57cb993161ed03d46533a",
+      "prompt_sha256": "9e17c4e6637ec2d4a822176cbb1c582c7d8889ace1faa3932b99c9a65312103f",
+      "input_tokens": 362,
+      "output_tokens": 198,
+      "seconds": 13.178310800001782,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D2-2701",
+      "task": "D2",
+      "arm": "C",
+      "file": "calls/D2-2701-C.json",
+      "response_sha256": "2aa9e0c8f821a673a7569ce5919e0887036d1bdd1fde3e214fbc859212288048",
+      "prompt_sha256": "473b0e4cbe89e85c5057ccdfb27761d5a294113095c84dc3cbfc874a47f8f7d2",
+      "input_tokens": 423,
+      "output_tokens": 162,
+      "seconds": 10.989239599999564,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D3-2701",
+      "task": "D3",
+      "arm": "initial",
+      "file": "calls/D3-2701-initial.json",
+      "origin": "controlled_fixture",
+      "response_sha256": "58b5a1f53b60044eef985e892fe42565a777072c1b5b76e05ddca5e711a682cd"
+    },
+    {
+      "program_id": "D3-2701",
+      "task": "D3",
+      "arm": "A",
+      "file": "calls/D3-2701-A.json",
+      "response_sha256": "e0b388b59f1fc3858b5b1f54890cdb66507f6dfdb152d434d5e6e3d1fb315609",
+      "prompt_sha256": "9687656111ce70fa02c2ca07db59f4f253454e063a895bdc743e7608d0d79ad1",
+      "input_tokens": 384,
+      "output_tokens": 137,
+      "seconds": 9.095755199999985,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D3-2701",
+      "task": "D3",
+      "arm": "B",
+      "file": "calls/D3-2701-B.json",
+      "response_sha256": "6f466a4d7773bccdc8e113b642d9fab4e231ec115a13828620aef3e652784981",
+      "prompt_sha256": "4e69e233e5020c18f6a7ecd94c09246ebba11a0812438e2c89e8e08cdae581ed",
+      "input_tokens": 417,
+      "output_tokens": 235,
+      "seconds": 15.479161600000225,
+      "ended_with_eos": true
+    },
+    {
+      "program_id": "D3-2701",
+      "task": "D3",
+      "arm": "C",
+      "file": "calls/D3-2701-C.json",
+      "response_sha256": "47fb9a234a9ad6e1c6724bd3f46450efb917daeb08fc073808b7f86fba779e7b",
+      "prompt_sha256": "b3e8176d5bd8f1ae12eb523ce9f49638dbca1e1d834fe2982abd1c49fc4e72f2",
+      "input_tokens": 478,
+      "output_tokens": 245,
+      "seconds": 16.043542100000195,
+      "ended_with_eos": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "program_id": "D3-2701",
+  "task": "D3",
+  "arm": "initial",
+  "origin": "controlled_fixture",
+  "response": "```python\nimport torch\nimport torch.nn.functional as F\n\ndef objective(a, b, c, d, w):\n    v = d.sqrt()[:, None, None, None]*b + (1-d).sqrt()[:, None, None, None]*c\n    e = (a-v).square().flatten(1).mean(1)\n    return (w*e).mean()\n```",
+  "response_sha256": "58b5a1f53b60044eef985e892fe42565a777072c1b5b76e05ddca5e711a682cd"
+}

@@ -1,0 +1,8 @@
+{
+  "program_id": "D2-2701",
+  "task": "D2",
+  "arm": "initial",
+  "origin": "controlled_fixture",
+  "response": "```python\nimport torch\nimport torch.nn.functional as F\n\ndef objective(a, b, c, d, w):\n    e = (a-b).square().flatten(1).mean(1)\n    return (w*e).sum() / w.sum()\n```",
+  "response_sha256": "38957590cea9aeb9e1d30e45ef5cc3eaf915820080b79f114b322b3e22eb9466"
+}

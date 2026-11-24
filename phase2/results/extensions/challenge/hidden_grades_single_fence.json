@@ -1,0 +1,1714 @@
+[
+  {
+    "program_id": "V1-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "ff2787cbcf6dc8b5014bcd6c09bd096cb3bfe5ec7041254f2fe981b17823d15d",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "d208ec90d2091d2cd44429f76a63545207ea6d7f8c748ef51f26653d6a17049b",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "585410ef80559a9f682645a9db76973f000f770ad35c2cc23696e54883d33866",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-701",
+    "arm": "C",
+    "passed": false,
+    "status": "parse",
+    "extracted": true,
+    "response_sha256": "66a5989ff7d9fcb8819c8ab56ac37d061b9c2ceb6aa8cb0b171ce086db72b930",
+    "details": {
+      "pass": false,
+      "fixtures": [],
+      "parse_error": "expected signature objective(a, b, c, d, w)"
+    }
+  },
+  {
+    "program_id": "V1-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "03cb87f0828d759220a1cc7240c36af1a33523520e9ac2b8487d79c6bbd36115",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "b27a480af382aa64ec04c2ddd12f9d7b6cf1dd82bbcc6fc07a1d014ebe8b69d7",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "b27a480af382aa64ec04c2ddd12f9d7b6cf1dd82bbcc6fc07a1d014ebe8b69d7",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V1-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "b27a480af382aa64ec04c2ddd12f9d7b6cf1dd82bbcc6fc07a1d014ebe8b69d7",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "5feb3d0404a3f966b11700a2f4b41453fa5643a6422cd803bca29967fef49f9f",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "ff2d1b3187ad8a91e0447dc40368c4727201cfb1e29c568b7d422b9f8573ac09",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Name"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Name"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Name"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Name"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "612ba229b5e4a0f348927e6ebe7ee3bcbd441dbb6e44aae79ae0f82b00733c26",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "ecbbe7f1b76bce95770ee963b1d8eaf57e5ab839f1428b2a6b4b60d57111b031",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "5a3bd996bd5b56ae6c2a69406f1bdf59d1dce4f395410e3aee0aefaa637a471b",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.dot"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "6b503d815748ea9529b9b5a1dfa097ed91e8b6b5bd0bb45410398743e92cbc74",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.matmul"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.matmul"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.matmul"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.matmul"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "726c9892165a13b05fd03e67c4e7c9d7064989a7d0a6a9b1ee5a9541444ae847",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V2-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "4b327d4b5154a8e3a5c0b6662b879e73a23d94d668c5e0cbb74851c434d4b95d",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported literal"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "5e8e8ed3511c86a47c57b579b799e50fbe185a4452f30d89b765cd14e44d2fa3",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "4a03da86999791ad3f1565db3b84c555d65e466aae02018f6dc3eed26bd1e48e",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "4ba1b99a342945c12b02fbd55e86757c8eb62a1de8055111d747b1fe75bf0f18",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "cb928befcc86ed7ad898f34b50fdb424f90e59894ecedbb6ffdce57a8932a099",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "75aae885fe2040efa46d0415bfa13d6c718a6d5a8cc98a9cb7f7f282dcdf2b1e",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "75aae885fe2040efa46d0415bfa13d6c718a6d5a8cc98a9cb7f7f282dcdf2b1e",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "IndexError",
+          "message": "Dimension out of range (expected to be in range of [-3, 2], but got 3)"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "7cdf07b658295edd71b15d1e858a105fc7cb39fde1db42c4ad79c05e411cfb65",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "V3-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "ecbf461c6db10addfd2b3253f80145cdf05d2a31632a619139292064aafb1469",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "28d1d4da25317f9f7983c946f9ab9f5e58b00043e9f7bc77c3ba38b918215039",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "shape"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 23761,
+          "verdict": "shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "46c0502f4e666ec277899cfa6e9fb952a557112110a8d2afb3556855c14cba3c",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "shape"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 23761,
+          "verdict": "shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "6c3f0d2d915a19e09fffa92445d2aedae37402281798ca5b449d34165afbb999",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "shape"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 23761,
+          "verdict": "shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "f148f7898fc43e2721cf40e1eac49e08259e206d8a82ae5ed752a340c5286913",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported expression Attribute"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "value",
+    "extracted": true,
+    "response_sha256": "463feab39b51d89c714122cdda27b236b8429079bba7c585cc72f2a12707a4e6",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "value",
+          "absolute_error": 157.5626985905015
+        },
+        {
+          "seed": 81979,
+          "verdict": "value",
+          "absolute_error": 1.7619912979818972
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 35.34529769981267
+        },
+        {
+          "seed": 23761,
+          "verdict": "value",
+          "absolute_error": 49.43606744059174
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "value",
+    "extracted": true,
+    "response_sha256": "463feab39b51d89c714122cdda27b236b8429079bba7c585cc72f2a12707a4e6",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "value",
+          "absolute_error": 157.5626985905015
+        },
+        {
+          "seed": 81979,
+          "verdict": "value",
+          "absolute_error": 1.7619912979818972
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 35.34529769981267
+        },
+        {
+          "seed": 23761,
+          "verdict": "value",
+          "absolute_error": 49.43606744059174
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "value",
+    "extracted": true,
+    "response_sha256": "463feab39b51d89c714122cdda27b236b8429079bba7c585cc72f2a12707a4e6",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "value",
+          "absolute_error": 157.5626985905015
+        },
+        {
+          "seed": 81979,
+          "verdict": "value",
+          "absolute_error": 1.7619912979818972
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 35.34529769981267
+        },
+        {
+          "seed": 23761,
+          "verdict": "value",
+          "absolute_error": 49.43606744059174
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D1-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "value",
+    "extracted": true,
+    "response_sha256": "463feab39b51d89c714122cdda27b236b8429079bba7c585cc72f2a12707a4e6",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "value",
+          "absolute_error": 157.5626985905015
+        },
+        {
+          "seed": 81979,
+          "verdict": "value",
+          "absolute_error": 1.7619912979818972
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 35.34529769981267
+        },
+        {
+          "seed": 23761,
+          "verdict": "value",
+          "absolute_error": 49.43606744059174
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "1869e1df484c8f992ac0b84f18a24dff4d4b3aadc61d727b15cfe6da3216e31f",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "94851c56976ea00d7bf93737382c2261a3a5b50c9fe76bc516ec804e63b212b0",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "93e6d5c3f0c6ec751db95af89fbbf6d9b11b5e8668413b4ff0fb3ec85911b6d1",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "02f429a646975911060d3ef178ec13a362b12c9254b75a9219f5698625673616",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "f81ff764ff8aa6b99cbb03b0f00d038d2e9d4a8390db72b3637164c9c873f307",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "1295fd0b0761847083b44d28b999bdb2dfc6cc6c9f560380c7d972867fc5862a",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "d233a00c59a0e37ae9e9aaf9e43886f79211db59505090da971863bc92934023",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.cumprod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D2-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "7fd5fb1f2d0417c2e23bed29d0ad54adb74ac6006054df45712419990b22affe",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported call torch.prod"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "36a2e4e2a1e2e406e68b0eab0c91e5d7dcb5b3ca9626f4b7837b11edc49f00f0",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "pass",
+          "absolute_error": 0.0
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 2.0154369999038133
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "0fc14f9550636abebf237a644c6ac4d10de1a9ac5f1d551cafe47d2c692846b5",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "pass",
+          "absolute_error": 0.0
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 2.0154369999038133
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "20ac9fbd7ba57cc51fbb217c01d933bffd0f1f144c989d54f94d35a1661a22c7",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "pass",
+          "absolute_error": 0.0
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 2.0154369999038133
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "00a9477e47285daef90b8ab4889e3ac70617d003d9bddabb5a82bd8a2a6cf6e1",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "pass",
+          "absolute_error": 0.0
+        },
+        {
+          "seed": 57991,
+          "verdict": "value",
+          "absolute_error": 2.0154369999038133
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-1701",
+    "arm": "initial",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "07fef18776071efeab8f265779cb2df11316e3cd38adb25254b0ee07c84c17f1",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        },
+        {
+          "seed": 81979,
+          "verdict": "shape"
+        },
+        {
+          "seed": 57991,
+          "verdict": "shape"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "RuntimeError",
+          "message": "Shape mismatch: objects cannot be broadcast to a single shape"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-1701",
+    "arm": "A",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "70134d4d07637d905b4a23eac03fb754144803ea4d29bb975a4009a1c5f8e58d",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-1701",
+    "arm": "B",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "d20e640b666fcf93636c0874b59deeac5e91129736bd54f9d15d296221d6c449",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  },
+  {
+    "program_id": "D3-1701",
+    "arm": "C",
+    "passed": false,
+    "status": "exception",
+    "extracted": true,
+    "response_sha256": "d20e640b666fcf93636c0874b59deeac5e91129736bd54f9d15d296221d6c449",
+    "details": {
+      "pass": false,
+      "fixtures": [
+        {
+          "seed": 37273,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 81979,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 57991,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        },
+        {
+          "seed": 23761,
+          "verdict": "exception",
+          "type": "ValueError",
+          "message": "unsupported statement If"
+        }
+      ]
+    }
+  }
+]
