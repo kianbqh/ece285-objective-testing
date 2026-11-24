@@ -142,7 +142,37 @@ def vae():
     save(fig, "vae-samples.png")
 
 
+def recovery():
+    folder = RESULTS / "extensions/sampling"
+    arms = ["clean", "clean_plus", "biased", "post_brightness", "diagnosed_minus"]
+    labels = ["Clean", "Clean\n+ offset", "Biased", "Match\nbrightness", "Subtract\nestimate"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.7, 2.9))
+    fig.subplots_adjust(left=.065, right=.99, bottom=.24, top=.79, wspace=.24)
+    for ax, dose in zip(axes, ("0.01", "0.03")):
+        for i, (seed, color, marker) in enumerate(zip(SEEDS, [ACCENT, "#9C5322", "#527B99"], ["o","s","^"])):
+            values = []
+            for arm in arms:
+                name = f"s{seed}_clean" if arm == "clean" else f"s{seed}_{dose}_{arm}"
+                row = json.loads((folder / "rows" / (name + ".json")).read_text())
+                assert row["arm"] == arm and row["seed"] == seed and row["samples"] == 10000
+                values.append(row["feature_fd"])
+            position = np.arange(len(arms)) + (i - 1) * .045
+            ax.plot(position, values, marker=marker, color=color, lw=1.3, ms=4.5, label=str(seed))
+        ax.set_title(f"Training offset +{dose}", loc="left", weight="bold", fontsize=13)
+        ax.set_xticks(range(len(arms)), labels, fontsize=9)
+        ax.set_xlim(-.25, len(arms)-.75)
+        ax.set_ylim(bottom=0)
+        ax.grid(axis="y", alpha=.5, color="#CCD8D8")
+        ax.tick_params(axis="y", labelsize=10)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("MNIST feature FD ↓", fontsize=10)
+    axes[1].legend(ncols=3, title="Training seed", frameon=False, loc="upper right",
+                   bbox_to_anchor=(1.01, 1.43), fontsize=9, title_fontsize=9, columnspacing=.9)
+    save(fig, "offset-recovery.png")
+
+
 if __name__ == "__main__":
     coverage()
     ddpm()
     vae()
+    recovery()

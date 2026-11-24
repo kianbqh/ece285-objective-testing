@@ -10,8 +10,11 @@
 | P206 | MLP 与卷积 VAE 配对训练，另含 MNIST DDPM 和优化器对照 | [完成](../phase2/results/e3d/e3d_01/e3d_report.md) |
 | P207 | 4 个 coder 输出回放，两个已知错误的现场梯度诊断 | [完成](../outputs/final/demo.py) |
 | P208 | 英文报告、投影片、图表、复现命令 | [报告](../outputs/final/report.pdf) · [投影片](../outputs/final/slides.pdf) |
+| 三点诊断 | 先冻结估计器，再测试 60 个匿名探针和 70 个外部探针，保留单点、完整数学参考、梯度拟合对照及无法判定的情况 | [本地实测](../phase2/results/extensions/challenge/summary.md) · [外部测试](../phase2/results/extensions/diagnostic/upstream.md) |
+| DDIM 采样干预 | 27 次独立的 10,000 张图采样，另有 6 个基于同批生成图片的亮度匹配对照；在 1,000 张验证图片上检查三个时间步的去噪残差 | [结果和重放检查](../phase2/results/extensions/sampling/report.md) |
+| 单轮代码修复 | 48 次自然生成／修复调用，加 18 次单独报告的可运行植错程序修复。主要评分使用原输出规范，另保存仅改变输出提取策略的重评 | [自然组](../phase2/results/extensions/repair/report.md) · [受控组](../phase2/results/extensions/repair/controlled/report.md) |
 
-新 coder 请求及独立人工作业属于未来可选研究。下方保留 10 月 21 日的原始任务定义及其当时状态，以便追溯范围变化。
+随后增加了三次标量 loss 诊断、DDIM 配对干预和单轮代码修复实验，具体对照见[新增方案](../phase2/extensions/PROTOCOL.md)。实现者与盲测题目作者采用分开的助手角色；独立人工计时仍待测量。下方保留 10 月 21 日的原始任务定义及其当时状态，以便追溯范围变化。
 
 ## 已完成的第一周证据
 

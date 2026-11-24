@@ -30,8 +30,7 @@ figure{margin:0}
 table{border-collapse:collapse;width:100%;margin:16px 0;font-size:22px;line-height:1.25}
 th{text-align:left;background:#e9f2ef;font-weight:600}td,th{padding:11px 14px;border-bottom:1px solid #cfdddd}
 .numeric td:nth-child(n+2){font-variant-numeric:tabular-nums}
-.take{display:grid;grid-template-columns:66px 1fr;gap:18px;align-items:baseline;margin:26px 0}
-.take strong{font:44px Georgia,serif;color:#08746e}.take h3{font-size:27px;margin:0 0 6px}.take p{font-size:23px;color:#476168;margin:0}
+section>h3{color:#075e58;font-size:28px;margin:22px 0 4px}section>h3+p{font-size:23px;color:#466067;margin:2px 0 12px}
 nav{position:fixed;right:14px;bottom:12px;background:#f4f7f7;border:1px solid #aabbbc;border-radius:4px;z-index:2;font-size:15px;padding:2px 6px;display:flex;align-items:center;gap:6px}
 nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#173239;padding:2px 7px}
 @media print{html,body{height:auto;background:white}main{height:auto;transform:none!important;margin:0!important}section,section.active{display:block!important;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}section:last-child{break-after:auto}nav{display:none}}
@@ -39,8 +38,8 @@ nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#17
 <section class="cover active">
 <div class="accent"></div><p class="course">ECE285 Deep Generative Models</p>
 <h1>Practical objective testing for VAE and diffusion training</h1>
-<p class="intro">A small change to a training objective can preserve its apparent learning curve and alter the samples it generates.</p>
-<div class="foot"><span>Course project · Fall 2026</span><span>1 / 7</span></div></section>
+<p class="intro">Adding 0.01 to a diffusion target left validation error near 0.021. Could a test before training explain the change in the generated digits?</p>
+<div class="foot"><span>Course project · Fall 2026</span><span>1 / 8</span></div></section>
 
 <section>
 <h2>What can we test before training?</h2>
@@ -49,14 +48,14 @@ nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#17
 <div class="method"><b>Gradcheck</b><span>Compares the derivatives of the implemented loss with numerical derivatives of that same loss.</span></div>
 <div class="method"><b>Reference M</b><span>Computes the declared loss independently and compares its value and gradients to the candidate’s.</span></div>
 <div class="method"><b>Relations C1</b><span>Checks how gradients respond to a controlled intervention. The encoder rule uses an independent analytic KL term.</span></div>
-<div class="foot"><span>For noise prediction, C1 changes the target noise while holding the noisy network input fixed.</span><span>2 / 7</span></div></section>
+<div class="foot"><span>For noise prediction, C1 changes the target noise while holding the noisy network input fixed.</span><span>2 / 8</span></div></section>
 
 <section>
 <h2>The encoder rule detects two more errors</h2>
 <p class="subtitle">Eight controlled error types, eight correct controls, two local implementations per family and three seeds.</p>
 <img src="figures/coverage.png" alt="Coverage matrix with 1, 2, 4, 6 and 8 detections." style="height:368px;margin:0 auto 8px">
 <p class="point">C0 detected 4/8. C1 detected 6/8. The direct reference detected 8/8. Every method passed the correct controls on the main float64 probes.</p>
-<div class="foot"><span>Dot = pass. Gap = an applicable rule had insufficient signal. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e1/e1_cuda_01/e1.csv">Probe records</a></span><span>3 / 7</span></div></section>
+<div class="foot"><span>Dot = pass. Gap = an applicable rule had insufficient signal. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e1/e1_cuda_01/e1.csv">Probe records</a></span><span>3 / 8</span></div></section>
 
 <section>
 <h2>Omitting KL damages prior samples</h2>
@@ -64,7 +63,7 @@ nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#17
 <img src="figures/vae-samples.png" alt="Test inputs, reconstructions and prior samples for correct and KL-omitted models." style="height:278px;margin:2px auto 0">
 <table class="numeric"><thead><tr><th>MNIST MLP VAE</th><th>Correct</th><th>KL omitted</th></tr></thead><tbody>
 <tr><td>Reconstruction term <i>R</i></td><td>107.3–108.4</td><td>107.8–109.2</td></tr><tr><td>Feature FD on prior samples ↓</td><td>258.63–283.55</td><td>816.97–894.90</td></tr></tbody></table>
-<div class="foot"><span>5,000 updates · ranges across three paired seeds · pictured examples from seed 17. <a href="https://github.com/kianbqh/ece285-objective-testing/tree/ff5039e/phase2/results/e3/e3_cpu_01">VAE run</a></span><span>4 / 7</span></div></section>
+<div class="foot"><span>5,000 updates · ranges across three paired seeds · pictured examples from seed 17. <a href="https://github.com/kianbqh/ece285-objective-testing/tree/ff5039e/phase2/results/e3/e3_cpu_01">VAE run</a></span><span>4 / 8</span></div></section>
 
 <section>
 <h2>A target bias changes the sample distribution</h2>
@@ -72,7 +71,14 @@ nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#17
 <img src="figures/ddpm-bias.png" alt="Three seed traces show slight MSE changes and increasing feature FD." style="height:282px;margin:2px auto 14px">
 <div class="gr" style="grid-template-columns:1fr 1fr;gap:35px"><p class="point" style="font-size:24px">At b = 0.01, ε-MSE remained near 0.021. Feature FD rose from 20.81–26.15 to 51.80–64.81.</p>
 <img src="figures/ddpm-samples.png" alt="Seed 17 digits generated at offsets zero, +0.01 and +0.03." style="height:144px;margin:0 auto"></div>
-<div class="foot"><span>Feature FD uses the course MNIST classifier. Lines join paired training seeds. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3d/e3d_01/runs.jsonl">Run records</a></span><span>5 / 7</span></div></section>
+<div class="foot"><span>Feature FD uses the course MNIST classifier. Lines join paired training seeds. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3d/e3d_01/runs.jsonl">Run records</a></span><span>5 / 8</span></div></section>
+
+<section>
+<h2>From three loss values to a sampling correction</h2>
+<p class="subtitle">With the noise ε fixed, query the loss at predictions ε−0.05, ε and ε+0.05. The center of the quadratic estimates the uniform offset. The two anonymous training losses gave +0.010 and +0.030.</p>
+<img src="figures/offset-recovery.png" alt="Paired MNIST-feature distances for training seeds 17, 29 and 43 under five sampler interventions at both target offsets." style="height:302px;margin:10px auto 15px">
+<p class="point">At +0.01, subtracting the estimate closed 99.8–101.9% of the paired feature-distance gap. Matching final brightness closed 3.3–4.8%.</p>
+<div class="foot"><span>10,000 images per condition. The final-pixel control matches mean brightness after clipping. <a href="../../phase2/results/extensions/sampling/paired.csv">Per-seed results</a></span><span>6 / 8</span></div></section>
 
 <section>
 <h2>Testing the same rules in external code</h2>
@@ -82,15 +88,24 @@ nav button{background:none;border:0;font:18px system-ui;cursor:pointer;color:#17
 <tr><td>lucidrains DDPM</td><td>4/4 errors flagged<br>10/10 clean passed</td><td>The fixed-input precondition failed on every probe. C1 gave 50 gaps.</td></tr></tbody></table>
 <p>Stored DDPM schedule coefficients introduced rounding above the 10<sup>−8</sup> input tolerance. A predeclared 10<sup>−5</sup> input tolerance flagged 3/4 errors, including the disconnected loss. The constant target bias passed.</p>
 <p class="point">M flagged all seven differentiable errors plus the detached DDPM loss. The AI-assisted protocol measured transfer feasibility. Human adaptation time remains unmeasured.</p>
-<div class="foot"><span>Secondary analysis reuses all observations and preserves the gradient thresholds. <a href="../../phase2/results/e2/external_20261123/audited_table.md">Verdicts</a></span><span>6 / 7</span></div></section>
+<div class="foot"><span>Secondary analysis reuses all observations and preserves the gradient thresholds. <a href="../../phase2/results/e2/external_20261123/audited_table.md">Verdicts</a></span><span>7 / 8</span></div></section>
 
 <section>
 <h2>What a passing check tells us</h2>
-<div class="take"><strong>01</strong><div><h3>The declared formula gives the broadest local coverage</h3><p>Numerical gradcheck can accept a differentiable implementation of the wrong formula. Comparing the declared loss and gradients caught all eight local errors.</p></div></div>
-<div class="take"><strong>02</strong><div><h3>The state determines whether a test has power</h3><p>When the posterior equals the prior, the KL and its gradient vanish. M passed the omission on this probe. C1 reported insufficient evidence.</p></div></div>
-<div class="take"><strong>03</strong><div><h3>The training outcome depends on the optimizer</h3><p>Summing pixel losses left DDPM sample scores nearly unchanged under Adam. With the tested SGD settings, all three runs diverged at step 4.</p></div></div>
-<div class="foot"><span><a href="report.pdf">Course report</a> · <a href="../../README.md">Repository and reproduction guide</a></span><span>7 / 7</span></div></section>
-</main><nav aria-label="Slide navigation"><button id="prev" title="Previous slide" aria-label="Previous slide">‹</button><span id="counter">1 / 7</span><button id="next" title="Next slide" aria-label="Next slide">›</button></nav>
+<h3>Check the formula and its gradients</h3><p>The direct reference caught all eight local errors. When the VAE posterior equaled the prior, the KL term and its gradient vanished. Even the reference passed the omitted term on that probe.</p>
+<h3>Measure the error that the test can identify</h3><p>Three scalar losses identify a uniform shift. Opposite shifts on alternating image columns cancel. Detaching the prediction also leaves the scalar center unchanged.</p>
+<h3>Test the consequence on matched samples</h3><p>Changing the sampler output links a diagnosed training error to generated images. The measured effect is specific to the MNIST classifier features, models and offsets tested.</p>
+<div class="foot"><span><a href="report.pdf">Course report</a> · <a href="../../README.md">Repository and reproduction guide</a></span><span>8 / 8</span></div></section>
+<section>
+<h2>Does diagnostic feedback help repair a loss?</h2>
+<p class="subtitle">Each of 12 generated VAE or diffusion programs received one repair attempt under each of three feedback conditions. The hidden grader evaluated the same program across conditions.</p>
+<table class="numeric"><thead><tr><th>Strict hidden-test repairs</th><th>Execution</th><th>+ Reference</th><th>+ Gradient diagnosis</th></tr></thead><tbody>
+<tr><td>Generated programs</td><td>0/12</td><td>0/12</td><td>0/12</td></tr>
+<tr><td>Runnable controlled errors</td><td>0/6</td><td>0/6</td><td>0/6</td></tr></tbody></table>
+<p>Only one generated program produced numerical feedback. We added six runnable controlled errors. In one velocity task, C corrected the target sign, but an extra formula block made the answer fail the strict format.</p>
+<p class="caption">Retrospectively extracting one complete function from all replies recovered that C repair (1/6). Every other arm and cohort count stayed at zero. <a href="../../phase2/results/extensions/repair/report.md">Generated programs</a> · <a href="../../phase2/results/extensions/challenge/hidden_grades_controlled_unique_function.json">Controlled function-block grading</a></p>
+<div class="foot"><span>Qwen2.5-Coder-1.5B-Instruct · six tasks · two original programs per task · one repair attempt</span><span>Backup</span></div></section>
+</main><nav aria-label="Slide navigation"><button id="prev" title="Previous slide" aria-label="Previous slide">‹</button><span id="counter">1 / 9</span><button id="next" title="Next slide" aria-label="Next slide">›</button></nav>
 <script>
 const slides = [...document.querySelectorAll("main > section")], stage = document.querySelector("main");
 let current = 0;

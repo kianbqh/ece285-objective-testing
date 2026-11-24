@@ -25,14 +25,14 @@ code{font-family:Consolas,monospace;font-size:.92em}.refs{margin:.4em 0;padding-
 <section class="page">
 <div class="kicker">ECE285 · Deep Generative Models · Course project</div>
 <h1>Practical objective testing for VAE and diffusion training</h1>
-<p class="lead">Can we identify a wrong training objective before updating any parameters? On eight injected error types, a direct mathematical reference detected all eight. Gradient relations detected six and identified when a probe lacked enough signal to give a verdict. Paired training exposed a noise-target error whose effect on generated digits was easy to miss in the validation loss.</p>
+<p class="lead">Can we identify a wrong training objective before updating any parameters? On eight injected error types, a direct mathematical reference detected all eight and gradient relations detected six. A small noise-target bias changed generated digits while validation error barely moved. We measured the signed bias with three scalar loss queries, then subtracted it in a paired sampling experiment using frozen models.</p>
 <h3>Checks before the first optimizer step</h3>
 <p>We specified a batch-mean β-VAE loss <i>R + βK</i>, with reconstruction term <i>R</i> and Gaussian posterior KL term <i>K</i>. For DDPM we specified the mean squared error of the added-noise prediction with a declared per-example weight. We tested two local implementations per family on MNIST (VAE) and CIFAR-10 (DDPM) inputs with a fixed model state and noise. The model objectives follow the VAE and DDPM formulations. <a href="https://arxiv.org/abs/1312.6114">Kingma &amp; Welling</a> · <a href="https://arxiv.org/abs/2006.11239">Ho et al.</a></p>
 <p><b>Finite check</b> verifies finite loss and gradients with a nonzero gradient norm. <b>Gradcheck</b> compares automatic and numerical derivatives in eight directions. <b>M</b> evaluates an independent objective on the candidate’s outputs and compares loss and parameter gradients. <b>C0</b> checks decoder-gradient invariance to β for VAE, or the expected gradient change after a noise intervention at fixed noisy input for DDPM.</p>
 <p><b>C1</b> also checks the encoder response against an independently computed KL term. It reports a gap when the expected or observed signal cannot resolve the relation. With encoder parameters φ, fixed randomness and two β values, a correct implementation satisfies</p>
 <div class="formula">∇<sub>φ</sub>L(β₂) − ∇<sub>φ</sub>L(β₁) = (β₂ − β₁) ∇<sub>φ</sub>K.</div>
 <figure><img src="figures/coverage.png" alt="Eight error types by five methods. Detection counts are 1, 2, 4, 6 and 8 respectively."><figcaption><b>Figure 1.</b> Each cell summarizes two implementations and three seeds. “Flag” indicates a failure on all six probes, a dot indicates a pass, and “gap” indicates insufficient evidence for a full verdict. The eight correct variants had zero false alarms in the main float64 experiment. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e1/e1_cuda_01/e1.csv">Raw E1 records</a></figcaption></figure>
-<footer><span>Practical objective testing</span><span>1 / 4</span></footer></section>
+<footer><span>Practical objective testing</span><span>1 / 6</span></footer></section>
 
 <section class="page">
 <div class="kicker">Paired training · Variational autoencoders</div>
@@ -48,7 +48,7 @@ code{font-family:Consolas,monospace;font-size:.92em}.refs{margin:.4em 0;padding-
 <p class="small">Ranges are minima and maxima over seeds 17, 29 and 43. <i>R</i> is a sum over pixels averaged over images and three posterior draws. FD is the Fréchet distance between 128-dimensional MNIST classifier features for 10,000 generated and 10,000 real test images. Lower is better. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3/e3_cpu_01/e3_report.md">Evaluation</a> · <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/followup/followup_01/a5a_a6_gmm_fid.json">Per-seed FD</a></p>
 <h3>Testing the prior-mismatch explanation</h3>
 <p>We kept the decoder fixed and fitted a ten-component Gaussian mixture to the posterior means of 10,000 training images. Sampling from that mixture reduced the KL-omitted MLP’s feature distance on all three seeds. This supports a mismatch between the learned codes and the standard-normal prior. The convolutional model showed a wider range after the same intervention (62.44–1,147.15), so recovery depended on the run. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/followup/round2_01/convb_gmm_fid/a5a_a6_gmm_fid.md">Convolutional model results</a></p>
-<footer><span>Practical objective testing</span><span>2 / 4</span></footer></section>
+<footer><span>Practical objective testing</span><span>2 / 6</span></footer></section>
 
 <section class="page">
 <div class="kicker">Paired training · Diffusion models</div>
@@ -59,7 +59,20 @@ code{font-family:Consolas,monospace;font-size:.92em}.refs{margin:.4em 0;padding-
 <h3>Why the check and the optimizer can disagree</h3>
 <p>The fixed-input DDPM relation compares the change in gradients when both the noise target and the clean input change while the denoiser sees the same noisy image. A constant additive target error cancels in this difference. M still flags the biased objective by evaluating its absolute value and gradient.</p>
 <p>Summing the pixel losses instead of averaging them produced a different effect. Under Adam, the correct and scaled losses yielded nearly identical feature-FD ranges (20.81–26.15 and 20.80–26.14). Under the study’s SGD settings, all three scaled runs stopped at step 4 with a non-finite loss. Correct SGD finished all three runs. This connects a single specification error to two distinct training outcomes. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3d/e3d_01/e3d_report.md">Optimizer comparison</a></p>
-<footer><span>Practical objective testing</span><span>3 / 4</span></footer></section>
+<footer><span>Practical objective testing</span><span>3 / 6</span></footer></section>
+
+<section class="page">
+<div class="kicker">From a training objective to a sampling intervention</div>
+<h2>Can the measured offset explain the sample change?</h2>
+<p>We kept a known training-noise tensor ε fixed and replaced the denoiser prediction with ε−h, ε and ε+h, using h=0.05. The three returned loss values locate the minimum of a quadratic along the uniform-offset direction. For scalar losses L<sub>−</sub>, L<sub>0</sub> and L<sub>+</sub>, the signed estimate is</p>
+<div class="formula">b̂ = h (L<sub>−</sub> − L<sub>+</sub>) / [2 (L<sub>+</sub> + L<sub>−</sub> − 2L<sub>0</sub>)].</div>
+<p>The estimator was frozen before scoring ten anonymous objectives on six seeds each. It recovered the archived training objectives’ offsets of <b>+0.010 and +0.030</b> and abstained on all six flat-loss probes. Opposing target shifts on alternating image columns produced an estimated zero, as expected for a uniform projection. The training doses were already known to the team from earlier experiments. <a href="../../phase2/results/extensions/challenge/revealed.json">Anonymous challenge</a></p>
+<figure><img src="figures/offset-recovery.png" alt="Paired training-seed comparisons of feature distance for clean, forward injection, biased, brightness-matched and diagnosed-correction arms."><figcaption><b>Figure 4.</b> Within each seed, conditions share the initial noise, classifier, 10,000 generated images per condition and 100 DDIM steps. Per-step shifts act on the predicted noise before the clean-image estimate is clipped. The brightness control shifts and clips the final generated pixels to the paired clean mean. Each panel has its own vertical scale. This study reran all paired clean controls on the RTX 3080. Figure 3 uses the original GTX 1080 Ti run. <a href="../../phase2/results/extensions/sampling/paired.csv">Per-seed observations</a></figcaption></figure>
+<p id="sampling-result">For +0.01, subtracting the estimate at each step reduced FD from 51.92–64.22 to 20.73–25.34. This closed <b>99.8–101.9%</b> of the paired gap to the clean model, versus 3.3–4.8% for matching final brightness. Values above 100% mean the adjusted model scored slightly below its paired clean model. Adding 0.01 to a clean model’s output raised FD to 51.73–67.33.</p>
+<p>For +0.03 the estimate closed 99.9–100.6% of the FD gap. Matching final brightness increased FD on every seed. The clean and corrected predictors still differed on 1,000 held-out noisy digits. At +0.01, their residual RMS was 0.0066–0.0084 at t=50 and 0.0010–0.0012 at t=950. <a href="../../phase2/results/extensions/sampling/report.md">Known-offset controls and residuals</a></p>
+<h3>How much of the objective can three queries identify?</h3>
+<p>On upstream lucidrains, the largest error for the clean target and the three uniform shifts (+0.10, −0.03, +0.01) was 6.94 × 10<sup>−17</sup> over 40 probes. Querying L(ε) alone flagged the three biased targets. Three queries supplied the signed amount. A switch to the clean-image target also gave nonzero projections, from −0.223 to +0.182 across minibatches. Pixel summation and a detached prediction both left the projected center at zero. The math reference flagged both changes. <a href="../../phase2/results/extensions/diagnostic/upstream.md">All 70 upstream probes</a></p>
+<footer><span>Practical objective testing</span><span>4 / 6</span></footer></section>
 
 <section class="page">
 <div class="kicker">External implementations · Interpretation</div>
@@ -77,5 +90,28 @@ code{font-family:Consolas,monospace;font-size:.92em}.refs{margin:.4em 0;padding-
 <p>Where the stated formula is available, checking its value and gradients gave the broadest coverage on the local catalog. Relations added a term-specific explanation of missing or misweighted KL gradients and could mark a probe as uninformative. Paired training showed which deviations altered sampling and which depended on the optimizer. These results apply to the declared model configurations, injected errors and dataset metrics tested here.</p>
 <h3>Evidence and reproducibility</h3>
 <p class="sources">The repository includes the fixed objective specifications, per-probe verdicts, paired training records, sample grids and a diagnosis demo. <a href="../../README.md">Repository guide</a> · <a href="README.md">Figure sources and reproducibility</a></p>
-<footer><span>Practical objective testing</span><span>4 / 4</span></footer></section>
+<footer><span>Practical objective testing</span><span>5 / 6</span></footer></section>
+
+<section class="page">
+<div class="kicker">Appendix · Repairing training code</div>
+<h2>Does objective-specific feedback help repair a loss?</h2>
+<p class="lead">Can one revision fix a generated objective? We gave the same original program to three fresh conversations with different feedback.</p>
+<p>Qwen2.5-Coder-1.5B-Instruct generated two programs for each of three VAE and three diffusion tasks. All 12 entered all three conditions with matched seeds, a 384-token output limit and one public fixture.</p>
+<table><thead><tr><th>Feedback condition</th><th>Information delivered to the model</th></tr></thead><tbody>
+<tr><td>A · Execution</td><td>Public-fixture scalar loss and connected gradient groups, or the execution error.</td></tr>
+<tr><td>B · Math reference</td><td>A plus the reference verdict, the loss discrepancy and total relative gradient discrepancy.</td></tr>
+<tr><td>C · Gradient diagnosis</td><td>B plus per-example gradient projections and residuals for each tensor group.</td></tr>
+</tbody></table>
+<h3>Programs generated from the task descriptions</h3>
+<p>Only one generated program yielded numerical feedback. The other 11 received execution or output-interface messages. A separate grader checked loss values and active gradients on four hidden tensor geometries, including batch size one. <a href="../../phase2/results/extensions/repair/report.md">Paired decisions</a></p>
+<h3>Runnable programs with controlled errors</h3>
+<p>After observing this shortage of eligible programs, we added six deliberately incorrect, runnable objectives. The same three feedback conditions added 18 repair calls.</p>
+<table><thead><tr><th>Strict hidden evaluation</th><th>Initially correct</th><th>Fixed by A</th><th>Fixed by B</th><th>Fixed by C</th></tr></thead><tbody>
+<tr><td>Generated programs</td><td>0/12</td><td>0/12</td><td>0/12</td><td>0/12</td></tr>
+<tr><td>Controlled errors</td><td>0/6</td><td>0/6</td><td>0/6</td><td>0/6</td></tr>
+</tbody></table>
+<p>The study used 66 model calls. With no initially correct program, regression rates were undefined. Extracting unchanged code from a single fence surrounded by prose left the counts unchanged. <a href="../../phase2/results/extensions/repair/controlled/report.md">Controlled cases</a></p>
+<h3>A correct velocity repair inside an invalid response</h3>
+<p>A second, retrospective extraction rule accepted a unique complete objective function block among other fences. Applying it uniformly to all 72 submissions left the generated cohort at 0/12 in every arm. Controlled results were A 0/6, B 0/6 and C 1/6. For D3-2701, C fixed the velocity-target sign and passed all four held-out geometries. A separate formula fence made the full answer fail the original format. One recovered function gives a concrete example, with insufficient evidence for an overall repair advantage. <a href="../../phase2/results/extensions/repair/controlled/calls/D3-2701-C.json">Original reply</a> · <a href="../../phase2/results/extensions/challenge/hidden_grades_controlled_unique_function.json">Function-block grading</a></p>
+<footer><span>Practical objective testing</span><span>Appendix · 6 / 6</span></footer></section>
 </body></html>
