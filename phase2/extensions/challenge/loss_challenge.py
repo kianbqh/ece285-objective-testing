@@ -1,4 +1,5 @@
 """Reproduce the anonymous scalar queries, unblind the estimates and export the sampler inputs."""
+import argparse
 import csv
 import hashlib
 import json
@@ -13,7 +14,6 @@ sys.path[:0] = [str(ROOT / "phase2/extensions/diagnostic"), str(ROOT / "phase2/e
 import ddpm_behavior as training
 from estimator import estimate
 
-OUTPUT = ROOT / "phase2/results/extensions/challenge"
 SEEDS = (45011, 45012, 45013, 45014, 45015, 45016)
 # IDs and labels are owned by the challenge author. Only a callback and the
 # supplied noise cross into the already frozen estimator.
@@ -68,7 +68,12 @@ def other_checks(objective, eps, probe):
 
 
 def main():
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True, help="New output directory")
+    output = parser.parse_args().out
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError(f"Use an empty output directory: {output}")
+    output.mkdir(parents=True, exist_ok=True)
     rows = []
     for seed in SEEDS:
         gen = torch.Generator().manual_seed(seed)
@@ -80,8 +85,8 @@ def main():
             rows.append(dict(id=opaque_id, seed=seed, **observed, **other_checks(objective, eps, probe)))
     # Reveal only after storing the estimator responses. The public mapping
     # makes the previously separated roles and the experiment reproducible.
-    with (OUTPUT / "anonymous_results.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+    with (output / "anonymous_results.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     summary = []
@@ -94,12 +99,12 @@ def main():
                             abstentions=len(matched)-len(observed),
                             single_point_passes=sum(r["single_point_pass"] for r in matched),
                             direct_reference_passes=sum(r["direct_reference_pass"] for r in matched)))
-    (OUTPUT / "revealed.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
+    (output / "revealed.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
     offsets = {str(s["true_projection"]):s["median_estimate"] for s in summary if s["family"] in ("archived_001","archived_003")}
-    digest = hashlib.sha256((OUTPUT / "anonymous_results.csv").read_bytes()).hexdigest()
+    digest = hashlib.sha256((output / "anonymous_results.csv").read_bytes()).hexdigest()
     payload = dict(source="Native E3 training loss, median of six float64 estimates", unit="epsilon",
                    estimates_commit="ecd43a7", sampling_estimates=offsets, anonymous_csv_sha256=digest)
-    (OUTPUT / "sampling_estimates.json").write_text(json.dumps(payload, indent=2)+"\n", encoding="utf-8")
+    (output / "sampling_estimates.json").write_bytes((json.dumps(payload, indent=2)+"\n").encode("utf-8"))
     print(json.dumps(summary, indent=1))
 
 
