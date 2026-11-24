@@ -15,7 +15,11 @@ version is run under each, and any alarm there is a false alarm on unmodified co
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
 import importlib
+import importlib.metadata
 import json
 import pathlib
 import subprocess
@@ -37,6 +41,12 @@ SEED_BASE = 90000
 CHECKS = ("s_finite", "m_reference", "c0", "encoder_rule", "c1")
 LABEL = {"s_finite": "S-finite", "m_reference": "M", "c0": "C0", "encoder_rule": "Enc.", "c1": "C1"}
 TOL = {"atol": rules.ATOL, "rtol": rules.RTOL}
+SOURCE_MODULE = {"pythae": "pythae.models.beta_vae.beta_vae_model",
+                 "lucidrains": "denoising_diffusion_pytorch.denoising_diffusion_pytorch"}
+
+
+def write_json(path, obj):
+    path.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
 
 
 def load_adapter(spec: str):
@@ -65,7 +75,11 @@ def probe(adapter, family, seed, ds, settings, dtype=torch.float64, device=torch
         if setup.get("status") == "execution_failure":
             return {**row, "status": "setup_failure", "error": setup}
         params = adapter.parameters()
-        row["s_finite"], _ = timed(lambda: run_e1.s_finite(adapter.candidate()["loss"], params))
+        def health():
+            loss = adapter.candidate()["loss"]
+            row["loss_requires_grad"] = loss.requires_grad
+            return run_e1.s_finite(loss, params)
+        row["s_finite"], _ = timed(health)
 
         def m():
             cur = adapter.candidate()
@@ -84,7 +98,11 @@ def probe(adapter, family, seed, ds, settings, dtype=torch.float64, device=torch
             return {**row, "status": "setup_failure", "error": setup}
         params = adapter.parameters()
         weights = adapter.declared_weights(t)
-        row["s_finite"], _ = timed(lambda: run_e1.s_finite(adapter.candidate_call(x, noise, t)["loss"], params))
+        def health():
+            loss = adapter.candidate_call(x, noise, t)["loss"]
+            row["loss_requires_grad"] = loss.requires_grad
+            return run_e1.s_finite(loss, params)
+        row["s_finite"], _ = timed(health)
 
         def m():
             cur = adapter.candidate_call(x, noise, t)
@@ -97,6 +115,9 @@ def probe(adapter, family, seed, ds, settings, dtype=torch.float64, device=torch
         row["encoder_rule"] = {"status": rules.NOT_APPLICABLE}
         row["c0"] = {"status": dd.get("raw_status", dd["status"])}
         row["c1"] = {"status": rules.aggregate([dd["status"]])}
+        _, secondary = rules.rescore(dd, **TOL, input_tol=1e-5)
+        row["secondary_ddpm"] = {"input_tol": 1e-5, "rule_status": secondary,
+                                 "c1": rules.aggregate([secondary])}
     for k in ("m_reference",):
         if isinstance(row.get(k), dict):
             row[k].pop("gradient_details", None)
@@ -106,36 +127,72 @@ def probe(adapter, family, seed, ds, settings, dtype=torch.float64, device=torch
 
 def cmd_probe(args):
     family = TARGET_FAMILY[args.target]
-    copy = args.targets_dir / args.target / args.version
+    copy = (args.targets_dir / args.target / args.version).resolve()
     if not copy.exists():
         raise SystemExit(f"{copy} does not exist; run prepare_targets.py first")
     sys.path.insert(0, str(copy / "src") if (copy / "src").exists() else str(copy))
     sys.path.insert(0, str(HERE))
+    source = pathlib.Path(importlib.import_module(SOURCE_MODULE[args.target]).__file__).resolve()
+    target = json.loads((args.targets_dir / "targets.json").read_text(encoding="utf-8"))[args.target]
+    digest = hashlib.sha256(source.read_text(encoding="utf-8").encode()).hexdigest()
+    if source != (copy / target["file"]).resolve() or digest != target["versions"][args.version]["file_sha256"]:
+        raise RuntimeError(f"Wrong import path or source digest for {args.target}/{args.version}: {source}")
     adapter = load_adapter(args.adapter)
     ds = load_dataset(family, args.data_root)
     settings_list = [json.loads(s) for s in args.settings] if args.version == "clean" else [json.loads(args.settings[0])]
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{args.target}.jsonl"
-    with path.open("a") as f:
+    with path.open("a", encoding="utf-8") as f:
         for settings in settings_list:
             for k in range(args.seeds):
-                row = probe(adapter, family, SEED_BASE + k, ds, settings)
+                try:
+                    row = probe(adapter, family, SEED_BASE + k, ds, settings, device=torch.device(args.device))
+                except Exception as exc:
+                    row = {"status": "probe_failure", "family": family, "seed": SEED_BASE + k,
+                           "settings": settings, "error": repr(exc), "traceback": traceback.format_exc()}
                 row.update({"target": args.target, "version": args.version,
-                            "library_path": str(copy)})
+                            "library_file": target["file"], "target_commit": target["commit"],
+                            "source_sha256": digest, "device": args.device})
                 f.write(json.dumps(row, default=str) + "\n")
+                f.flush()
                 print(f"{args.target} {args.version} seed {SEED_BASE + k} {json.dumps(settings)}: "
                       + " ".join(f"{LABEL[c]}={row.get(c, {}).get('status', row.get('status'))}" for c in CHECKS),
                       flush=True)
 
 
 def cmd_all(args):
-    for version in VERSIONS[TARGET_FAMILY[args.target]]:
+    args.out.mkdir(parents=True, exist_ok=True)
+    plan_file = args.out / f"{args.target}_plan.json"
+    if plan_file.exists() or (args.out / f"{args.target}.jsonl").exists():
+        raise SystemExit(f"Existing {args.target} results in {args.out}; choose a new run directory")
+    versions = VERSIONS[TARGET_FAMILY[args.target]]
+    settings = [json.loads(s) for s in args.settings]
+    if args.seeds < 1 or len({json.dumps(s, sort_keys=True) for s in settings}) != len(settings):
+        raise ValueError("Use positive seeds and distinct settings")
+    expected = [{"version": version, "seed": SEED_BASE+k, "settings": s}
+                for version in versions for s in (settings if version == "clean" else settings[:1])
+                for k in range(args.seeds)]
+    packages = {p: importlib.metadata.version(p) for p in ["torch", "torchvision", "numpy"]}
+    plan = {"target": args.target, "adapter": args.adapter, "device": args.device, "dtype": "float64",
+            "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=HERE, text=True).strip(),
+            "python": sys.version, "packages": packages,
+            "device_name": torch.cuda.get_device_name(torch.device(args.device)) if args.device.startswith("cuda") else "CPU",
+            "started_utc": datetime.now(timezone.utc).isoformat(), "expected": expected, "workers": {}}
+    write_json(plan_file, plan)
+    for version in versions:
         cmd = [sys.executable, __file__, "probe", "--target", args.target, "--version", version, "--adapter",
                args.adapter, "--targets-dir", str(args.targets_dir), "--out", str(args.out), "--seeds",
-               str(args.seeds), "--settings", *args.settings]
+               str(args.seeds), "--device", args.device, "--settings", *args.settings]
         if args.data_root:
             cmd += ["--data-root", str(args.data_root)]
-        subprocess.run(cmd, check=False)
+        started = time.perf_counter()
+        worker = subprocess.run(cmd, check=False)
+        plan["workers"][version] = {"exit_code": worker.returncode, "elapsed_seconds": time.perf_counter()-started}
+        write_json(plan_file, plan)
+    plan["finished_utc"] = datetime.now(timezone.utc).isoformat()
+    write_json(plan_file, plan)
+    if any(w["exit_code"] for w in plan["workers"].values()):
+        raise SystemExit("Worker failed; run summarize to see missing probes")
 
 
 def cmd_summarize(args):
@@ -144,9 +201,24 @@ def cmd_summarize(args):
         rows += [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
     md = ["# E2: the E1 checks on external libraries", ""]
     summary = {}
-    for target in sorted({r["target"] for r in rows}):
+    plans = {v["target"]: v for f in args.out.glob("*_plan.json")
+             for v in [json.loads(f.read_text(encoding="utf-8"))]}
+    integrity = {}
+    def identity(r):
+        return (r["version"], r["seed"], json.dumps(r["settings"], sort_keys=True))
+    for target in sorted(set(plans) | {r["target"] for r in rows}):
         family = TARGET_FAMILY[target]
         tr = [r for r in rows if r["target"] == target]
+        if target in plans:
+            actual = Counter(map(identity, tr))
+            expected = Counter(map(identity, plans[target]["expected"]))
+            integrity[target] = {"expected": sum(expected.values()), "observed": len(tr),
+                "missing": list((expected-actual).elements()), "excess": list((actual-expected).elements()),
+                "incomplete": sum(r.get("status") != "complete" for r in tr),
+                "worker_failures": [v for v,w in plans[target]["workers"].items() if w["exit_code"]],
+                "workers_finished": "finished_utc" in plans[target]}
+        else:
+            integrity[target] = {"observed": len(tr), "expected": None}
         out_rows = []
         for version in VERSIONS[family]:
             vr = [r for r in tr if r["version"] == version and r.get("status") == "complete"]
@@ -167,9 +239,16 @@ def cmd_summarize(args):
                "Cells: observed statuses over probes; when they differ from the E1 verdict for the same bug, the E1 "
                "verdict is given in brackets. The clean rows include every --settings variant.", "",
                table(["Version", "Probes"] + [LABEL[c] for c in CHECKS], out_rows), ""]
-    (args.out / "e2_summary.md").write_text("\n".join(md) + "\n")
+    write_json(args.out / "e2_integrity.json", integrity)
+    md.extend(["## Probe accounting", "", table(["Target", "Requested", "Written", "Missing", "Excess", "Incomplete"],
+               [[t, v.get("expected"), v["observed"], len(v.get("missing", [])), len(v.get("excess", [])),
+                 v.get("incomplete")] for t, v in integrity.items()]), ""])
+    (args.out / "e2_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (args.out / "e2_summary.json").write_text(json.dumps({"|".join(k): v for k, v in summary.items()}, indent=2))
     print("\n".join(md))
+    if any(v.get("missing") or v.get("excess") or v.get("incomplete") or v.get("worker_failures")
+           or v.get("workers_finished") is False for v in integrity.values()):
+        raise SystemExit("Incomplete matrix; see e2_integrity.json")
 
 
 def main(argv=None):
@@ -184,6 +263,7 @@ def main(argv=None):
         p.add_argument("--targets-dir", type=pathlib.Path, default=HERE / "targets")
         p.add_argument("--out", type=pathlib.Path, required=True)
         p.add_argument("--seeds", type=int, default=10)
+        p.add_argument("--device", default="cpu", help="cpu or cuda, e.g. cuda:0")
         p.add_argument("--settings", nargs="+", default=["{}"], help="JSON objects of library options")
         p.add_argument("--data-root", type=pathlib.Path, default=None)
     s = sub.add_parser("summarize")

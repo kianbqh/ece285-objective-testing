@@ -13,6 +13,7 @@ The copies are git-ignored. Re-running reuses existing copies unless --force is 
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import pathlib
@@ -76,7 +77,7 @@ def prepare(dest: pathlib.Path, name: str, force: bool) -> dict:
     head = run("git", "rev-parse", "HEAD", cwd=pristine).strip()
     if not head.startswith(spec["commit"]):
         raise SystemExit(f"{name}: pristine copy is at {head}, expected {spec['commit']}")
-    source = (pristine / spec["file"]).read_text()
+    source = (pristine / spec["file"]).read_text(encoding="utf-8")
     record = {"url": spec["url"], "commit": head, "family": spec["family"], "file": spec["file"],
               "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "versions": {}}
     for version, change in [("clean", None)] + list(replacements(spec).items()):
@@ -89,10 +90,11 @@ def prepare(dest: pathlib.Path, name: str, force: bool) -> dict:
             if source.count(old) != 1:
                 raise SystemExit(f"{name}/{version}: the change matches {source.count(old)} places, expected 1")
             text = source.replace(old, new)
-        (copy / spec["file"]).write_text(text)
-        diff = subprocess.run(["diff", "-u", str(pristine / spec["file"]), str(copy / spec["file"])],
-                              capture_output=True, text=True).stdout
-        (copy / "injection.diff").write_text(diff)
+        (copy / spec["file"]).write_text(text, encoding="utf-8", newline="\n")
+        diff = "".join(difflib.unified_diff(source.splitlines(True), text.splitlines(True),
+                                            fromfile="clean/" + spec["file"],
+                                            tofile=version + "/" + spec["file"]))
+        (copy / "injection.diff").write_text(diff, encoding="utf-8", newline="\n")
         record["versions"][version] = {"path": str(copy), "changed_lines": sum(
             1 for l in diff.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))),
             "file_sha256": hashlib.sha256(text.encode()).hexdigest()}
