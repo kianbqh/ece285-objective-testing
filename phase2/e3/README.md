@@ -1,11 +1,11 @@
-# E3: behavior of the correct VAE and the four catalog errors
+# E3 training behavior of VAE and DDPM objectives
 
-Third experiment in the mid-term plan (Section "Behavior experiment (E3)"). The plan trained only the `kl_omitted`
-error. This version trains all four VAE errors of the catalog, so the errors tested in E1 are the errors trained
-here. It asks what each error does to a trained model and what ordinary loss monitoring would have shown,
-separately from whether a check detects it. This branch is standalone on `main`. It reuses
-the frozen pilot model `pilot-week1/vae_models.py` (MLPVAE A, 8 latent dimensions) and does not import the earlier
-`exp/p206-kl-omitted-vae` code. That code follows the same design and was the starting point for this version.
+The saved runs cover 33 MLP VAE and 33 convolutional VAE trajectories on MNIST, each with 5,000 steps.
+The diffusion study includes 27 MNIST U-Net DDPM runs across nine conditions and three seeds.
+The SGD sum-reduction variant stopped at step 4 in all three seeds. Each of the other 24 runs reached 10,000 steps.
+See the [MLP VAE](../results/e3/e3_cpu_01/e3_report.md), [convolutional VAE](../results/e3/e3_convb_cpu_01/e3_report.md)
+and [DDPM endpoint tables](../results/e3d/e3d_01/e3d_report.md). The [optimizer-matched monitor table](optimizer_matched_monitor.md)
+recalculates the DDPM separation column from the saved traces.
 
 | File | Content |
 |---|---|
@@ -13,6 +13,7 @@ the frozen pilot model `pilot-week1/vae_models.py` (MLPVAE A, 8 latent dimension
 | `summarize_e3.py` | Endpoint table, symptom matrix (loss monitors), curves, rate-distortion plot, image panels |
 | `test_e3.py` | CPU smoke tests: split, pairing, evaluator, end-to-end run on synthetic images |
 | `dsmlp_e3.sh` | Batch-job wrapper for DSMLP (train, then summarize) |
+| `ddpm_behavior.py`, `summarize_e3d.py` | Train the DDPM and summarize quality, loss monitoring and separation by optimizer |
 
 ## Design (frozen before the main run)
 
@@ -39,9 +40,9 @@ the frozen pilot model `pilot-week1/vae_models.py` (MLPVAE A, 8 latent dimension
   - Three monitors read only the run's own training loss: a non-finite loss, an upward trend (100-step mean more
     than 2% above its value 500 steps earlier), and a spike (more than 6 standard deviations above the previous
     200 steps). Alarms on the correct runs count as false alarms.
-  - A reference-based comparison reports the first step from which the minibatch R or K stays further from the
-    correct run of the same seed than 2× the spread between correct runs, for 200 steps. It needs a correct
-    implementation, so it is an upper bound on what monitoring can see.
+  - The reference-based columns give the retrospective onset of a 200-step window. The smoothed minibatch R or K
+    stays further from the correct run of the same seed than twice the between-seed spread of correct runs.
+    The earliest confirmation is 199 steps after the reported onset.
   - The monitor settings were fixed before the CUDA run, after a CPU preview.
 - **Display:** the same 32 test images, reconstructed at z = μ, and the same 64 prior draws z ~ N(0, I) for every
   model. Every seed is shown.
@@ -76,7 +77,7 @@ must be new.
 
 ## Outputs
 
-`phase2/results/e3/<run-id>/` (git-ignored):
+`phase2/results/e3/<run-id>/` contains the following artifacts.
 
 - `run_manifest.json`: git commit and dirty flag, device, torch, configuration, SHA-256 of the sources and of the split
 - `split_ids.json`: the train and validation indices
@@ -91,8 +92,7 @@ must be new.
 
 ## Scope
 
-Three paired seeds give a descriptive comparison, with no significance test. The question is how each error
-changes the code distribution and the samples from the prior, not whether the incorrect model must be worse on
-every metric. `kl_omitted` is a reasonable autoencoder objective, and `beta_all` is a correct β-VAE at β = 1; both
-are only incorrect for the declared task R + 0.7K. There is no sample-quality metric such as FID yet, and the DDPM
-errors are not trained here.
+The three paired seeds describe the range of outcomes for the declared objective R + 0.7K. The KL proxy for
+the aggregate posterior uses a diagonal Gaussian with the empirical aggregate means and variances.
+The sample-quality experiments use the Fréchet distance in a 128-dimensional MNIST classifier feature space.
+The VAE follow-up compares both prior and fitted-GMM sampling. [VAE sampling results](../results/followup/followup_01/a5a_a6_gmm_fid.md)

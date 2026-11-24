@@ -1,9 +1,8 @@
 # Follow-up experiments (group A)
 
-These experiments build on E1 and E3 and do not depend on E2. They use the same 16 catalog variants, the
-same probe construction and rules as E1, and the same model, split and seeds as E3, so their results become
-extra columns of one per-bug table. The plan behind them is in
-`Final Project/reports/Experiment storyline for objective tests.md`. Everything runs on CPU.
+The CPU follow-ups reuse E1's catalog, probe construction and objective checks, and the saved E3 VAE
+checkpoints. See the [first round](../results/followup/followup_01/followup_report.md) and
+[second round](../results/followup/round2_01/round2_report.md) for the recorded results.
 
 | File | Experiment | Builds on | Question |
 |---|---|---|---|
@@ -13,6 +12,8 @@ extra columns of one per-bug table. The plan behind them is in
 | `floor.py` | A3 detection floor | E1 checks and tolerances | What is the smallest error M and C1 detect, in float64 and float32? |
 | `gmm_fid.py` | A5a GMM sampler, A6 FID | E3 checkpoints | How good are the samples, and does a fitted mixture rescue the KL-omitted model? |
 | `fix_at_k.py` | A5b fix at step k | E3 training code | What does catching the KL-omitted error late cost? |
+| `realbugs.py` | R1 public formulas | Frozen local MLP VAE | Which published loss formulas match the declared per-image, batch-mean objective when replayed here? |
+| `cost.py` | C2 check execution time | E1 models | How much computation does each check use under the recorded hardware and settings? |
 | `common.py` | shared setup | | |
 | `test_followup.py` | CPU smoke tests on synthetic images | | |
 | `dsmlp_followup.sh` | runs everything and writes `followup_report.md` | | |
@@ -49,7 +50,7 @@ A5b about 2.5 minutes, A5a/A6 about 1 minute, and A1, A3 and A4 a few seconds ea
 - **A3** builds weak mutants from the catalog's own forward pass, so only the objective changes. The VAE
   `recon_weight` mutant is β-independent and is expected to be invisible to C1 (Proposition 1c), as
   `target_bias` is for the DDPM rule (Proposition 2).
-- **A6** FID uses a small MNIST classifier's 128-d features, not Inception, so the values compare models with
-  each other only.
+- **A6** reports Fréchet distance in the 128-dimensional feature space of a trained MNIST classifier. Use
+  “MNIST classifier-feature FD” for these within-study comparisons.
 - **A5b** continues training with the same Adam state after the fix. Every arm gets 5,000 corrected steps, so
   later fixes also train for more steps in total.

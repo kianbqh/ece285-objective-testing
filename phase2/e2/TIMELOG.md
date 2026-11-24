@@ -1,4 +1,15 @@
-# E2 time log
+# External adapter work record
+
+The [November protocol](AI_ASSISTED_PROTOCOL.md) was frozen at `1c21230` before either adapter was implemented. Two Codex workers developed the two adapters in parallel. The implementation and runner were frozen at `2079772` before the ten-seed GPU runs. Both workers had access to the original E1 catalog, the prepared runner and the two pinned libraries. Human active minutes and a counterbalanced human comparison were unmeasured.
+
+| Target | Observed agent activity window (Pacific, Nov 23) | Adapter source lines | Shared / method-specific work | GPU worker process time |
+|---|---|---:|---|---:|
+| Pythae | Source inspection 20:45:12 through clean/native checks by 20:49:17 | 64 | Shared native forward, fixed noise, same-forward posterior capture. C1 changes beta and selects encoder/decoder parameters. M applies an independent reconstruction convention and shared independent KL helper | 30.36 s for 60 probes |
+| lucidrains | Source inspection 20:45:19 through one-seed CPU/native backward by 20:49:53 | 36 | Shared native forward, fixed timesteps/noise, output capture and time-embedding dtype bridge. C1 additionally observes the denoiser input. M reuses the independent epsilon-MSE helper | 44.77 s for 50 probes |
+
+Source lines omit blanks and comment-only lines and include docstrings. The two agent windows overlap and include setup waits. GPU process time sums five sequential worker lifetimes per library and includes startup and I/O. Values describe engineering work and machine runtime for these two cases. Installation and source preparation were shared. The code in each adapter serves several checks, so these measurements do not estimate separate human minutes saved by C1 or M. The unchanged E1 rules and mathematical reference are shared across both targets. [Raw worker times](../results/e2/external_20261123)
+
+# Proposed human protocol (October, unexecuted)
 
 Fill in one row per working session **while** you work (start and end times from the clock, not from memory).
 Active minutes exclude breaks. Shared setup (installing the library, preparing targets, reading this repo's

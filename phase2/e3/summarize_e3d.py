@@ -1,17 +1,18 @@
 """Summarize an E3-D run (DDPM behavior study): endpoint table, symptom matrix, curves, sample panel.
 
-    python phase2/e3/summarize_e3d.py phase2/results/e3d/<run-id>
+    python phase2/e3/summarize_e3d.py phase2/results/e3d/<run-id> --out .local/e3d-summary
 
-Writes e3d_summary.json, e3d_report.md, e3d_curves.png/pdf and e3d_samples.png into the run folder.
+Writes the summary, figures and sample panel to --out (defaults to the run folder).
 
 The symptom matrix asks the same questions as E3 for the VAE:
 - reference-free monitors on the run's own training loss (non-finite, upward trend, spike, and no progress);
 - the first step from which the declared objective (plain eps-MSE on the same minibatch) stays further from the
-  correct run of the same seed than 2x the spread between correct runs (needs a correct implementation);
+  correct run with the same optimizer and seed than 2x the correct same-optimizer spread for 200 steps;
 - the end state: validation eps-MSE of the EMA model and FID of 10,000 DDIM samples.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import pathlib
@@ -53,8 +54,24 @@ def steps(vals):
     return "never" if all(v is None for v in vals) else ", ".join("never" if v is None else str(v) for v in vals)
 
 
-def main(run):
+def separation_cell(version, seed, traces, reference, spread):
+    """Return the retrospective onset and a display status for one optimizer-matched pair."""
+    if version == reference:
+        return None, "reference"
+    if spread is None or (reference, seed) not in traces or (version, seed) not in traces:
+        return None, "unavailable"
+    candidate = traces[(version, seed)]["declared_loss"]
+    control = traces[(reference, seed)]["declared_loss"]
+    if min(len(candidate), len(control), len(spread)) < summarize_e3.MONITOR["separation_hold"]:
+        return None, "too short"
+    onset = summarize_e3.separation(candidate, control, spread)
+    return onset, "observed" if onset is not None else "never"
+
+
+def main(run, out=None):
     run = pathlib.Path(run)
+    out = pathlib.Path(out) if out is not None else run
+    out.mkdir(parents=True, exist_ok=True)
     runs = [json.loads(l) for l in (run / "runs.jsonl").read_text().splitlines() if l.strip()]
     by = {(r["version"], r["seed"]): r for r in runs}
     seeds = sorted({r["seed"] for r in runs})
@@ -66,13 +83,8 @@ def main(run):
             with np.load(f) as z:
                 traces[(v, s)] = {k: z[k] for k in z.files}
 
-    # Spread between correct (Adam) runs of different seeds, for the reference-based separation.
-    spread = None
-    if sum((CORRECT, s) in traces for s in seeds) >= 2:
-        sm = [summarize_e3.trailing_mean(traces[(CORRECT, s)]["declared_loss"], 100) for s in seeds
-              if (CORRECT, s) in traces]
-        n = min(len(x) for x in sm)
-        spread = np.max([np.abs(a[:n] - b[:n]) for i, a in enumerate(sm) for b in sm[i + 1:]], axis=0)
+    spreads = {ref: summarize_e3.correct_spread(traces, seeds, "declared_loss", reference=ref)
+               for ref in (CORRECT, "sgd/canonical")}
 
     rows_end, rows_sym, summary = [], [], []
     for v in versions:
@@ -83,45 +95,43 @@ def main(run):
                          span([r.get("sample_mean") for r in rr], 3), "; ".join(fails) or "none",
                          span([r["train_seconds"] / 60 for r in rr], 1)])
         mon = [r.get("monitors") or {} for r in rr]
-        sep = []
-        for r in rr:
-            key = (v, r["seed"])
-            if v == CORRECT or spread is None or key not in traces or (CORRECT, r["seed"]) not in traces:
-                sep.append(None)
-            else:
-                sep.append(summarize_e3.separation(traces[key]["declared_loss"],
-                                                   traces[(CORRECT, r["seed"])]["declared_loss"], spread))
+        reference = "sgd/canonical" if v.startswith("sgd/") else CORRECT
+        pairs = [separation_cell(v, r["seed"], traces, reference, spreads[reference]) for r in rr]
+        sep = [onset for onset, _ in pairs]
+        cells = [str(onset) if onset is not None else status for onset, status in pairs]
         rows_sym.append([LABEL.get(v, v)] + [steps([m.get(k) for m in mon])
                                              for k in ("nonfinite", "upward_trend", "spike", "no_progress")]
-                        + (["reference"] if v == CORRECT else [steps(sep)]))
+                        + [cells[0] if len(set(cells)) == 1 else ", ".join(cells)])
         summary.append({"version": v, "seeds": [r["seed"] for r in rr], "fid": [r.get("fid") for r in rr],
                         "val_declared_ema": val, "sample_mean": [r.get("sample_mean") for r in rr],
                         "failures": [r.get("failure") for r in rr], "monitors": mon, "declared_separation": sep,
+                        "separation_reference": reference, "separation_status": [status for _, status in pairs],
                         "train_seconds": [r["train_seconds"] for r in rr]})
 
-    plot(run, by, traces, versions, seeds)
-    panel(run, versions, seeds)
+    plot(out, by, traces, versions, seeds)
+    panel(run, versions, seeds, out)
     md = [f"# E3-D report: {run.name}", "",
           f"Small U-Net DDPM on MNIST, seeds {seeds}. FID: small-classifier features (as in A6), 10,000 DDIM samples "
           "(100 steps) from the EMA model against the 10,000 test images. Validation eps-MSE: declared objective on "
           "1,000 held-out images at fixed noise and timesteps, EMA model, last evaluation. Sample mean: average pixel "
           "value in [0, 1] (MNIST test mean is about 0.13).", "",
           "## End state", "",
-          "| Version | Runs | FID | Validation eps-MSE | Sample mean | Stopped early | Train minutes |",
+          "| Version | Runs | MNIST classifier-feature FD | Validation eps-MSE | Sample mean | Stopped early | Train minutes |",
           "|---|---|---|---|---|---|---|"] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows_end] + [
           "", "## Symptom matrix: what monitoring would have shown", "",
-          "First step at which each signal fires, per seed. Monitors on the own training loss: non-finite, upward "
+          "The first four columns show the first own-loss alarm per seed. The monitors count non-finite loss, upward "
           "trend (100-step mean 2% above its value 500 steps earlier), spike (6 standard deviations above the "
           "previous 200 steps), no progress (100-step mean at step 2,000 above 95% of the first 100 steps). "
-          "Declared objective separates: the plain eps-MSE on the same minibatch stays further from the correct run "
-          "than 2x the spread between correct runs, for 200 steps (needs a correct implementation).", "",
-          "| Version | Non-finite | Upward trend | Spike | No progress | Declared objective separates |",
+          "The final column gives the retrospective onset of a 200-step window when smoothed eps-MSE separates "
+          "from the correct run of the same seed and optimizer by more than twice the between-seed spread of "
+          "those controls. Confirmation comes 199 steps after onset. A shorter trace is marked too short.", "",
+          "| Version | Non-finite | Upward trend | Spike | No progress | Matched separation onset |",
           "|---|---|---|---|---|---|"] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows_sym] + [
           "", "## Figures", "",
           "- `e3d_curves.png`: own training loss and the declared eps-MSE (100-step means) for every run.",
           "- `e3d_samples.png`: 64 DDIM samples per run; one row per version, one column per seed."]
-    (run / "e3d_summary.json").write_text(json.dumps(summary, indent=2, default=str))
-    (run / "e3d_report.md").write_text("\n".join(md) + "\n")
+    (out / "e3d_summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    (out / "e3d_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 
@@ -158,7 +168,7 @@ def plot(run, by, traces, versions, seeds):
     plt.close(fig)
 
 
-def panel(run, versions, seeds):
+def panel(run, versions, seeds, out):
     from PIL import Image
     tiles = {(v, s): run / "images" / f"{tag(v, s)}.png" for v in versions for s in seeds}
     have = {k: Image.open(p) for k, p in tiles.items() if p.exists()}
@@ -169,8 +179,12 @@ def panel(run, versions, seeds):
     img = Image.new("RGB", (len(seeds) * (w + gap) - gap, len(versions) * (h + gap) - gap), "white")
     for (v, s), t in have.items():
         img.paste(t, (seeds.index(s) * (w + gap), versions.index(v) * (h + gap)))
-    img.save(run / "e3d_samples.png")
+    img.save(out / "e3d_samples.png")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=pathlib.Path)
+    parser.add_argument("--out", type=pathlib.Path)
+    args = parser.parse_args()
+    main(args.run, args.out)

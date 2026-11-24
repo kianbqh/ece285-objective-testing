@@ -1,75 +1,35 @@
-# E2: porting M and C1 to external libraries
+# External objective testing
 
-Second experiment of the midterm plan (RQ2). M and C1 are connected to two libraries we did not write,
-Pythae's `BetaVAE` and lucidrains' `GaussianDiffusion` (`pred_noise`). The same eight catalog errors are then
-injected into each library's real loss code, and the verdicts are compared cell by cell with E1. The porting
-time and code changes are logged per person and per check.
+The November 23 run exercised Pythae BetaVAE and lucidrains GaussianDiffusion through their original upstream loss functions. The local RTX 3080 executed 100 primary probes plus ten clean BCE checks. Each of the ten target versions ran in a fresh process. The runner checked the imported loss module path and source hash before evaluating it.
 
-This folder holds only the **shared setup**, which is reported separately from the porting time. The adapters
-in `adapters/` are empty and are written by the two of us during the timed sessions.
+[Audited table](../results/e2/external_20261123/audited_table.md) · [Raw records](../results/e2/external_20261123) · [Frozen protocol](AI_ASSISTED_PROTOCOL.md) · [Adapter work record](TIMELOG.md)
 
-| File | Content |
-|---|---|
-| `prepare_targets.py` | Clones both libraries at pinned commits and makes a clean copy plus one copy per injected error |
-| `adapter_api.py` | The interface an adapter implements; each method is tagged [M], [C1] or [both] |
-| `adapters/pythae.py`, `adapters/lucidrains.py` | Empty adapters, filled in during the timed sessions |
-| `run_e2.py` | Runs S-finite, M, C0, the encoder rule and C1 through an adapter on E1-style probes; summarizes against E1 |
-| `TIMELOG.md` | Protocol (fill in before the first session) and the session log |
-| `test_e2.py` | Checks the runner against the local catalog behind the same interface |
+| Configuration or error | Mathematical reference M | Relation checks C1 |
+|---|---|---|
+| Pythae clean, MSE and BCE | All 20 pass | All 20 pass |
+| Pythae, 4 injected error types | Flags 4/4 on every seed | Flags 3/4. Detaching reconstruction leaves a zero decoder response and a gap in evidence |
+| lucidrains clean and four errors | Clean passes on all ten seeds. All four error types flagged, including a disconnected loss | Primary fixed-input test inconclusive on all 50 probes. At the prespecified secondary input tolerance it passes clean, flags 3/4 and misses the constant target bias |
 
-## Targets and injected errors
+The DDPM schedule buffers are float32 in upstream code even when the network uses float64. Across the ten seeds the largest input discrepancy per probe ranged from 3.63e-8 to 5.13e-8. The frozen 1e-8 input guard therefore withheld a verdict. Rescoring the same records with a 1e-5 input guard preserved the original gradient thresholds. The suite records a single inconclusive rule as `pass_with_gaps`. The audit reports the underlying rule state. In the external `detach_pred` version the training loss is disconnected for all ten seeds. Its classification as a failed mathematical check includes this trainability error. An additional direct CPU backward call reproduced the native exception. [Witness](../results/e2/external_20261123/cpu_detach_witness.json)
 
-| Target | Pinned commit | Family | Where the errors go | Errors |
-|---|---|---|---|---|
-| Pythae | `6419e21` (2024-07-17) | VAE | `BetaVAE.loss_function`, the returned training loss | `beta_all`, `kl_omitted`, `kl_sign`, `detach_recon` |
-| lucidrains | `c8155b1` (2026-09-29, v2.3.4) | DDPM | `GaussianDiffusion.p_losses`, `pred_noise` branch | `target_x0`, `reduction_sum`, `target_bias`, `detach_pred` |
+## Reproduce
 
-Each error replaces exactly one line, defined in `prepare_targets.py`, and the diff is saved with each copy.
-Pythae's logged `recon_loss` and `reg_loss` are left unchanged, so only the training loss is wrong, as in the
-catalog. In lucidrains, `detach_pred` is a plain `.detach()` on the network output; unlike the catalog
-version, it has no `0 * pred.sum()` term, so it is expected to raise an error at `backward`.
+Install the project's PyTorch pair and [phase two dependencies](../../requirements-phase2.txt) as in the [root README](../../README.md). From the repository root, run the commands below using the active Python environment (PowerShell 7 or a POSIX shell). The full run uses the clean pinned clones plus four one-line mutant copies per library. Output directories must be new for each full target run. Use a shared directory to combine both targets.
 
-## Steps
+```sh
+python scripts/prepare_assets.py
+python phase2/e2/prepare_targets.py
+python phase2/e2/run_e2.py all --target pythae --adapter adapters.pythae:Adapter --device cuda:0 --seeds 10 --settings '{"latent_dim":8,"reconstruction_loss":"mse"}' '{"latent_dim":8,"reconstruction_loss":"bce"}' --out .local/reproduction/e2-run1
+python phase2/e2/run_e2.py all --target lucidrains --adapter adapters.lucidrains:Adapter --device cuda:0 --seeds 10 --out .local/reproduction/e2-run1
+python phase2/e2/run_e2.py summarize --out .local/reproduction/e2-run1
+python phase2/e2/audit_external.py .local/reproduction/e2-run1 --write
+```
 
-1. Install the two libraries' dependencies (Pythae: `pydantic`, etc.; lucidrains: `einops`, `ema-pytorch`,
-   `accelerate`, etc.) in the environment you will use, and log the time as setup.
-2. Prepare the copies (git-ignored):
+Use `--device cpu` for a CPU run. For an offline class demo use `python outputs/final/demo.py`. For an offline check of the **published records**, run `python phase2/e2/audit_external.py phase2/results/e2/external_20261123` with standard Python. The audit checks expected settings, versions and seeds, reconciles workers and recomputes strict and secondary fixed-input outcomes from residuals.
 
-   ```bash
-   python phase2/e2/prepare_targets.py
-   ```
+## Run details
 
-3. Fill in the protocol in `TIMELOG.md` and commit it.
-4. Timed sessions: write the adapters. Check progress on the clean copy, for example:
-
-   ```bash
-   python phase2/e2/run_e2.py probe --target pythae --version clean --adapter adapters.pythae:Adapter --out phase2/results/e2/dev --seeds 2
-   ```
-
-5. Freeze the adapters (commit), then run every version and summarize:
-
-   ```bash
-   python phase2/e2/run_e2.py all --target pythae --adapter adapters.pythae:Adapter --out phase2/results/e2/e2_01
-   ```
-
-   ```bash
-   python phase2/e2/run_e2.py all --target lucidrains --adapter adapters.lucidrains:Adapter --out phase2/results/e2/e2_01
-   ```
-
-   ```bash
-   python phase2/e2/run_e2.py summarize --out phase2/results/e2/e2_01
-   ```
-
-6. Clean-code runs: run the clean version under the options a user would vary, for example
-   `--settings '{"reconstruction_loss": "mse"}' '{"reconstruction_loss": "bce"}'` for Pythae. Any alarm there
-   is a false alarm on unmodified code, or a place where the library departs from the textbook objective.
-
-## Notes
-
-- `run_e2.py probe` imports the library from the copy of the version under test, one process per version.
-- For the VAE, the runner draws the reparameterization noise with `settings["latent_dim"]` columns (default 16);
-  pass it in `--settings` if your configuration uses another latent size.
-- The DDPM rule uses the declared linear schedule (β from 1e-4 to 0.02 over 1,000 steps), so the lucidrains
-  model must be configured with `beta_schedule='linear'` and 1,000 timesteps.
-- `test_e2.py` wraps our own catalog in the interface to test the runner. It is not a template for the external
-  adapters, but reading it does show the interface in use, which should be disclosed with the times.
+- Pythae targets upstream commit `6419e21558f2a6abc2da99944bddda846ded30f4`. The MSE objective uses one half times the per-image sum of squared errors, adds beta times per-image KL, and takes the batch mean. Primary beta is 0.7, latent dimension eight and batch size four.
+- lucidrains targets `c8155b1dc622e3f1ef0d53dc6e5a570ca105bcec`. It uses the upstream small U-Net with explicit `pred_noise`, a linear 1,000-step schedule and unit weighting. The adapter supplies the actual noise and timesteps and observes the input and prediction at the denoiser. A dtype conversion connects the upstream timestep embedding to the float64 network.
+- Both targets use seeds 90000–90009. CIFAR-10 and MNIST come from the project dataset preparation. Official process records identify the frozen runner revision, Python, Torch, device and version-specific elapsed times. The portable [target manifest](../results/e2/external_20261123/targets.json) contains the exact revisions and clean and mutant module digests. [Upstream Pythae loss](https://github.com/clementchadebec/benchmark_VAE/blob/6419e21558f2a6abc2da99944bddda846ded30f4/src/pythae/models/beta_vae/beta_vae_model.py) · [Upstream diffusion loss](https://github.com/lucidrains/denoising-diffusion-pytorch/blob/c8155b1dc622e3f1ef0d53dc6e5a570ca105bcec/denoising_diffusion_pytorch/denoising_diffusion_pytorch.py)
+- This run studies AI-assisted porting. A controlled human time comparison remains open. Tests of the local fixture, real-library forward parity, saved GPU rows and independent reruns answer different questions. See the [separate checkout reproduction](../results/e2/external_20261123/reproduction.md).

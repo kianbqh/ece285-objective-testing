@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Practical Objective Testing for VAE and Diffusion Training</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e7ecec;color:#173239;font:10.8pt/1.43 "Segoe UI",Arial,sans-serif}
+.page{width:210mm;min-height:297mm;padding:13mm 17mm 16mm;margin:8mm auto;background:#fff;position:relative;break-after:page}
+.page:last-child{break-after:auto}.kicker,footer{font:600 9pt "Segoe UI",sans-serif;color:#45636a;letter-spacing:.07em}
+.kicker{border-top:3px solid #08746e;padding-top:8px;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:normal;line-height:1.1;margin:.37em 0}
+h1{font-size:31pt}h2{font-size:25pt}h3{font-size:12.1pt;margin:1.04em 0 .19em;color:#075c59}
+p{margin:.49em 0 .68em}.lead{font-size:12.3pt;line-height:1.45}
+figure{margin:.8em 0}figure img{display:block;width:100%;object-fit:contain}
+figcaption,.small,.sources{font-size:9.1pt;line-height:1.42;color:#435d64}figcaption{margin-top:.35em}
+table{width:100%;margin:.8em 0;border-collapse:collapse;font-size:10.1pt}
+td,th{padding:.39em .52em;text-align:left;vertical-align:top;border-bottom:1px solid #d5dfdf}
+thead th{background:#e9f1ef;color:#173e40}td:first-child,th:first-child{padding-left:.52em}
+.formula{margin:.5em 0 .65em;padding:.47em .75em;background:#eff5f3;color:#174442;font:12pt Georgia,serif}
+a{color:#07635f;text-decoration:underline;text-underline-offset:2px}footer{position:absolute;bottom:9mm;left:17mm;right:17mm;border-top:1px solid #cbd8da;padding-top:4px;display:flex;justify-content:space-between;font-size:8pt;letter-spacing:.01em}
+code{font-family:Consolas,monospace;font-size:.92em}.refs{margin:.4em 0;padding-left:1.35em;font-size:8.8pt}.refs li{margin:.25em 0}
+@media print{body{margin:0;background:#fff}.page{margin:0;height:297mm;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen and (max-width:800px){.page{width:100%;padding:5vw;min-height:0;margin:0 0 1em}footer{position:static;margin-top:1em}.lead{font-size:11pt}}
+</style></head><body>
+
+<section class="page">
+<div class="kicker">ECE285 · Deep Generative Models · Course project</div>
+<h1>Practical objective testing for VAE and diffusion training</h1>
+<p class="lead">Can we identify a wrong training objective before updating any parameters? On eight injected error types, a direct mathematical reference detected all eight. Gradient relations detected six and identified when a probe lacked enough signal to give a verdict. Paired training exposed a noise-target error whose effect on generated digits was easy to miss in the validation loss.</p>
+<h3>Checks before the first optimizer step</h3>
+<p>We specified a batch-mean β-VAE loss <i>R + βK</i>, with reconstruction term <i>R</i> and Gaussian posterior KL term <i>K</i>. For DDPM we specified the mean squared error of the added-noise prediction with a declared per-example weight. We tested two local implementations per family on MNIST (VAE) and CIFAR-10 (DDPM) inputs with a fixed model state and noise. The model objectives follow the VAE and DDPM formulations. <a href="https://arxiv.org/abs/1312.6114">Kingma &amp; Welling</a> · <a href="https://arxiv.org/abs/2006.11239">Ho et al.</a></p>
+<p><b>Finite check</b> verifies finite loss and gradients with a nonzero gradient norm. <b>Gradcheck</b> compares automatic and numerical derivatives in eight directions. <b>M</b> evaluates an independent objective on the candidate’s outputs and compares loss and parameter gradients. <b>C0</b> checks decoder-gradient invariance to β for VAE, or the expected gradient change after a noise intervention at fixed noisy input for DDPM.</p>
+<p><b>C1</b> also checks the encoder response against an independently computed KL term. It reports a gap when the expected or observed signal cannot resolve the relation. With encoder parameters φ, fixed randomness and two β values, a correct implementation satisfies</p>
+<div class="formula">∇<sub>φ</sub>L(β₂) − ∇<sub>φ</sub>L(β₁) = (β₂ − β₁) ∇<sub>φ</sub>K.</div>
+<figure><img src="figures/coverage.png" alt="Eight error types by five methods. Detection counts are 1, 2, 4, 6 and 8 respectively."><figcaption><b>Figure 1.</b> Each cell summarizes two implementations and three seeds. “Flag” indicates a failure on all six probes, a dot indicates a pass, and “gap” indicates insufficient evidence for a full verdict. The eight correct variants had zero false alarms in the main float64 experiment. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e1/e1_cuda_01/e1.csv">Raw E1 records</a></figcaption></figure>
+<footer><span>Practical objective testing</span><span>1 / 4</span></footer></section>
+
+<section class="page">
+<div class="kicker">Paired training · Variational autoencoders</div>
+<h2>Reconstruction survives an omitted KL term</h2>
+<p class="lead">A VAE can preserve the digits it sees during reconstruction while decoding poor samples from its declared prior. The two paths draw latent codes from different distributions.</p>
+<p>We trained an MLP VAE and a convolutional VAE for 5,000 steps per run on 55,000 MNIST images. Each architecture had 11 objective settings and three seeds. Within a seed, every setting shared the initialization, minibatch order and sampling noise. Evaluation used 5,000 validation and 10,000 test images. The table focuses on the MLP with β = 0.7 and with the KL term removed.</p>
+<figure><img src="figures/vae-samples.png" alt="First eight fixed MNIST test inputs, reconstructions and standard-normal prior samples for correct and KL-omitted MLP VAEs."><figcaption><b>Figure 2.</b> Both columns show seed 17 and the same eight test images and prior draws. Reconstructions use the posterior mean. The prior samples use independent standard-normal codes. <a href="https://github.com/kianbqh/ece285-objective-testing/tree/ff5039e/phase2/results/e3/e3_cpu_01/images">Saved samples and reconstructions</a></figcaption></figure>
+<table><thead><tr><th>MLP VAE, test-set metric</th><th>Correct β = 0.7</th><th>KL omitted</th></tr></thead><tbody>
+<tr><td>Reconstruction term <i>R</i></td><td>107.3–108.4</td><td>107.8–109.2</td></tr>
+<tr><td>Mean per-image analytic <i>K</i></td><td>16.1–16.5</td><td>266.5–277.1</td></tr>
+<tr><td>Feature FD, standard-normal sampling</td><td>258.63–283.55</td><td>816.97–894.90</td></tr>
+<tr><td>Feature FD, fitted mixture sampling</td><td>137.83–143.06</td><td>145.81–152.23</td></tr></tbody></table>
+<p class="small">Ranges are minima and maxima over seeds 17, 29 and 43. <i>R</i> is a sum over pixels averaged over images and three posterior draws. FD is the Fréchet distance between 128-dimensional MNIST classifier features for 10,000 generated and 10,000 real test images. Lower is better. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3/e3_cpu_01/e3_report.md">Evaluation</a> · <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/followup/followup_01/a5a_a6_gmm_fid.json">Per-seed FD</a></p>
+<h3>Testing the prior-mismatch explanation</h3>
+<p>We kept the decoder fixed and fitted a ten-component Gaussian mixture to the posterior means of 10,000 training images. Sampling from that mixture reduced the KL-omitted MLP’s feature distance on all three seeds. This supports a mismatch between the learned codes and the standard-normal prior. The convolutional model showed a wider range after the same intervention (62.44–1,147.15), so recovery depended on the run. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/followup/round2_01/convb_gmm_fid/a5a_a6_gmm_fid.md">Convolutional model results</a></p>
+<footer><span>Practical objective testing</span><span>2 / 4</span></footer></section>
+
+<section class="page">
+<div class="kicker">Paired training · Diffusion models</div>
+<h2>A small noise-target bias changes generated digits</h2>
+<p class="lead">Adding 0.01 to the training target moved validation ε-MSE from 0.0210–0.0211 to 0.0211–0.0212. Across the same three seeds, MNIST-feature FD rose from 20.81–26.15 to 51.80–64.81.</p>
+<p>The MNIST diffusion behavior study used a 0.94M-parameter U-Net. Each seed shared its initialization, minibatches, timesteps and noise across training conditions. We compared EMA models after 10,000 updates, evaluated the declared ε-MSE on 1,000 held-out images with fixed noise and timesteps, and generated 10,000 images by 100-step DDIM sampling. <a href="https://arxiv.org/abs/2010.02502">DDIM sampling</a></p>
+<figure><img src="figures/ddpm-bias.png" alt="Three paired seed traces for noise-prediction MSE and MNIST feature distance at target offsets 0, 0.01 and 0.03."><img style="width:69%;margin:.35em auto" src="figures/ddpm-samples.png" alt="First eight generated digits from the seed-17 grids for the same target offsets."><figcaption><b>Figure 3.</b> Each line joins matched training seeds. The vertical axes have different scales and units. Image strips show the first eight saved seed-17 DDIM samples for each setting. The feature metric uses the same MNIST classifier as the VAE study. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3d/e3d_01/runs.jsonl">Per-run records</a> · <a href="https://github.com/kianbqh/ece285-objective-testing/tree/ff5039e/phase2/results/e3d/e3d_01/images">Sample grids</a></figcaption></figure>
+<h3>Why the check and the optimizer can disagree</h3>
+<p>The fixed-input DDPM relation compares the change in gradients when both the noise target and the clean input change while the denoiser sees the same noisy image. A constant additive target error cancels in this difference. M still flags the biased objective by evaluating its absolute value and gradient.</p>
+<p>Summing the pixel losses instead of averaging them produced a different effect. Under Adam, the correct and scaled losses yielded nearly identical feature-FD ranges (20.81–26.15 and 20.80–26.14). Under the study’s SGD settings, all three scaled runs stopped at step 4 with a non-finite loss. Correct SGD finished all three runs. This connects a single specification error to two distinct training outcomes. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e3d/e3d_01/e3d_report.md">Optimizer comparison</a></p>
+<footer><span>Practical objective testing</span><span>3 / 4</span></footer></section>
+
+<section class="page">
+<div class="kicker">External implementations · Interpretation</div>
+<h2>How the checks transfer to library code</h2>
+<p>We connected the frozen checks to Pythae’s <code>BetaVAE</code> and lucidrains’ <code>GaussianDiffusion</code> configured for noise prediction. The adapters called each upstream training loss and supplied its observables to the checks. Each library contributed a clean version and four injected variants, each probed on ten seeds. A second clean Pythae reconstruction setting brought the total to 110/110 recorded GPU probes. <a href="../../phase2/e2/AI_ASSISTED_PROTOCOL.md">Protocol</a> · <a href="../../phase2/results/e2/external_20261123/audited_table.md">Complete verdict table</a></p>
+<table><thead><tr><th>External target</th><th>Direct reference M</th><th>Relations C1 at primary settings</th></tr></thead><tbody>
+<tr><td>Pythae β-VAE<br>60 probes</td><td>Flagged 4/4 variants.<br>Passed 20/20 clean.</td><td>Flagged 3/4. Detached reconstruction gave a gap. Passed 20/20 clean.</td></tr>
+<tr><td>lucidrains DDPM<br>50 probes</td><td>Flagged 4/4 variants.<br>Passed 10/10 clean.</td><td>The fixed-input test was inconclusive on all 50 probes. C1 reported a gap.</td></tr></tbody></table>
+<p class="small"><b>Table 1.</b> A flag requires all ten seeds of an injected variant to fail the check. The detached DDPM prediction disconnected the loss from the model and prevented ordinary training. M flagged all seven remaining differentiable variants as well.</p>
+<p>The DDPM stores diffusion coefficients in float32. Input residuals of 3.63×10<sup>−8</sup> to 5.14×10<sup>−8</sup> exceeded the primary 10<sup>−8</sup> guard. A predeclared secondary analysis rescored the same observations with a 10<sup>−5</sup> input tolerance and identical gradient thresholds. The rule passed the clean code, flagged the clean-image target, pixel sum and detached prediction, and missed the constant target bias on every seed. AI-assisted implementation established feasibility for these two versions. Human porting-time savings remain unmeasured.</p>
+<h3>What a passing probe can establish</h3>
+<p>The local stress test repeated the same error catalog over 31,360 probes. When all VAE posteriors equaled the prior, the KL term and its gradient vanished. M then passed both omission and sign errors. C1 reported insufficient evidence. <a href="https://github.com/kianbqh/ece285-objective-testing/blob/ff5039e/phase2/results/e1_sweep/sweep_01/sweep_report.md">Stress-test observations</a></p>
+<p>Applying float64 tolerances to float32 gave C1 a 25% false-alarm rate on the L4 correct probes. The selected float32 setting gave zero in that group. All 784 calibration probes also appear in the development sweep.</p>
+<h3>Practical conclusion</h3>
+<p>Where the stated formula is available, checking its value and gradients gave the broadest coverage on the local catalog. Relations added a term-specific explanation of missing or misweighted KL gradients and could mark a probe as uninformative. Paired training showed which deviations altered sampling and which depended on the optimizer. These results apply to the declared model configurations, injected errors and dataset metrics tested here.</p>
+<h3>Evidence and reproducibility</h3>
+<p class="sources">The repository includes the fixed objective specifications, per-probe verdicts, paired training records, sample grids and a diagnosis demo. <a href="../../README.md">Repository guide</a> · <a href="README.md">Figure sources and reproducibility</a></p>
+<footer><span>Practical objective testing</span><span>4 / 4</span></footer></section>
+</body></html>
