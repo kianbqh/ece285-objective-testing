@@ -243,7 +243,7 @@ def cmd_summarize(args):
     md.extend(["## Probe accounting", "", table(["Target", "Requested", "Written", "Missing", "Excess", "Incomplete"],
                [[t, v.get("expected"), v["observed"], len(v.get("missing", [])), len(v.get("excess", [])),
                  v.get("incomplete")] for t, v in integrity.items()]), ""])
-    (args.out / "e2_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (args.out / "e2_summary.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
     (args.out / "e2_summary.json").write_text(json.dumps({"|".join(k): v for k, v in summary.items()}, indent=2))
     print("\n".join(md))
     if any(v.get("missing") or v.get("excess") or v.get("incomplete") or v.get("worker_failures")

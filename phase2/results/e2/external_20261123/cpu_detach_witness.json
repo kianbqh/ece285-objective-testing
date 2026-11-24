@@ -1,0 +1,13 @@
+{
+  "target": "lucidrains",
+  "version": "detach_pred",
+  "seed": 90000,
+  "input_dtype": "torch.float64",
+  "native_schedule_dtype": "torch.float32",
+  "actual_network_input_max_error_vs_native_q_sample": 0.0,
+  "loss_requires_grad": false,
+  "prediction_requires_grad": true,
+  "native_path": "denoising_diffusion_pytorch\\denoising_diffusion_pytorch.py",
+  "backward": "execution_failure",
+  "error": "element 0 of tensors does not require grad and does not have a grad_fn"
+}

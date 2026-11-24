@@ -1,0 +1,290 @@
+{
+  "target": "lucidrains",
+  "adapter": "adapters.lucidrains:Adapter",
+  "device": "cuda:0",
+  "dtype": "float64",
+  "git_commit": "2079772c5dfeb2c97f61f1d50a53ba81f647e5b3",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "1.26.4"
+  },
+  "device_name": "NVIDIA GeForce RTX 3080",
+  "started_utc": "2026-11-24T04:50:42.536399+00:00",
+  "expected": [
+    {
+      "version": "clean",
+      "seed": 90000,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90001,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90002,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90003,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90004,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90005,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90006,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90007,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90008,
+      "settings": {}
+    },
+    {
+      "version": "clean",
+      "seed": 90009,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90000,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90001,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90002,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90003,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90004,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90005,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90006,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90007,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90008,
+      "settings": {}
+    },
+    {
+      "version": "target_x0",
+      "seed": 90009,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90000,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90001,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90002,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90003,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90004,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90005,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90006,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90007,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90008,
+      "settings": {}
+    },
+    {
+      "version": "reduction_sum",
+      "seed": 90009,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90000,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90001,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90002,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90003,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90004,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90005,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90006,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90007,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90008,
+      "settings": {}
+    },
+    {
+      "version": "target_bias",
+      "seed": 90009,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90000,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90001,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90002,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90003,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90004,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90005,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90006,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90007,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90008,
+      "settings": {}
+    },
+    {
+      "version": "detach_pred",
+      "seed": 90009,
+      "settings": {}
+    }
+  ],
+  "workers": {
+    "clean": {
+      "exit_code": 0,
+      "elapsed_seconds": 9.675452899999073
+    },
+    "target_x0": {
+      "exit_code": 0,
+      "elapsed_seconds": 9.20410240000274
+    },
+    "reduction_sum": {
+      "exit_code": 0,
+      "elapsed_seconds": 8.959459800000332
+    },
+    "target_bias": {
+      "exit_code": 0,
+      "elapsed_seconds": 9.064565800003038
+    },
+    "detach_pred": {
+      "exit_code": 0,
+      "elapsed_seconds": 7.867980899998656
+    }
+  },
+  "finished_utc": "2026-11-24T04:51:27.313103+00:00"
+}

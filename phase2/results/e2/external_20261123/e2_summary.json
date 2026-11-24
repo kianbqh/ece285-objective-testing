@@ -1,0 +1,402 @@
+{
+  "lucidrains|clean|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "lucidrains|clean|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "lucidrains|clean|c0": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "pass",
+    "observed": {
+      "inconclusive": 10
+    }
+  },
+  "lucidrains|clean|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "not_applicable",
+    "observed": {
+      "not_applicable": 10
+    }
+  },
+  "lucidrains|clean|c1": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "pass",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  },
+  "lucidrains|target_x0|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "lucidrains|target_x0|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "lucidrains|target_x0|c0": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "inconclusive": 10
+    }
+  },
+  "lucidrains|target_x0|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "not_applicable",
+    "observed": {
+      "not_applicable": 10
+    }
+  },
+  "lucidrains|target_x0|c1": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  },
+  "lucidrains|reduction_sum|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "lucidrains|reduction_sum|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "lucidrains|reduction_sum|c0": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "inconclusive": 10
+    }
+  },
+  "lucidrains|reduction_sum|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "not_applicable",
+    "observed": {
+      "not_applicable": 10
+    }
+  },
+  "lucidrains|reduction_sum|c1": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  },
+  "lucidrains|target_bias|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "lucidrains|target_bias|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "lucidrains|target_bias|c0": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "pass",
+    "observed": {
+      "inconclusive": 10
+    }
+  },
+  "lucidrains|target_bias|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "not_applicable",
+    "observed": {
+      "not_applicable": 10
+    }
+  },
+  "lucidrains|target_bias|c1": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "pass",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  },
+  "lucidrains|detach_pred|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "lucidrains|detach_pred|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "lucidrains|detach_pred|c0": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "inconclusive": 10
+    }
+  },
+  "lucidrains|detach_pred|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "not_applicable",
+    "observed": {
+      "not_applicable": 10
+    }
+  },
+  "lucidrains|detach_pred|c1": {
+    "n": 10,
+    "agree": 0,
+    "predicted": "fail",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  },
+  "pythae|clean|s_finite": {
+    "n": 20,
+    "agree": 20,
+    "predicted": "pass",
+    "observed": {
+      "pass": 20
+    }
+  },
+  "pythae|clean|m_reference": {
+    "n": 20,
+    "agree": 20,
+    "predicted": "pass",
+    "observed": {
+      "pass": 20
+    }
+  },
+  "pythae|clean|c0": {
+    "n": 20,
+    "agree": 20,
+    "predicted": "pass",
+    "observed": {
+      "pass": 20
+    }
+  },
+  "pythae|clean|encoder_rule": {
+    "n": 20,
+    "agree": 20,
+    "predicted": "pass",
+    "observed": {
+      "pass": 20
+    }
+  },
+  "pythae|clean|c1": {
+    "n": 20,
+    "agree": 20,
+    "predicted": "pass",
+    "observed": {
+      "pass": 20
+    }
+  },
+  "pythae|beta_all|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|beta_all|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|beta_all|c0": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|beta_all|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|beta_all|c1": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_omitted|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|kl_omitted|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_omitted|c0": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|kl_omitted|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_omitted|c1": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_sign|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|kl_sign|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_sign|c0": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|kl_sign|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|kl_sign|c1": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|detach_recon|s_finite": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|detach_recon|m_reference": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "fail",
+    "observed": {
+      "fail": 10
+    }
+  },
+  "pythae|detach_recon|c0": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|detach_recon|encoder_rule": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass",
+    "observed": {
+      "pass": 10
+    }
+  },
+  "pythae|detach_recon|c1": {
+    "n": 10,
+    "agree": 10,
+    "predicted": "pass_with_gaps",
+    "observed": {
+      "pass_with_gaps": 10
+    }
+  }
+}

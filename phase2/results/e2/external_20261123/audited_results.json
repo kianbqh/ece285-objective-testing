@@ -1,0 +1,184 @@
+{
+  "pythae/clean/mse": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "pass": 10
+    },
+    "c1": {
+      "pass": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "pythae/beta_all/mse": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "fail": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "pythae/kl_omitted/mse": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "fail": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "pythae/kl_sign/mse": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "fail": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "pythae/detach_recon/mse": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "pythae/clean/bce": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "pass": 10
+    },
+    "c1": {
+      "pass": 10
+    },
+    "loss_requires_grad": 10
+  },
+  "lucidrains/clean/eps": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "pass": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "ddpm_primary": {
+      "inconclusive": 10
+    },
+    "ddpm_secondary": {
+      "pass": 10
+    },
+    "input_residual_range": [
+      3.630985823122046e-08,
+      5.134174541066017e-08
+    ],
+    "loss_requires_grad": 10
+  },
+  "lucidrains/target_x0/eps": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "ddpm_primary": {
+      "inconclusive": 10
+    },
+    "ddpm_secondary": {
+      "fail": 10
+    },
+    "input_residual_range": [
+      3.630985823122046e-08,
+      5.134174541066017e-08
+    ],
+    "loss_requires_grad": 10
+  },
+  "lucidrains/reduction_sum/eps": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "ddpm_primary": {
+      "inconclusive": 10
+    },
+    "ddpm_secondary": {
+      "fail": 10
+    },
+    "input_residual_range": [
+      3.630985823122046e-08,
+      5.134174541066017e-08
+    ],
+    "loss_requires_grad": 10
+  },
+  "lucidrains/target_bias/eps": {
+    "s_finite": {
+      "pass": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "ddpm_primary": {
+      "inconclusive": 10
+    },
+    "ddpm_secondary": {
+      "pass": 10
+    },
+    "input_residual_range": [
+      3.630985823122046e-08,
+      5.134174541066017e-08
+    ],
+    "loss_requires_grad": 10
+  },
+  "lucidrains/detach_pred/eps": {
+    "s_finite": {
+      "fail": 10
+    },
+    "m_reference": {
+      "fail": 10
+    },
+    "c1": {
+      "pass_with_gaps": 10
+    },
+    "ddpm_primary": {
+      "inconclusive": 10
+    },
+    "ddpm_secondary": {
+      "fail": 10
+    },
+    "input_residual_range": [
+      3.630985823122046e-08,
+      5.134174541066017e-08
+    ],
+    "loss_requires_grad": 0
+  }
+}
