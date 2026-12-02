@@ -12,6 +12,10 @@ python phase2/extensions/challenge/loss_challenge.py --out .local/reproduction/n
 
 The [external diagnostic guide](diagnostic/README.md) gives the commands for the pinned lucidrains comparison. For the paired sampler use the [sampling instructions](sampling/README.md), the checkpoints already tracked in the repository, and the MNIST cache prepared for the project. The clean and brightness-matched controls are paired with the corresponding training seed on the same device.
 
+### Earlier RTX 3080 pilot
+
+The [original pilot measurements](../results/extensions/pilot/bias_pilot.json) compare two frozen models on 64 MNIST validation digits at three timesteps and three training seeds. For training seed 17, the pilot also measured the mean brightness of 128 generated images per condition using the known offset of 0.01. Run `python phase2/extensions/bias_pilot.py` from a CUDA environment with the project’s MNIST cache to print the same measurements. The [separate timing run](../results/extensions/pilot/rtx3080_timing.json) records one clean 10,000-image, 100-step DDIM evaluation. The [formal paired experiment](../results/extensions/sampling/report.md) reports sample quality across all three training seeds.
+
 ## Reproduce the repair comparison
 
 The [repair instructions](repair/README.md) describe the public prompts, model revision, limited tensor-expression interface, and three matched feedback conditions. A separate implementation calculates the [held-out losses and gradients](challenge/hidden_repair.py); it uses four reproducible geometries per program. The frozen natural and controlled replies are scored separately. The optional single-fence sensitivity extracts the contents of one unambiguous Python fence even if surrounded by prose; it keeps the code and original feedback unchanged.

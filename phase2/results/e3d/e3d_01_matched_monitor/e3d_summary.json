@@ -1,0 +1,614 @@
+[
+  {
+    "version": "canonical",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      20.808307463425535,
+      26.148308579083505,
+      22.420270757647586
+    ],
+    "val_declared_ema": [
+      0.021119408309459686,
+      0.021088700741529465,
+      0.02098040096461773
+    ],
+    "sample_mean": [
+      0.16297897696495056,
+      0.16499119997024536,
+      0.16405485570430756
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4734,
+        "spike": null,
+        "first_alarm": 4734,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5504,
+        "spike": null,
+        "first_alarm": 5504,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4173,
+        "spike": null,
+        "first_alarm": 4173,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "reference",
+      "reference",
+      "reference"
+    ],
+    "train_seconds": [
+      388.09960127808154,
+      378.5215879175812,
+      384.18412847444415
+    ]
+  },
+  {
+    "version": "target_x0",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      1213.5235378382686,
+      1272.343932301711,
+      1236.275569147618
+    ],
+    "val_declared_ema": [
+      1.7243770360946655,
+      1.7240278720855713,
+      1.724420189857483
+    ],
+    "sample_mean": [
+      0.43215516209602356,
+      0.4687105119228363,
+      0.4604826271533966
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 2786,
+        "spike": null,
+        "first_alarm": 2786,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 2258,
+        "spike": null,
+        "first_alarm": 2258,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5111,
+        "spike": null,
+        "first_alarm": 5111,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      3,
+      3,
+      2
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "observed",
+      "observed",
+      "observed"
+    ],
+    "train_seconds": [
+      394.95296558737755,
+      409.8845138307661,
+      382.10244047641754
+    ]
+  },
+  {
+    "version": "reduction_sum",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      20.803021617341074,
+      26.144600684246598,
+      22.417364345300484
+    ],
+    "val_declared_ema": [
+      0.021119223907589912,
+      0.021088646724820137,
+      0.02098025754094124
+    ],
+    "sample_mean": [
+      0.1629771739244461,
+      0.16499072313308716,
+      0.16405633091926575
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4734,
+        "spike": null,
+        "first_alarm": 4734,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5504,
+        "spike": null,
+        "first_alarm": 5504,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4173,
+        "spike": null,
+        "first_alarm": 4173,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "never",
+      "never",
+      "never"
+    ],
+    "train_seconds": [
+      381.6234952621162,
+      375.71599810011685,
+      397.3295447360724
+    ]
+  },
+  {
+    "version": "target_bias",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      779.4145793027235,
+      837.1794208331714,
+      721.8171893925146
+    ],
+    "val_declared_ema": [
+      0.03101358562707901,
+      0.031064767390489578,
+      0.030969839543104172
+    ],
+    "sample_mean": [
+      0.5344005823135376,
+      0.4814353287220001,
+      0.45867815613746643
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4732,
+        "spike": null,
+        "first_alarm": 4732,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5504,
+        "spike": null,
+        "first_alarm": 5504,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4172,
+        "spike": null,
+        "first_alarm": 4172,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      217,
+      341,
+      184
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "observed",
+      "observed",
+      "observed"
+    ],
+    "train_seconds": [
+      366.4027207288891,
+      361.6359792035073,
+      372.3652483932674
+    ]
+  },
+  {
+    "version": "detach_pred",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      677.2126175572199,
+      762.4579032573453,
+      799.0674496036714
+    ],
+    "val_declared_ema": [
+      1.1098352670669556,
+      1.107895851135254,
+      1.0303235054016113
+    ],
+    "sample_mean": [
+      0.5205963850021362,
+      0.5226242542266846,
+      0.4887848496437073
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 2000,
+        "no_progress": 2000
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 2000,
+        "no_progress": 2000
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 2000,
+        "no_progress": 2000
+      }
+    ],
+    "declared_separation": [
+      3,
+      3,
+      4
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "observed",
+      "observed",
+      "observed"
+    ],
+    "train_seconds": [
+      400.9890270475298,
+      386.4535916633904,
+      374.4939169473946
+    ]
+  },
+  {
+    "version": "sgd/canonical",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      145.31626424827596,
+      143.51607144723857,
+      127.99893075721002
+    ],
+    "val_declared_ema": [
+      0.025921441614627838,
+      0.025594258680939674,
+      0.025330645963549614
+    ],
+    "sample_mean": [
+      0.18574781715869904,
+      0.1988651603460312,
+      0.18851284682750702
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4734,
+        "spike": null,
+        "first_alarm": 4734,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5504,
+        "spike": null,
+        "first_alarm": 5504,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4172,
+        "spike": null,
+        "first_alarm": 4172,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "sgd/canonical",
+    "separation_status": [
+      "reference",
+      "reference",
+      "reference"
+    ],
+    "train_seconds": [
+      385.9781114086509,
+      388.22410923428833,
+      370.147428965196
+    ]
+  },
+  {
+    "version": "sgd/reduction_sum",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      null,
+      null,
+      null
+    ],
+    "val_declared_ema": [
+      null,
+      null,
+      null
+    ],
+    "sample_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "failures": [
+      {
+        "step": 4,
+        "error": "non-finite loss"
+      },
+      {
+        "step": 4,
+        "error": "non-finite loss"
+      },
+      {
+        "step": 4,
+        "error": "non-finite loss"
+      }
+    ],
+    "monitors": [
+      {
+        "nonfinite": 4,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 4,
+        "no_progress": null
+      },
+      {
+        "nonfinite": 4,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 4,
+        "no_progress": null
+      },
+      {
+        "nonfinite": 4,
+        "upward_trend": null,
+        "spike": null,
+        "first_alarm": 4,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "sgd/canonical",
+    "separation_status": [
+      "too short",
+      "too short",
+      "too short"
+    ],
+    "train_seconds": [
+      0.1579903308302164,
+      0.20391938276588917,
+      0.15337310545146465
+    ]
+  },
+  {
+    "version": "bias_0.01",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      54.51525275325912,
+      64.80911535728751,
+      51.802555805398924
+    ],
+    "val_declared_ema": [
+      0.02120261825621128,
+      0.021187983453273773,
+      0.02108783833682537
+    ],
+    "sample_mean": [
+      0.19100920855998993,
+      0.19031748175621033,
+      0.1880377233028412
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4734,
+        "spike": null,
+        "first_alarm": 4734,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5509,
+        "spike": null,
+        "first_alarm": 5509,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4173,
+        "spike": null,
+        "first_alarm": 4173,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "never",
+      "never",
+      "never"
+    ],
+    "train_seconds": [
+      386.1268645282835,
+      397.9502331018448,
+      391.61452253349125
+    ]
+  },
+  {
+    "version": "bias_0.03",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fid": [
+      225.36623997183528,
+      206.27534476263781,
+      189.6369648964835
+    ],
+    "val_declared_ema": [
+      0.021981781348586082,
+      0.021950986236333847,
+      0.021900497376918793
+    ],
+    "sample_mean": [
+      0.3212842345237732,
+      0.28623053431510925,
+      0.28368279337882996
+    ],
+    "failures": [
+      null,
+      null,
+      null
+    ],
+    "monitors": [
+      {
+        "nonfinite": null,
+        "upward_trend": 4733,
+        "spike": null,
+        "first_alarm": 4733,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 5713,
+        "spike": null,
+        "first_alarm": 5713,
+        "no_progress": null
+      },
+      {
+        "nonfinite": null,
+        "upward_trend": 4173,
+        "spike": null,
+        "first_alarm": 4173,
+        "no_progress": null
+      }
+    ],
+    "declared_separation": [
+      null,
+      null,
+      null
+    ],
+    "separation_reference": "canonical",
+    "separation_status": [
+      "never",
+      "never",
+      "never"
+    ],
+    "train_seconds": [
+      374.4660416916013,
+      380.3949003405869,
+      376.03753556869924
+    ]
+  }
+]

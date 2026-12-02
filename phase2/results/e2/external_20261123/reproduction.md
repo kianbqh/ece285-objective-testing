@@ -2,6 +2,8 @@
 
 On November 23, 2026, a fresh, detached Git checkout of `2079772c5dfeb2c97f61f1d50a53ba81f647e5b3` reproduced the five seed-90000 records below. Each version ran in a fresh Python process. The checkout was clean both before and after the run.
 
+The rerun produced [three Pythae probe records](reproduction/pythae.jsonl), [two lucidrains probe records](reproduction/lucidrains.jsonl) and a [field-by-field comparison summary](reproduction/comparison.json). The five repeats use conditions from the original 110 probes and have a separate denominator. Earlier single-seed [adapter development records](../development_seed90000/README.md) are archived separately.
+
 | Library and version | Setting | Mathematical reference | Primary C1 | Secondary DDPM rule |
 |---|---|---|---|---|
 | Pythae clean | MSE | pass | pass | n/a |

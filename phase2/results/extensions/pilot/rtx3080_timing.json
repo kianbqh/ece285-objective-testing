@@ -1,0 +1,14 @@
+{
+  "device": "NVIDIA GeForce RTX 3080",
+  "weights": "canonical",
+  "training_seed": 17,
+  "sampling_seed": 5050,
+  "images": 10000,
+  "ddim_steps": 100,
+  "sampling_seconds": 35.11768260000099,
+  "scoring_seconds": 0.6831386999983806,
+  "sampling_and_scoring_seconds": 35.80082129999937,
+  "overall_seconds": 40.88756250000006,
+  "feature_fd": 20.653922802755233,
+  "pixel_mean": 0.16286124289035797
+}
