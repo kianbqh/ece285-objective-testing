@@ -1,0 +1,544 @@
+{
+  "source": {
+    "commit": "c8155b1dc622e3f1ef0d53dc6e5a570ca105bcec",
+    "base_version": "clean",
+    "base_sha256": "64ebc4732ec0ff50ebb839a350ca9b4f79bd4a5882a032aebf860bb2fe6c0962",
+    "used_sha256": "0b213f37ba555cb1896a687e84a64a516cf0a4178e2865c2914c5bca3e9b6b55",
+    "changed_pred_noise_target": -0.03
+  },
+  "version": "bias_negative",
+  "torch": "2.6.0+cu124",
+  "seconds": 11.119367899998906,
+  "records": [
+    {
+      "version": "bias_negative",
+      "seed": 93000,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.03,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.0004000000000000004,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000003,
+        "curvature": 0.005000000000000003,
+        "curvature_floor": 4.547473508864643e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.1353229419035122,
+        "reference_loss": 1.142503151344441,
+        "loss_residual": 0.0071802094409287864,
+        "loss_tolerance": 1.1525031513444412e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.050850750488466406,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.9999999999999997,
+          -0.9999999999999984,
+          -2.5520508985911e-16,
+          0.03000000000000003
+        ],
+        "relative_residual": 1.4480946913598605e-15,
+        "condition": 1.6581478341837161,
+        "target_offset": -0.03000000000000003
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93001,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.029999999999999995,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000005,
+        "curvature": 0.0050000000000000044,
+        "curvature_floor": 4.5474735088646445e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.2166784760903566,
+        "reference_loss": 1.2389030706702224,
+        "loss_residual": 0.02222459457986581,
+        "loss_tolerance": 1.2489030706702226e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.053853359455890204,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.999999999999999,
+          -0.9999999999999994,
+          -1.7588534568915092e-16,
+          0.029999999999999923
+        ],
+        "relative_residual": 6.310858525025722e-16,
+        "condition": 3.2008556695561747,
+        "target_offset": -0.029999999999999923
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93002,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.03,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.0004000000000000004,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000003,
+        "curvature": 0.005000000000000003,
+        "curvature_floor": 4.547473508864643e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.2499890142966965,
+        "reference_loss": 1.2452637812284784,
+        "loss_residual": 0.004725233068218149,
+        "loss_tolerance": 1.2552637812284785e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.0504600786737263,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.9999999999999998,
+          -0.9999999999999988,
+          1.6867202795204035e-17,
+          0.02999999999999988
+        ],
+        "relative_residual": 1.1016719362340006e-15,
+        "condition": 1.3156356959821445,
+        "target_offset": -0.02999999999999988
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93003,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.03,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000004,
+        "curvature": 0.005000000000000004,
+        "curvature_floor": 4.547473508864644e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.1751358845305693,
+        "reference_loss": 1.1875753177460868,
+        "loss_residual": 0.012439433215517548,
+        "loss_tolerance": 1.197575317746087e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.07053194156577103,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          1.0000000000000007,
+          -0.9999999999999991,
+          3.817465319560162e-17,
+          0.03000000000000014
+        ],
+        "relative_residual": 8.341032252744547e-16,
+        "condition": 1.86569094701186,
+        "target_offset": -0.03000000000000014
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93004,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.02999999999999999,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000002,
+        "loss_plus": 0.006400000000000005,
+        "curvature": 0.005000000000000005,
+        "curvature_floor": 4.5474735088646445e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.1768892885523443,
+        "reference_loss": 1.176069212366947,
+        "loss_residual": 0.000820076185397367,
+        "loss_tolerance": 1.1860692123669471e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.0668152383761422,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          1.0000000000000002,
+          -1.0000000000000004,
+          -7.91549239108316e-17,
+          0.03000000000000029
+        ],
+        "relative_residual": 5.288063299389441e-16,
+        "condition": 1.4610617069592033,
+        "target_offset": -0.03000000000000029
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93005,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.029999999999999995,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000005,
+        "curvature": 0.0050000000000000044,
+        "curvature_floor": 4.5474735088646445e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.06184952884297,
+        "reference_loss": 1.0580063546755545,
+        "loss_residual": 0.0038431741674154196,
+        "loss_tolerance": 1.0680063546755546e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.03211583277722241,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.999999999999999,
+          -1.0000000000000004,
+          -7.158343772708928e-17,
+          0.03000000000000027
+        ],
+        "relative_residual": 5.781827381875637e-16,
+        "condition": 1.268962307778944,
+        "target_offset": -0.03000000000000027
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93006,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.029999999999999995,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.0004000000000000004,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000005,
+        "curvature": 0.0050000000000000044,
+        "curvature_floor": 4.5474735088646445e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.2036616785352954,
+        "reference_loss": 1.1826172310037404,
+        "loss_residual": 0.02104444753155499,
+        "loss_tolerance": 1.1926172310037406e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.05776723095417213,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.9999999999999982,
+          -1.0000000000000004,
+          -2.328803086335353e-16,
+          0.030000000000000488
+        ],
+        "relative_residual": 6.909025993543806e-16,
+        "condition": 2.666763249939039,
+        "target_offset": -0.030000000000000488
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93007,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.03,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000004,
+        "curvature": 0.005000000000000004,
+        "curvature_floor": 4.547473508864644e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.0823208485152591,
+        "reference_loss": 1.0899835738225188,
+        "loss_residual": 0.0076627253072596435,
+        "loss_tolerance": 1.0999835738225189e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.096808217072898,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          1.0000000000000013,
+          -0.9999999999999996,
+          -5.718010392655252e-17,
+          0.030000000000000186
+        ],
+        "relative_residual": 5.433674828087535e-16,
+        "condition": 1.6496068207624877,
+        "target_offset": -0.030000000000000186
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93008,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.029999999999999995,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000003,
+        "loss_plus": 0.006400000000000005,
+        "curvature": 0.0050000000000000044,
+        "curvature_floor": 4.5474735088646445e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.0999432313979272,
+        "reference_loss": 1.1059126951160432,
+        "loss_residual": 0.005969463718116019,
+        "loss_tolerance": 1.1159126951160433e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.046489950079447145,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          0.9999999999999996,
+          -1.0000000000000009,
+          -3.0239932931948455e-18,
+          0.03
+        ],
+        "relative_residual": 9.042942415793634e-16,
+        "condition": 1.988834122087724,
+        "target_offset": -0.03
+      }
+    },
+    {
+      "version": "bias_negative",
+      "seed": 93009,
+      "timesteps": [
+        25,
+        75,
+        125,
+        175
+      ],
+      "three_point": {
+        "estimate": -0.03,
+        "status": "ok",
+        "h": 0.05,
+        "loss_minus": 0.00040000000000000045,
+        "loss_zero": 0.0009000000000000002,
+        "loss_plus": 0.006400000000000004,
+        "curvature": 0.005000000000000004,
+        "curvature_floor": 4.547473508864644e-17
+      },
+      "single_point_flag": true,
+      "projection_nonzero": true,
+      "mathematical_reference": {
+        "candidate_loss": 1.2609034548414875,
+        "reference_loss": 1.2368542947763548,
+        "loss_residual": 0.02404916006513269,
+        "loss_tolerance": 1.246854294776355e-05,
+        "loss_passed": false,
+        "max_gradient_residual": 0.09151061691738493,
+        "gradients_passed": false,
+        "finite_losses": true,
+        "finite_gradients": true,
+        "num_parameters": 141,
+        "num_active_parameters": 141,
+        "num_frozen_parameters": 0,
+        "candidate_unused_parameters": 0,
+        "reference_unused_parameters": 0,
+        "passed": false,
+        "status": "fail",
+        "reason": "loss_or_gradient_mismatch"
+      },
+      "gradient_fit": {
+        "status": "uniform_target_fit",
+        "coefficients": [
+          1.0000000000000087,
+          -0.9999999999999998,
+          -8.786428638030576e-17,
+          0.02999999999999659
+        ],
+        "relative_residual": 2.4375939227576186e-15,
+        "condition": 2.862422157922779,
+        "target_offset": -0.02999999999999659
+      }
+    }
+  ]
+}

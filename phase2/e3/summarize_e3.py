@@ -37,7 +37,7 @@ INK, GRID, SWEEP_COLOR = "#52514e", "#e1e0d9", "#898781"
 METRICS = [
     ("R", "R"), ("K", "K"), ("declared_objective", "R + 0.7K"), ("active_units", "Active units"),
     ("code_mean_l2", "‖mean code‖"), ("aggregate_var_mean", "Aggregate var."),
-    ("posterior_std_mean", "Posterior std"), ("aggregate_gauss_kl_to_prior", "KL(q(z) ‖ prior)"),
+    ("posterior_std_mean", "Posterior std"), ("aggregate_gauss_kl_to_prior", "Moment-matched Gaussian KL proxy"),
 ]
 MONITOR = {"smooth": 100, "trend_lag": 500, "trend_rel": 0.02, "spike_window": 200, "spike_sigmas": 6.0,
            "separation_factor": 2.0, "separation_hold": 200}
@@ -106,7 +106,7 @@ def reference_free(loss: np.ndarray) -> dict:
 
 
 def separation(bug: np.ndarray, correct: np.ndarray, spread: np.ndarray):
-    """First step from which |smoothed bug - smoothed correct| stays above the correct runs' spread."""
+    """Retrospective first step of a sustained window; confirmation comes at onset + hold - 1."""
     m = MONITOR
     n = min(len(bug), len(correct), len(spread))
     if n < m["separation_hold"]:
@@ -119,9 +119,9 @@ def separation(bug: np.ndarray, correct: np.ndarray, spread: np.ndarray):
     return first_true(run)
 
 
-def correct_spread(traces, seeds, key) -> np.ndarray | None:
+def correct_spread(traces, seeds, key, reference=CORRECT) -> np.ndarray | None:
     """Largest gap between the smoothed signals of any two correct runs, per step."""
-    sm = [trailing_mean(traces[(CORRECT, s)][key], MONITOR["smooth"]) for s in seeds if (CORRECT, s) in traces]
+    sm = [trailing_mean(traces[(reference, s)][key], MONITOR["smooth"]) for s in seeds if (reference, s) in traces]
     if len(sm) < 2:
         return None
     n = min(len(x) for x in sm)
@@ -186,8 +186,8 @@ def steps(values) -> str:
 
 
 def symptom_markdown(rows) -> str:
-    head = ("| Version | Non-finite loss | Upward trend | Spike | R separates | K separates | "
-            "Δ(R + 0.7K) at the end | Δ KL(q(z) ‖ prior) at the end |")
+    head = ("| Version | Non-finite loss | Upward trend | Spike | R separation onset | K separation onset | "
+            "Δ(R + 0.7K) at the end | Δ Gaussian KL proxy at the end |")
     lines = [head, "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         m = r["monitors"]
@@ -227,7 +227,7 @@ def plot_curves(run, by, versions, seeds):
     plt = style()
     panels = [("R", "(a) reconstruction NLL R"), ("K", "(b) KL to prior K"),
               ("declared_objective", "(c) declared R + 0.7K"),
-              ("aggregate_gauss_kl_to_prior", "(d) KL(q(z) ‖ N(0,I)), Gaussian fit")]
+              ("aggregate_gauss_kl_to_prior", "(d) Gaussian KL proxy")]
     fig, axes = plt.subplots(1, len(panels), figsize=(9.6, 2.1), gridspec_kw={"wspace": 0.45})
     for ax, (m, title) in zip(axes, panels):
         for v in versions:
@@ -356,23 +356,27 @@ def main(run):
         f"Seeds {seeds}; same initial parameters per seed: {pairing}; runs stopped by a non-finite loss: "
         f"{summary['diverged'] or 'none'}.", "",
         "## Test set (10,000 images, evaluated once after training)", "",
-        "Final step. Each cell is the range over seeds. R uses three fixed posterior draws; K is analytic.", "",
+        "Each cell gives the final-step range over seeds. R uses three fixed posterior draws. "
+        "K is the mean analytic per-image KL. The aggregate-posterior proxy is the KL from "
+        "a diagonal Gaussian matching the aggregate means and marginal variances to the standard normal.", "",
         endpoint_markdown(test_rows), "",
         "## Symptom matrix: what monitoring would have shown", "",
-        "Each cell lists, per seed, the first training step at which the signal fires.", "",
+        "The first three columns give each seed's first alarm on its own training loss. "
+        "The two separation columns give retrospective onset steps.", "",
         f"- **Non-finite loss, upward trend, spike** read only that run's own training loss. Trend: the "
         f"{m['smooth']}-step mean is more than {m['trend_rel']:.0%} above its value {m['trend_lag']} steps earlier. "
         f"Spike: a loss more than {m['spike_sigmas']:g} standard deviations above the previous "
         f"{m['spike_window']} steps. Alarms on the correct row are false alarms.",
-        f"- **R separates, K separates** compare the minibatch term with the correct run of the same seed: the "
-        f"first step from which the gap stays above {m['separation_factor']:g}× the spread between correct runs "
-        f"for {m['separation_hold']} steps. This needs a correct implementation to compare with.",
+        f"- **R and K separation onset** uses the correct run of the same seed. A window begins when the smoothed "
+        f"gap stays above {m['separation_factor']:g}× the spread between correct runs for {m['separation_hold']} "
+        f"consecutive steps. The earliest confirmation is the reported onset plus {m['separation_hold'] - 1} steps.",
         "- **Δ at the end** is the incorrect model minus the correct model of the same seed on the test set.", "",
         symptom_markdown(symptoms), "",
         "## Validation set (5,000 images)", "",
         endpoint_markdown(val_rows), "",
         "## Figures", "",
-        "- `e3_curves.png`: R, K, R + 0.7K and the aggregate-posterior KL on 512 validation images every 500 steps.",
+        "- `e3_curves.png` plots R, K, R + 0.7K and the moment-matched diagonal-Gaussian KL proxy on "
+        "512 validation images every 500 steps.",
         "- `e3_prior_samples.png`: 64 fixed z ~ N(0, I) per model; one row per version, one column per seed.",
         "- `e3_reconstructions.png`: 32 fixed test images (top half) and their reconstructions at z = μ.",
     ]

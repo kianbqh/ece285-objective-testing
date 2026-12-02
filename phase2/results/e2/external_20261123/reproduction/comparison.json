@@ -1,0 +1,89 @@
+[
+  {
+    "target": "pythae",
+    "version": "clean",
+    "settings": {
+      "latent_dim": 8,
+      "reconstruction_loss": "mse"
+    },
+    "source_sha256": "bbc563b1ca384a91aa838cdd6dedb61faace97c984c49e5388adb5cbe185ed59",
+    "checks": {
+      "s_finite": "pass",
+      "m_reference": "pass",
+      "c0": "pass",
+      "encoder_rule": "pass",
+      "c1": "pass"
+    },
+    "differences": []
+  },
+  {
+    "target": "pythae",
+    "version": "clean",
+    "settings": {
+      "latent_dim": 8,
+      "reconstruction_loss": "bce"
+    },
+    "source_sha256": "bbc563b1ca384a91aa838cdd6dedb61faace97c984c49e5388adb5cbe185ed59",
+    "checks": {
+      "s_finite": "pass",
+      "m_reference": "pass",
+      "c0": "pass",
+      "encoder_rule": "pass",
+      "c1": "pass"
+    },
+    "differences": []
+  },
+  {
+    "target": "pythae",
+    "version": "detach_recon",
+    "settings": {
+      "latent_dim": 8,
+      "reconstruction_loss": "mse"
+    },
+    "source_sha256": "3814dff4e8695827ab42904fee2d5a7edfda7428717c9897dba4e4ff65498f48",
+    "checks": {
+      "s_finite": "pass",
+      "m_reference": "fail",
+      "c0": "pass",
+      "encoder_rule": "pass",
+      "c1": "pass_with_gaps"
+    },
+    "differences": []
+  },
+  {
+    "target": "lucidrains",
+    "version": "clean",
+    "settings": {},
+    "source_sha256": "64ebc4732ec0ff50ebb839a350ca9b4f79bd4a5882a032aebf860bb2fe6c0962",
+    "checks": {
+      "s_finite": "pass",
+      "m_reference": "pass",
+      "c0": "inconclusive",
+      "encoder_rule": "not_applicable",
+      "c1": "pass_with_gaps",
+      "secondary_ddpm": "pass"
+    },
+    "differences": [
+      "ddpm_rule",
+      "m_reference",
+      "s_finite"
+    ]
+  },
+  {
+    "target": "lucidrains",
+    "version": "target_x0",
+    "settings": {},
+    "source_sha256": "8c82ab20691cef77533c14c7df16d22b24318346885f4639b86645c5c8875fe7",
+    "checks": {
+      "s_finite": "pass",
+      "m_reference": "fail",
+      "c0": "inconclusive",
+      "encoder_rule": "not_applicable",
+      "c1": "pass_with_gaps",
+      "secondary_ddpm": "fail"
+    },
+    "differences": [
+      "ddpm_rule"
+    ]
+  }
+]

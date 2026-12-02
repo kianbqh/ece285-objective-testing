@@ -1,0 +1,38 @@
+{
+  "V1-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=33.0401. Connected gradient groups=1/3.",
+    "reference": "FAIL. Absolute loss discrepancy=0.755; relative norm of combined gradient discrepancy=0.379.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. decoder output: observed gradient as a multiple of expected per example=[1, 1, 1]; relative residual after projection=0. posterior mean: observed gradient as a multiple of expected per example=[0, 0, 0]; relative residual after projection=0. posterior log variance: observed gradient as a multiple of expected per example=[0, 0, 0]; relative residual after projection=0.",
+    "public_pass": false
+  },
+  "V2-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=2.88603. Connected gradient groups=3/3.",
+    "reference": "FAIL. Absolute loss discrepancy=52.1; relative norm of combined gradient discrepancy=0.967.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. decoder output: observed gradient as a multiple of expected per example=[0.025, 0.025, 0.025]; relative residual after projection=3.24e-18. posterior mean: observed gradient as a multiple of expected per example=[1, 1, 1]; relative residual after projection=0. posterior log variance: observed gradient as a multiple of expected per example=[1, 1, 1]; relative residual after projection=0.",
+    "public_pass": false
+  },
+  "V3-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=3.00288. Connected gradient groups=3/3.",
+    "reference": "FAIL. Absolute loss discrepancy=0.187; relative norm of combined gradient discrepancy=0.418.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. decoder output: observed gradient as a multiple of expected per example=[1, 1, 1]; relative residual after projection=0. posterior mean: observed gradient as a multiple of expected per example=[2.67, 0.97, 0.627]; relative residual after projection=1.16e-16. posterior log variance: observed gradient as a multiple of expected per example=[2.67, 0.97, 0.627]; relative residual after projection=2.01e-17.",
+    "public_pass": false
+  },
+  "D1-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=2.12836. Connected gradient groups=1/1.",
+    "reference": "FAIL. Absolute loss discrepancy=0.142; relative norm of combined gradient discrepancy=0.0625.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. network output: observed gradient as a multiple of expected per example=[0.938, 0.937, 0.938]; relative residual after projection=1.3e-16.",
+    "public_pass": false
+  },
+  "D2-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=2.12836. Connected gradient groups=1/1.",
+    "reference": "FAIL. Absolute loss discrepancy=0.35; relative norm of combined gradient discrepancy=1.06.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. network output: observed gradient as a multiple of expected per example=[1.08, 0.524, 0.527]; relative residual after projection=0.948.",
+    "public_pass": false
+  },
+  "D3-2701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=2.18897. Connected gradient groups=1/1.",
+    "reference": "FAIL. Absolute loss discrepancy=0.00265; relative norm of combined gradient discrepancy=0.652.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. network output: observed gradient as a multiple of expected per example=[0.49, 0.554, 0.856]; relative residual after projection=0.596.",
+    "public_pass": false
+  }
+}

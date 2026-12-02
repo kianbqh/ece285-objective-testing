@@ -1,0 +1,74 @@
+{
+  "device": "NVIDIA GeForce RTX 3080",
+  "torch": "2.6.0+cu124",
+  "selected_validation_images": 64,
+  "noise_seed": 20261123,
+  "train_bias": 0.01,
+  "teacher_forced": [
+    {
+      "seed": 17,
+      "timestep": 50,
+      "mean_difference": 0.009938647039234638,
+      "rms_after_subtracting_known_bias": 0.006558896042406559
+    },
+    {
+      "seed": 17,
+      "timestep": 500,
+      "mean_difference": 0.010134702548384666,
+      "rms_after_subtracting_known_bias": 0.0046784174628555775
+    },
+    {
+      "seed": 17,
+      "timestep": 950,
+      "mean_difference": 0.010083784349262714,
+      "rms_after_subtracting_known_bias": 0.0009307335712946951
+    },
+    {
+      "seed": 29,
+      "timestep": 50,
+      "mean_difference": 0.009940315037965775,
+      "rms_after_subtracting_known_bias": 0.007281553465873003
+    },
+    {
+      "seed": 29,
+      "timestep": 500,
+      "mean_difference": 0.009824656881392002,
+      "rms_after_subtracting_known_bias": 0.0045733340084552765
+    },
+    {
+      "seed": 29,
+      "timestep": 950,
+      "mean_difference": 0.009866447187960148,
+      "rms_after_subtracting_known_bias": 0.0009911395609378815
+    },
+    {
+      "seed": 43,
+      "timestep": 50,
+      "mean_difference": 0.010089744813740253,
+      "rms_after_subtracting_known_bias": 0.008311009034514427
+    },
+    {
+      "seed": 43,
+      "timestep": 500,
+      "mean_difference": 0.009874491021037102,
+      "rms_after_subtracting_known_bias": 0.005133697297424078
+    },
+    {
+      "seed": 43,
+      "timestep": 950,
+      "mean_difference": 0.009915132075548172,
+      "rms_after_subtracting_known_bias": 0.0011440800735726953
+    }
+  ],
+  "sampling_training_seed": 17,
+  "sampling_noise_seed": 5050,
+  "sampling_n": 128,
+  "ddim_steps": 100,
+  "paired_sample_mean_01": {
+    "clean": 0.16857533156871796,
+    "clean_plus": 0.1971612125635147,
+    "biased": 0.19707481563091278,
+    "biased_minus": 0.16867321729660034
+  },
+  "seconds": 2.781917500000418
+}

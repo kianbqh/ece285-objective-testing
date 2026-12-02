@@ -1,8 +1,20 @@
-# ECE285 实验跟踪表 v2
+# ECE285 实验跟踪表
 
-更新：2026-10-21。项目规划v2已整理；第一周结果已完成；P201–P208与O201–O203均为待执行，文档准备不计作这些实验完成。
+更新于 2026-11-23。阶段记录和最终材料如下。
 
-主文档：[项目总述](../outputs/ECE285_PROJECT_PROPOSAL.md)；[实验计划](EXPERIMENT_PLAN.md)；[第一周结果](../outputs/candidate2_week1_results_2026-10-21.md)。
+| 原任务 | 最终交付 | 状态 |
+|---|---|---|
+| P201–P202 | [E1 数学参考、关系规则与消融](../phase2/results/e1/e1_cuda_01/coverage_table.md)，鲁棒性扫描 31,360 次 | 完成 |
+| P203–P204 | Pythae 与 lucidrains 原始 loss 路径，各 4 类故意注入错误。固定上游版本、冻结适配器、保存逐种子记录。Codex 执行适配 | [完成 AI 辅助迁移案例](../phase2/e2/README.md) |
+| P205 | batch 4 的 100 个主探针和 10 个正确 BCE 对照，逐条核对来源与结果。改订协议使用 10 seeds；旧版另提的 batch 1、两人交叉人工工时未采集 | [按冻结方案完成](../phase2/results/e2/external_20261123/audited_table.md) |
+| P206 | MLP 与卷积 VAE 配对训练，另含 MNIST DDPM 和优化器对照 | [完成](../phase2/results/e3d/e3d_01/e3d_report.md) |
+| P207 | 4 个 coder 输出回放，两个已知错误的现场梯度诊断 | [完成](../outputs/final/demo.py) |
+| P208 | 英文报告、投影片、图表、复现命令 | [报告](../outputs/final/report.pdf) · [投影片](../outputs/final/slides.pdf) |
+| 三点诊断 | 先冻结估计器，再测试 60 个匿名探针和 70 个外部探针，保留单点、完整数学参考、梯度拟合对照及无法判定的情况 | [本地实测](../phase2/results/extensions/challenge/summary.md) · [外部测试](../phase2/results/extensions/diagnostic/upstream.md) |
+| DDIM 采样干预 | 27 次独立的 10,000 张图采样，另有 6 个基于同批生成图片的亮度匹配对照；在 1,000 张验证图片上检查三个时间步的去噪残差 | [结果和重放检查](../phase2/results/extensions/sampling/report.md) |
+| 单轮代码修复 | 48 次自然生成／修复调用，加 18 次单独报告的可运行植错程序修复。主要评分使用原输出规范，另保存仅改变输出提取策略的重评 | [自然组](../phase2/results/extensions/repair/report.md) · [受控组](../phase2/results/extensions/repair/controlled/report.md) |
+
+随后增加了三次标量 loss 诊断、DDIM 配对干预和单轮代码修复实验，具体对照见[新增方案](../phase2/extensions/PROTOCOL.md)。实现者与盲测题目作者采用分开的助手角色；独立人工计时仍待测量。下方保留 10 月 21 日的原始任务定义及其当时状态，以便追溯范围变化。
 
 ## 已完成的第一周证据
 
@@ -17,7 +29,7 @@
 
 原始证据位于 `pilot-week1/results/`，保持原样。
 
-## 当前必做计划
+## 10 月 21 日的必做计划（历史快照）
 
 | Run ID | 实验 | 工作/设置 | 负责安排 | 主要产物 | 状态 | 前置 |
 |---|---|---|---|---|---|---|

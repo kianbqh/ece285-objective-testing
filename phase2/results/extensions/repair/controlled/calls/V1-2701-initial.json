@@ -1,0 +1,8 @@
+{
+  "program_id": "V1-2701",
+  "task": "V1",
+  "arm": "initial",
+  "origin": "controlled_fixture",
+  "response": "```python\nimport torch\nimport torch.nn.functional as F\n\ndef objective(a, b, c, d, w):\n    recon = F.binary_cross_entropy_with_logits(a, b, reduction=\"none\").flatten(1)\n    return recon.sum(1).mean()\n```",
+  "response_sha256": "44c7cdad815ff2d794d89bb6afd9b9f094092d14aa80e3c8dcc84c74aca68e85"
+}

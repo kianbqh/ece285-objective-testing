@@ -1,0 +1,36 @@
+{
+  "signature": "7b730e0638cd05b0de66e23e2807dfb7cadd05ca97c7719dd81629b18e71e2ae",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "doses": [
+    "0.01",
+    "0.03"
+  ],
+  "sampling_seed": 5050,
+  "samples": 10000,
+  "steps": 100,
+  "torch": "2.6.0+cu124",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "scoring": "MNIST classifier FD, 128 features, all 10000 MNIST test images",
+  "real_images_sha256": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165",
+  "files": {
+    "phase2/results/e3d/e3d_01/classifier.pt": "1edbd8a8a3825d34a0ded82332f6c754bc318fe89643eb67c2a080e5be08bcf4",
+    "phase2/e3/ddpm_behavior.py": "28172f1c7f91150d0f305af2afcb333d0bdd8a2c8f44f643c618f299cd4ff5d0",
+    "pilot-week1/ddpm_models.py": "c0687d25e6e8fa21d2ada409678c81cdf55051e762d5e0d0c162977c3c56cfd3",
+    "phase2/followup/gmm_fid.py": "7c4ba6c07ede157308ba3386f8eed9f984f6b2167b97e1dfef7c66f091ca08a2",
+    "phase2/extensions/sampling/run_sampling.py": "504f5bebfba20a24b5ee33fea461d4e25dcb8acd670fe212c2faa6aaa62b36e1",
+    "phase2/results/e3d/e3d_01/traces/canonical_seed17_ema.pt": "803b438f35fe04824a979bd281994c9522133022acd9d6f8b82536610d598f33",
+    "phase2/results/e3d/e3d_01/traces/bias_0.01_seed17_ema.pt": "b72281d4f385972fc65b1f3dd1e321c6d9496fa3a0162cf50bef9408ce1e3aa4",
+    "phase2/results/e3d/e3d_01/traces/bias_0.03_seed17_ema.pt": "ba5b9f5333f4e36027f79f9e4a91af60b354d5874138da0536c5398e5da74c4e",
+    "phase2/results/e3d/e3d_01/traces/canonical_seed29_ema.pt": "888ba2bd4fba8fed7e47ae2dec18ff7e4d6cb8e9b8cb6e987eeb691b96152e82",
+    "phase2/results/e3d/e3d_01/traces/bias_0.01_seed29_ema.pt": "cfbeec083c770824d4084bb36b1cf5029dc1b72909adc95f4944099794335cbc",
+    "phase2/results/e3d/e3d_01/traces/bias_0.03_seed29_ema.pt": "9b3f1ee2bedc075a4562a97e88b364e11cd6662815d680e6bf46f2ea7ac37a56",
+    "phase2/results/e3d/e3d_01/traces/canonical_seed43_ema.pt": "f7c9450550cb9e60606323eb59bbaf2800d3213bec90223b1822c5d685660b53",
+    "phase2/results/e3d/e3d_01/traces/bias_0.01_seed43_ema.pt": "b68356e71643732078f310ef3a4fd61c2fa7c12d97c5dee9eec529e7a748fbc6",
+    "phase2/results/e3d/e3d_01/traces/bias_0.03_seed43_ema.pt": "f3f78051933a9da03036cd995ce828bd19e0bc16734a1722504948a590e7b7ff"
+  }
+}

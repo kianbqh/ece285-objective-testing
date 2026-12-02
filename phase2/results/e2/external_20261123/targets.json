@@ -1,0 +1,60 @@
+{
+  "pythae": {
+    "url": "https://github.com/clementchadebec/benchmark_VAE.git",
+    "commit": "6419e21558f2a6abc2da99944bddda846ded30f4",
+    "family": "vae",
+    "file": "src/pythae/models/beta_vae/beta_vae_model.py",
+    "source_sha256": "bbc563b1ca384a91aa838cdd6dedb61faace97c984c49e5388adb5cbe185ed59",
+    "versions": {
+      "clean": {
+        "changed_lines": 0,
+        "file_sha256": "bbc563b1ca384a91aa838cdd6dedb61faace97c984c49e5388adb5cbe185ed59"
+      },
+      "beta_all": {
+        "changed_lines": 2,
+        "file_sha256": "e88f70f6dc1e397d3a8c289cd956d6e6863ba83e856a1d3887c47d197fc5aee7"
+      },
+      "kl_omitted": {
+        "changed_lines": 2,
+        "file_sha256": "ce200f7283e02cc6e359c7aa0779a6e8e1a5127d1aec220d478ae089072693e8"
+      },
+      "kl_sign": {
+        "changed_lines": 2,
+        "file_sha256": "327b635f0d8ea77fb9de259cbde1d1e996104cfe853172f3e0b52143d5aeeb5f"
+      },
+      "detach_recon": {
+        "changed_lines": 2,
+        "file_sha256": "3814dff4e8695827ab42904fee2d5a7edfda7428717c9897dba4e4ff65498f48"
+      }
+    }
+  },
+  "lucidrains": {
+    "url": "https://github.com/lucidrains/denoising-diffusion-pytorch.git",
+    "commit": "c8155b1dc622e3f1ef0d53dc6e5a570ca105bcec",
+    "family": "ddpm",
+    "file": "denoising_diffusion_pytorch/denoising_diffusion_pytorch.py",
+    "source_sha256": "64ebc4732ec0ff50ebb839a350ca9b4f79bd4a5882a032aebf860bb2fe6c0962",
+    "versions": {
+      "clean": {
+        "changed_lines": 0,
+        "file_sha256": "64ebc4732ec0ff50ebb839a350ca9b4f79bd4a5882a032aebf860bb2fe6c0962"
+      },
+      "target_x0": {
+        "changed_lines": 2,
+        "file_sha256": "8c82ab20691cef77533c14c7df16d22b24318346885f4639b86645c5c8875fe7"
+      },
+      "reduction_sum": {
+        "changed_lines": 2,
+        "file_sha256": "4367d7956d384489d00c637441ebcfac623ab0e5064580cf1fed5d5d466c65ef"
+      },
+      "target_bias": {
+        "changed_lines": 2,
+        "file_sha256": "ee400b0d5ba1730bee00132b7da5f83323ad5e1d49dbf098bbae5cf3a9b8417c"
+      },
+      "detach_pred": {
+        "changed_lines": 2,
+        "file_sha256": "d3aeb86b591344be535e6f3043237e893b254472cd1a518cf0779eb53430da08"
+      }
+    }
+  }
+}

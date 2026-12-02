@@ -82,7 +82,7 @@ class DDPMAdapter:
         raise NotImplementedError
 
     def candidate_call(self, x0: Tensor, noise: Tensor, t: Tensor) -> dict:
-        """[C1] The library's training loss for these inputs: {"loss": scalar, "prediction": network output,
+        """[both] The library's training loss for these inputs: {"loss": scalar, "prediction": network output,
         "xt": the tensor actually fed to the network, in the same space as x0}. x0 and noise are in [-1, 1]
         units; the adapter converts them if the library normalizes internally."""
         raise NotImplementedError

@@ -1,0 +1,13 @@
+# Install the torch/torchvision pair from README.md first.
+-r requirements.txt
+accelerate==1.6.0
+cloudpickle==3.1.1
+einops==0.8.0
+ema-pytorch==0.7.7
+imageio==2.37.0
+matplotlib==3.10.8
+pydantic==2.11.0
+pytest==8.3.5
+pytorch-fid==0.3.0
+scikit-learn==1.6.1
+scipy==1.15.3

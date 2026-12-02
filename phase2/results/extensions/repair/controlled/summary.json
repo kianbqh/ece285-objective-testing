@@ -1,0 +1,163 @@
+{
+  "initial_total": 6,
+  "initially_correct": 0,
+  "initially_incorrect": 6,
+  "by_arm": {
+    "initial": {
+      "passed": 0,
+      "fixed": 0,
+      "regressed": 0,
+      "retained": 0,
+      "still_failed": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "seconds": 0,
+      "truncated": 0
+    },
+    "A": {
+      "passed": 0,
+      "fixed": 0,
+      "regressed": 0,
+      "retained": 0,
+      "still_failed": 6,
+      "input_tokens": 2192,
+      "output_tokens": 945,
+      "seconds": 63.306,
+      "truncated": 0
+    },
+    "B": {
+      "passed": 0,
+      "fixed": 0,
+      "regressed": 0,
+      "retained": 0,
+      "still_failed": 6,
+      "input_tokens": 2378,
+      "output_tokens": 1308,
+      "seconds": 86.35,
+      "truncated": 0
+    },
+    "C": {
+      "passed": 0,
+      "fixed": 0,
+      "regressed": 0,
+      "retained": 0,
+      "still_failed": 6,
+      "input_tokens": 2926,
+      "output_tokens": 1621,
+      "seconds": 109.708,
+      "truncated": 2
+    }
+  },
+  "paired": {
+    "B_vs_A": {
+      "gain": [],
+      "loss": [],
+      "ties": 6
+    },
+    "C_vs_A": {
+      "gain": [],
+      "loss": [],
+      "ties": 6
+    },
+    "C_vs_B": {
+      "gain": [],
+      "loss": [],
+      "ties": 6
+    }
+  },
+  "programs": [
+    {
+      "program_id": "V1-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    },
+    {
+      "program_id": "V2-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    },
+    {
+      "program_id": "V3-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    },
+    {
+      "program_id": "D1-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    },
+    {
+      "program_id": "D2-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    },
+    {
+      "program_id": "D3-2701",
+      "public_initial": false,
+      "initial": "value",
+      "A": "parse",
+      "B": "parse",
+      "C": "parse"
+    }
+  ],
+  "public_numeric_feedback_eligible": [
+    "V1-2701",
+    "V2-2701",
+    "V3-2701",
+    "D1-2701",
+    "D2-2701",
+    "D3-2701"
+  ],
+  "unique_fence_sensitivity": {
+    "strict_statuses": {
+      "value": 6,
+      "parse": 18
+    },
+    "extracted_statuses": {
+      "value": 16,
+      "nonfinite": 1,
+      "shape": 1,
+      "exception": 3,
+      "parse": 3
+    },
+    "interpreter_unsupported": 1,
+    "passes": {
+      "initial": 0,
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  },
+  "unique_objective_block_sensitivity": {
+    "passing_programs": {
+      "initial": [],
+      "A": [],
+      "B": [],
+      "C": [
+        "D3-2701"
+      ]
+    },
+    "changes": [
+      {
+        "program_id": "D3-2701",
+        "arm": "C",
+        "pass_after_extraction": true
+      }
+    ]
+  }
+}

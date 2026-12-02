@@ -1,0 +1,16 @@
+{
+  "signature": "7b730e0638cd05b0de66e23e2807dfb7cadd05ca97c7719dd81629b18e71e2ae",
+  "seed": 17,
+  "dose": "0.01",
+  "arm": "diagnosed_minus",
+  "checkpoint": "bias_0.01",
+  "prediction_shift": -0.009999999999999995,
+  "samples": 10000,
+  "feature_fd": 20.733674239920674,
+  "pixel_mean": 0.16297731210859304,
+  "images_sha256": "1ecacc8279e906b50b9effdb89a5825c7cb38c8ebf4eee190d85bad2d4142a8a",
+  "first64_float_sha256": "6642a516d6745db912d87ebb0a5394332110cd2a90602dee98c6963269a71935",
+  "sampling_seconds": 42.7513598000005,
+  "scoring_seconds": 1.559818499998073,
+  "estimate_sha256": "5f534cd0898aaadc3f8fb4f7ae078fd8b2abec1d9f1bac62c8cfa37ef09c1ad7"
+}

@@ -1,0 +1,30 @@
+{
+  "signature": "7b730e0638cd05b0de66e23e2807dfb7cadd05ca97c7719dd81629b18e71e2ae",
+  "seed": 43,
+  "dose": "0.03",
+  "observations": [
+    {
+      "t": 50,
+      "mean_difference": 0.029892403329328198,
+      "rmse_after_known_correction": 0.019997284620230364,
+      "rmse_after_demeaning": 0.01999699515274647
+    },
+    {
+      "t": 500,
+      "mean_difference": 0.029797365663425845,
+      "rmse_after_known_correction": 0.011519435717005519,
+      "rmse_after_demeaning": 0.011517653344490918
+    },
+    {
+      "t": 950,
+      "mean_difference": 0.029844051890961388,
+      "rmse_after_known_correction": 0.00259547529675876,
+      "rmse_after_demeaning": 0.0025907860203753428
+    }
+  ],
+  "n": 1000,
+  "split": "validation positions [1000,2000)",
+  "noise_seed": 79231,
+  "indices_sha256": "66c6325f5950b18ea190fb6fe9c43943c11adb3ca199d0796fdee269def0f88b",
+  "noise_sha256": "7356dd0055da065f195b1eca77860d2004f08b4e103f320c42975b18edd6f779"
+}

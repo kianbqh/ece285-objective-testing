@@ -1,0 +1,10 @@
+{
+  "source": "Native E3 training loss, median of six float64 estimates",
+  "unit": "epsilon",
+  "estimates_commit": "ecd43a7",
+  "sampling_estimates": {
+    "0.03": 0.029999999999999995,
+    "0.01": 0.009999999999999995
+  },
+  "anonymous_csv_sha256": "7793bc7f6d4ceaed509f909ef5c73bbb25c880b63362d7a68dc145fb498d476b"
+}

@@ -1,0 +1,74 @@
+{
+  "V1-701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "V1-1701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "V2-701": {
+    "ordinary": "Execution failed: ValueError: unsupported call torch.dot",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "V2-1701": {
+    "ordinary": "Execution failed: ValueError: unsupported call torch.dot",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "V3-701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "V3-1701": {
+    "ordinary": "Execution failed: IndexError: Dimension out of range (expected to be in range of [-3, 2], but got 3)",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "D1-701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "D1-1701": {
+    "ordinary": "Ran successfully on batch=3, image shape=[3,2,4,5]. Finite scalar=25.1229. Connected gradient groups=1/1.",
+    "reference": "FAIL. Absolute loss discrepancy=22.9; relative norm of combined gradient discrepancy=13.4.",
+    "diagnostic": "A correct gradient has scale 1 and zero residual. network output: observed gradient as a multiple of expected per example=[1.71, 7.27, 6.54]; relative residual after projection=12.2.",
+    "public_pass": false
+  },
+  "D2-701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "D2-1701": {
+    "ordinary": "Execution failed: ValueError: unsupported call torch.cumprod",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "D3-701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  },
+  "D3-1701": {
+    "ordinary": "Execution failed: ValueError: expected one complete code block",
+    "reference": "Unavailable because the function could not be evaluated.",
+    "diagnostic": "Unavailable because the function could not be evaluated.",
+    "public_pass": false
+  }
+}

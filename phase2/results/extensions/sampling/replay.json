@@ -1,0 +1,67 @@
+{
+  "manifest_lf_sha256": "d2e80b6a403c626798cd7ead41f2ea01e077e6debf84742816fbc39ef333e92a",
+  "replay": [
+    {
+      "key": "s17_clean",
+      "replay_sha256": "b8f94da1e71ab6a2dbb8bc83d66ca68e847bd074457bd5d1695b3be2b63f2ca8",
+      "archived_sha256": "b8f94da1e71ab6a2dbb8bc83d66ca68e847bd074457bd5d1695b3be2b63f2ca8",
+      "identical": true
+    },
+    {
+      "key": "s43_0.03_diagnosed_minus",
+      "replay_sha256": "2567a004cddf55cfcc1a2a67f6af324f10232185852aa529a008f189910bed8e",
+      "archived_sha256": "2567a004cddf55cfcc1a2a67f6af324f10232185852aa529a008f189910bed8e",
+      "identical": true
+    }
+  ],
+  "independently_sampled_known_vs_diagnosed": [
+    {
+      "seed": 17,
+      "dose": "0.01",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    },
+    {
+      "seed": 29,
+      "dose": "0.01",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    },
+    {
+      "seed": 43,
+      "dose": "0.01",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    },
+    {
+      "seed": 17,
+      "dose": "0.03",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    },
+    {
+      "seed": 29,
+      "dose": "0.03",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    },
+    {
+      "seed": 43,
+      "dose": "0.03",
+      "same_shift_float32": true,
+      "same_first64_float_images": true,
+      "fd_difference": 0.0,
+      "pixel_mean_difference": 0.0
+    }
+  ]
+}
