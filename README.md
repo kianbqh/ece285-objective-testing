@@ -1,39 +1,50 @@
-# ECE285 · Objective Testing
+# Practical Objective Testing for VAE and Diffusion Training
 
-**Practical Objective Testing for VAE and Diffusion Training**  
-面向 VAE 与 Diffusion 训练代码的目标一致性测试。
+*ECE285 · Deep Generative Models*
 
-两人课程项目：比较常规检查、数值梯度检查、可复用数学参考和目标性质（contracts），分析覆盖边界及跨实现接入成本。
+把扩散模型的噪声目标从 `ε` 写成 `ε + 0.01`，验证误差依然接近 0.021，生成的手写数字却明显变样了。在第一次更新参数之前，怎样知道代码优化的就是我们写下的公式？
 
-## 最终交付 · 2026-11-23
+**[课程报告（PDF）](outputs/final/report.pdf)**　·　**[八分钟演示（PDF）](outputs/final/slides.pdf)**　·　**[复核实验结果](#在本机复核)**
 
-[英文报告 PDF](outputs/final/report.pdf) · [课堂演示 PDF](outputs/final/slides.pdf) · [离线演示 HTML](outputs/final/slides.html) · [逐项实验状态](refine-logs/EXPERIMENT_TRACKER.md)
+## 一个偏移怎样改变生成结果？
 
-先看 DDPM 的小偏置案例。MNIST 上把噪声目标加 0.01 后，验证噪声 MSE 从 0.0210–0.0211 变成 0.0211–0.0212。在训练代码上查询三次标量 loss 可以估回这个偏置。在 RTX 3080 上用同样的初始噪声生成图像，按估计值逐步修正后，MNIST 分类器特征距离回到 20.73–25.34；带偏置模型原样采样为 51.92–64.22，仅调整最终亮度为 50.52–62.83。范围来自三个配对训练种子。数值越低，生成图像越接近真实图像的特征分布。[原训练实验](phase2/results/e3d/e3d_01/e3d_report.md) · [采样干预](phase2/results/extensions/sampling/report.md)
+![同一组初始噪声生成的 MNIST 数字。正常模型的特征距离为 20.65，噪声目标偏移后升至 54.19。只匹配最终亮度为 53.10，每步减去测得的偏移后为 20.73。](docs/readme/ddpm-offset.png)
 
-| 实验 | 已测结果 | 证据 |
-|---|---|---|
-| E1 本地目标检查 | 8 类受控错误，数学参考 M 检出 8 类，原性质规则 C0 检出 4 类，加入 encoder β 响应的 C1 检出 6 类 | [主表](phase2/results/e1/e1_cuda_01/coverage_table.md) |
-| E2 外部代码 | 两个固定版本各 1 个正确版本和 4 种错误，在 10 个种子上检查。数学参考检出 8/8。Pythae C1 检出 3/4。lucidrains 严格输入容差下 50 次均无法判定，预登记的宽容差检出 3/4。另有 10 次 Pythae 正确 BCE 对照 | [完整结果](phase2/results/e2/external_20261123/audited_table.md) · [适配工作](phase2/e2/TIMELOG.md) |
-| E3 训练后果 | MLP 与卷积 VAE 各 33 个运行，DDPM 共 27 个运行，包含 3 个第 4 步发散的 SGD 错误版本 | [MLP](phase2/results/e3/e3_cpu_01/e3_report.md) · [卷积 VAE](phase2/results/e3/e3_convb_cpu_01/e3_report.md) · [DDPM](phase2/results/e3d/e3d_01/e3d_report.md) |
-| E4 诊断演示 | 4 个真实 coder 输出的存档结果，两个可现场重算梯度系数的例子 | [演示脚本](outputs/final/demo.py) |
-| 三次 loss 估偏置 | 60 个匿名本地探针、70 个外部库探针。三次损失可以读出均匀目标偏移的方向与大小；空间正负偏置会抵消，梯度截断也可能保留相同的极小点 | [匿名测量](phase2/results/extensions/challenge/summary.md) · [外部库对照](phase2/results/extensions/diagnostic/upstream.md) |
-| DDIM 配对干预 | 在 0.01 和 0.03 两档偏置、三个种子上比较正常模型、推理时注入、原样错误模型、已知值／盲估值校正，以及对最终图像的亮度匹配 | [逐种子结果](phase2/results/extensions/sampling/paired.csv) · [同噪声图片](phase2/results/extensions/sampling/paired_samples.png) |
-| 诊断反馈与代码修复 | 66 次本地模型调用。12 份自然生成程序和 6 份可运行植错程序中，三组均未交付符合指定格式且通过隐藏测试的修复。事后统一提取唯一完整函数，详细诊断组有 1/6 份植错程序修正了 velocity 目标的符号 | [自然生成](phase2/results/extensions/repair/report.md) · [受控修复](phase2/results/extensions/repair/controlled/report.md) |
+图中各组使用相同初始噪声和训练种子 17。数字是生成样本与真实 MNIST 在分类器特征空间中的 Fréchet 距离（FD），越低越好。我们用三次损失计算估出偏移，再在冻结模型的每一步去噪中减去它。三个训练种子上，偏置模型的 FD 从 **51.92–64.22** 回到 **20.73–25.34**；只调最终亮度仅收回 **3.3–4.8%** 的差距。[逐种子数据](phase2/results/extensions/sampling/paired.csv) · [采样对照与完整图表](phase2/results/extensions/sampling/report.md)
 
-**快速复核**（在仓库根目录运行，只需 Python 标准库）
+## 从检出错误到验证生成后果
 
-```text
+| 研究问题 | 实验发现 | 查看证据 |
+| --- | --- | --- |
+| 训练前能发现哪些错误？ | 在 4 类 VAE 和 4 类 DDPM 受控错误中，梯度健康检查检出 **1/8**，数值梯度检查 **2/8**。两条性质规则检出 **4/8**，加入 encoder 对 β 的梯度响应后为 **6/8**。独立比较公式值和参数梯度检出 **8/8**。 | [八类错误逐项对照](phase2/results/followup/followup_01/a1_ablation.md) |
+| 换到开源实现还成立吗？ | 在 Pythae 和 lucidrains 两个固定版本上，独立公式检出 **8/8** 类植入错误，**30/30** 次正确对照通过。lucidrains 使用 float32 的调度系数，严格容差下性质测试给出“证据不足”。 | [110 次外部探针](phase2/results/e2/external_20261123/audited_table.md) · [复现记录](phase2/results/e2/external_20261123/reproduction.md) |
+| 重构正常，能保证生成正常吗？ | MNIST 上的 MLP VAE 去掉 KL 后，重构损失依然接近；从标准正态先验生成的数字明显退化，FD 从 **259–284** 升到 **817–895**。 | [输入、重构与先验样本](outputs/final/figures/vae-samples.png) · [配对训练](phase2/results/e3/e3_cpu_01/e3_report.md) |
+| 扩散目标偏了多少，能测出来吗？ | 对已知噪声及其两侧的试探预测计算平方损失，可以估出统一偏移的方向和大小。正负空间偏差可能相互抵消。 | [60 个本地探针](phase2/results/extensions/challenge/summary.md) · [70 个外部探针](phase2/results/extensions/diagnostic/upstream.md) |
+
+<details>
+<summary><strong>更多实验与研究边界</strong></summary>
+
+- **训练与监测。** MLP VAE 和卷积 VAE 各有 33 次训练，DDPM 有 27 次，包括 3 次在第 4 步发散的 SGD 训练。[卷积 VAE](phase2/results/e3/e3_convb_cpu_01/e3_report.md) · [DDPM 损失曲线与样本](phase2/results/e3d/e3d_01/e3d_report.md) · [按优化器配对的告警复核](phase2/results/e3d/e3d_01_matched_monitor/e3d_report.md)
+- **跨库移植。** Pythae 的性质检查检出 3/4 类错误；lucidrains 在预先规定的较宽容差下也检出 3/4。两个适配器均由 AI 辅助实现，人工移植用时没有测量。[适配协议](phase2/e2/AI_ASSISTED_PROTOCOL.md) · [执行记录](phase2/e2/TIMELOG.md)
+- **用诊断反馈修复代码。** 66 次本地模型调用覆盖 12 份自然生成程序和 6 份可运行的植错程序。三种反馈条件下，符合原定格式且通过全部隐藏测试的修复均为零。事后统一抽取完整函数，详细诊断组在植错程序中修复了 1/6。[自然生成程序](phase2/results/extensions/repair/report.md) · [受控修复](phase2/results/extensions/repair/controlled/report.md)
+- **本机预实验。** RTX 3080 上保留了早期偏移实验、128 张样本的亮度对照和独立的万张图采样测速。[原始测量](phase2/results/extensions/pilot)
+
+</details>
+
+## 在本机复核
+
+从仓库根目录运行下面的命令，只需 Python 标准库。第一条展示四份模型生成的代码及两个梯度诊断案例。后两条分别核对采样与修复结果、外部库的实验记录。
+
+```sh
 python outputs/final/demo.py
-python phase2/e2/audit_external.py phase2/results/e2/external_20261123
 python phase2/extensions/audit_extensions.py
+python phase2/e2/audit_external.py phase2/results/e2/external_20261123
 ```
 
-完成下方环境和数据准备后，运行 `python outputs/final/demo.py --live` 现场重算两个诊断，或按 [E2 复现说明](phase2/e2/README.md) 运行两个外部库。第一周的历史数据见[首周报告](outputs/candidate2_week1_results_2026-10-21.md)，原定范围见[项目提案](outputs/ECE285_PROJECT_PROPOSAL.md)和[实验计划](refine-logs/EXPERIMENT_PLAN.md)。两人协作方式见[协作说明](CONTRIBUTING.md)。
+<details>
+<summary><strong>安装训练环境，重新运行模型或探针</strong></summary>
 
-## 新成员的环境
-
-建议 Python 3.10；原pilot使用 Python3.10.11、PyTorch2.6.0+cu124、torchvision0.21.0+cu124。以下从仓库根目录执行，示例为PowerShell：
+项目使用 Python 3.10。RTX 3080 实验环境为 PyTorch 2.6.0+cu124 和 torchvision 0.21.0+cu124。下面是 Windows PowerShell 示例，请在数据盘运行。Linux 用户可通过 `.venv/bin/python` 调用环境中的 Python。
 
 ```powershell
 git clone https://github.com/kianbqh/ece285-objective-testing.git
@@ -49,27 +60,12 @@ New-Item -ItemType Directory -Force $env:PIP_CACHE_DIR, $env:TEMP | Out-Null
 .\.venv\Scripts\python.exe scripts/prepare_assets.py
 ```
 
-请把clone、环境和缓存放到自己的数据盘。Linux使用 `.venv/bin/python`；CUDA检查需要可用的NVIDIA GPU。本次 E2 使用 Windows、Python 3.10.11、PyTorch 2.6.0+cu124 和 RTX 3080。复核使用本机已安装的依赖和缓存数据。
+- 数据准备脚本下载 MNIST、校验固定版本的 CIFAR-10 镜像，并转换前 2,048 张。已有数据可以用 `python scripts/prepare_assets.py --check` 核验。
+- `python outputs/final/demo.py --live` 可现场重算两个梯度诊断。新的首周试跑请使用独立的运行 ID，例如 `python pilot-week1/runner.py --mode all --run-id my_pilot_01`。输出位于 `pilot-week1/results/<run-id>/`。
+- 原始 coder 脚本读取历史模型清单和本机路径；复跑时请使用自己的模型缓存和输出目录。[外部库复现](phase2/e2/README.md) · [偏移诊断与采样复现](phase2/extensions/README.md)
 
-`prepare_assets.py`下载MNIST与固定revision的CIFAR-10镜像，核对CIFAR源文件hash，只转换前2048张。它写本地 `.local/` 清单，不覆盖历史实验inventory。已有本地数据可只检查：
+</details>
 
-```powershell
-.\.venv\Scripts\python.exe scripts/prepare_assets.py --check
-```
+**研究记录**　[第一周实测](outputs/candidate2_week1_results_2026-10-21.md) · [项目提案](outputs/ECE285_PROJECT_PROPOSAL.md) · [实验计划](refine-logs/EXPERIMENT_PLAN.md) · [进度与证据](refine-logs/EXPERIMENT_TRACKER.md)
 
-## 运行新的pilot
-
-使用新的唯一ID，已有结果目录不可覆盖：
-
-```powershell
-.\.venv\Scripts\python.exe pilot-week1/runner.py --mode all --run-id teammate_20261102_01
-```
-
-输出在 `pilot-week1/results/<run-id>/`，默认被Git忽略。先核验结果，再显式纳入要共享的轻量文件。
-
-原始 `pilot-week1/setup_environment.ps1`、下载脚本和环境inventory保留历史机器路径；原coder脚本还依赖当时的模型清单。
-
-
-## 第三方代码
-
-`pilot-week1/sources/external_vae/` 来自 AntixK/PyTorch-VAE，原commit、hash、版权和 Apache-2.0许可证已保留。仓库其余内容未额外指定开源许可证；当前为私有课程协作仓库。
+**仓库协作**　[协作说明](CONTRIBUTING.md) · [数据与代码来源](docs/PROVENANCE.md) · [第三方 VAE 代码许可](pilot-week1/sources/external_vae/LICENSE.md)
