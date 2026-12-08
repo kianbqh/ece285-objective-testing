@@ -1,0 +1,8 @@
+# LaTeX build files
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+/main.pdf

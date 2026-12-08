@@ -1,0 +1,130 @@
+% Appendices B-D: extended results, repair study, reproducibility and statements.
+
+\section{Extended results}\label{app:extended}
+
+\subsection{Observed E1 verdicts}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/coverage.png}
+\caption{Observed E1 verdicts. A ``flag'' requires the same error to fail on both implementations at all three seeds; a dot is a pass; ``gap'' means an applicable rule had no power. The eight correct variants (not shown) raised no alarm.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{VAE training (E3)}
+Table~\ref{tab:e3} gives the full paired VAE results. $R$ is a sum over pixels averaged over test images and three posterior draws; active units count latent dimensions whose posterior mean varies across the test set~\citep{burda2016iwae}. Training the correct loss at $\beta\in\{0,0.1,0.3,0.7,1,2,4\}$ places \texttt{kl\_omitted} exactly at $\beta=0$ and \texttt{beta\_all} at $\beta=1$ on the rate--distortion plane (Figure~\ref{fig:rd}).
+
+\begin{table}[h]
+\centering
+\caption{E3 test-set results, ranges over seeds 17/29/43. FD uses samples from $\mathcal N(0,I)$ or from a 10-component Gaussian mixture (GMM) fitted to the posterior means of 10,000 training images, with the decoder fixed.}
+\label{tab:e3}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Version & Test $R$ & Test $K$ & Active & FD prior & FD GMM & Own-loss alarm \\
+\midrule
+\multirow{5}{*}{MLP} & correct & 107.3--108.4 & 16.1--16.5 & 8 & 258.6--283.6 & 137.8--143.1 & never \\
+ & \texttt{beta\_all} & 108.9--109.6 & 14.3--14.8 & 8 & 247.3--261.1 & 143.2--149.6 & never \\
+ & \texttt{kl\_omitted} & 107.8--109.2 & 266.5--277.1 & 8 & 817.0--894.9 & 145.8--152.2 & never \\
+ & \texttt{kl\_sign} & 220 to $2.3\!\times\!10^{12}$ & up to $5.5\!\times\!10^{26}$ & 8 & 840.5--1108.5 & 942.0--1151.1 & 2 of 3 seeds \\
+ & \texttt{detach\_recon} & 545.6--548.2 & $\approx2\!\times\!10^{-6}$ & 0 & 1178.3--1183.9 & 1240.2--1243.8 & never \\
+\midrule
+\multirow{5}{*}{Conv} & correct & 92.9--93.8 & 17.7--18.0 & 8 & 125.5--129.2 & 65.9--67.2 & never \\
+ & \texttt{beta\_all} & 94.9--96.1 & 15.9--16.1 & 8 & 117.1--126.8 & 67.4--68.5 & never \\
+ & \texttt{kl\_omitted} & 90.7; 206.0; 206.1 & 60.8--85.1 & 8; 0; 0 & 473.1--1241.7 & 62.4--1147.2 & never \\
+ & \texttt{kl\_sign} & 206.0--206.4 & $6.1\!\times\!10^{20}$ to $2.2\!\times\!10^{21}$ & 0 & 1142.3--1198.2 & n/a & 1 of 3 seeds \\
+ & \texttt{detach\_recon} & 515.2--582.9 & $\approx10^{-6}$ & 0 & 1236.9--1269.8 & 1241.9--1275.3 & never \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/vae-rate-distortion.png}
+\caption{Rate--distortion plane of the MLP VAE. The correct loss trained at seven values of $\beta$ traces the curve; the buggy versions land on it at $\beta=0$ (\texttt{kl\_omitted}) and $\beta=1$ (\texttt{beta\_all}).}
+\label{fig:rd}
+\end{figure}
+
+The convolutional VAE without KL shows a second failure mode: one seed reconstructs better than the correct loss, while two collapse to $R\approx206$ with no active units, and the training loss looks normal in all three. A fitted mixture cannot repair the collapsed seeds.
+
+\textbf{Fixing late.} Training on $R$ for $k$ steps and then on $R+0.7K$ for 5,000 steps leaves a gap in $R+0.7K$ against the $k=0$ run of $+1.02$ at $k=500$ and $+1.67$ at $k=1{,}000$; at $k=1{,}000$ no seed comes within 1\% of the $k=0$ value in 5,000 corrected steps, and at $k=2{,}500$ all three need about 2,750 extra steps.
+
+\subsection{DDPM training (E3-D)}
+\begin{table}[h]
+\centering
+\caption{E3-D results (EMA models, 10,000 DDIM samples, ranges over three seeds). The MNIST mean pixel value is about 0.13.}
+\label{tab:e3d}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Version & FD & Held-out $\epsilon$-MSE & Sample mean & First own-loss alarm \\
+\midrule
+correct (Adam) & 20.8--26.1 & 0.0210--0.0211 & 0.163--0.165 & upward trend at 4173--5504 (false alarm) \\
+\texttt{target\_x0} & 1213.5--1272.3 & 1.724 & 0.43--0.47 & same trend as correct \\
+\texttt{reduction\_sum} (Adam) & 20.8--26.1 & 0.0210--0.0211 & 0.163--0.165 & same trend as correct \\
+\texttt{reduction\_sum} (SGD) & n/a & n/a & n/a & non-finite loss at step 4 \\
+correct (SGD) & 128.0--145.3 & 0.0253--0.0259 & 0.19--0.20 & same trend false alarm \\
+\texttt{target\_bias} $+0.01$ & 51.8--64.8 & 0.0211--0.0212 & 0.19 & same trend false alarm \\
+\texttt{target\_bias} $+0.03$ & 189.6--225.4 & 0.0219--0.0220 & 0.28--0.32 & same trend false alarm \\
+\texttt{target\_bias} $+0.1$ & 721.8--837.2 & 0.0310--0.0311 & 0.46--0.53 & same trend false alarm \\
+\texttt{detach\_pred} & 677.2--799.1 & 1.03--1.11 & 0.49--0.52 & no progress at step 2,000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The monitors are defined in Section~\ref{sec:rq3}. The upward-trend monitor fires on every Adam run, correct ones included, at nearly the same steps: the paired runs share a minibatch order, so the trend comes from the data order rather than the bug. The separation monitor of Section~\ref{sec:rq3} tracks the 100-step mean of plain $\epsilon$-MSE on the training minibatches against the correct run of the same seed and optimizer. Per seed (17, 29, 43) it first separates at steps 3, 3, 2 for \texttt{target\_x0}, 3, 3, 4 for \texttt{detach\_pred} and 217, 341, 184 at $+0.1$ (onsets of the 200-step window, which a live monitor would confirm 199 steps later; with three correct runs the spread is a rough threshold whose false-alarm rate we did not measure); it never separates at $+0.01$, at $+0.03$ or for \texttt{reduction\_sum} under Adam, and the SGD \texttt{reduction\_sum} runs stop before a 200-step window exists.
+
+\subsection{Common sanity tests and public VAE losses}
+\begin{table}[h]
+\centering
+\caption{Left: common sanity tests (detections out of 20 probes in float32). Right: the checks on public VAE loss formulas ported to our model; cells count flagged probes out of 10. Type: B = deviation backed by an issue or a later fix, C = convention mismatch.}
+\label{tab:generic}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Error & Init.\ loss & Params change & Overfit \\
+\midrule
+\texttt{detach\_recon} & 0 & 20 & 20 \\
+\texttt{target\_x0} & 19 & 0 & 0 \\
+\texttt{reduction\_sum} & 20 & 0 & 0 \\
+\texttt{detach\_pred} & 0 & 20 & 20 \\
+V1, V2, V3, D3 & 0 & 0 & 0 \\
+8 correct (of 160) & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\hspace{1em}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Source & Type & M & C1 & Diagnosis \\
+\midrule
+\texttt{pytorch/examples}, before PR 296 & B & 10 & 10 & loss scaled by 0.001276 \\
+\texttt{pytorch/examples}, issue 290 & B & 10 & 10 & effective $\beta=98$ \\
+\texttt{pytorch/examples}, current & C & 10 & 10 & loss scaled by 4 \\
+\texttt{keras-io}, issue 270 & B & 10 & 10 & effective $\beta=0.125$ \\
+\texttt{pytorch/examples}, issue 298 (correct) & -- & 0 & 0 & matches declaration \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The public losses are the published loss formulas ported to our MLP VAE (latent dimension $d=8$) and judged against a declared objective of $R+K$. Their effective weights depend on $d$: the issue-290 formula gives $\beta=784/d=98$ here (39.2 in the original 20-dimensional example), and the Keras formula $\beta=1/d=0.125$ (one half in the original two-dimensional example, as described in Section~1). Whether the published code intended a different objective is a separate question, which the diagnosis column makes explicit. A flag therefore shows a deviation from our declaration, not a confirmed bug: the current loss scale of 4 changes little under Adam in our configuration, as \texttt{reduction\_sum} suggests.
+
+\subsection{E2 run details}
+Pythae is pinned at commit \texttt{6419e21} with the default encoder and decoder, latent dimension 8, $\beta=0.7$ and its MSE convention ($\tfrac12$ the per-image sum of squared errors plus $\beta$ times the per-image KL, averaged over the batch); BCE is the secondary correct setting. lucidrains is pinned at \texttt{c8155b1} with the small upstream U-Net, \texttt{pred\_noise}, the linear 1,000-step schedule, unit weighting, and optional noise, self-conditioning and normalization disabled. Each version ran in a fresh process (Pythae's MSE and BCE settings shared one) that checked the imported loss module's path and source hash. Candidate schedule buffers were never replaced by recomputed coefficients. A dtype conversion connects the upstream timestep embedding to the float64 network. An independent CPU backward call reproduced the native exception of the external \texttt{detach\_pred} version. Seven single-seed probes run while the adapters were developed (seed 90000) are archived separately and are not part of the 110.
+
+\section{Can objective-specific feedback help repair a loss?}\label{app:repair}
+We asked whether the checks' output helps a code model repair a wrong objective. Qwen2.5-Coder-1.5B-Instruct~\citep{hui2024qwen25coder} generated two programs for each of three VAE and three diffusion tasks. Each of the 12 programs entered three fresh conversations with matched seeds, a 384-token output limit and one public fixture, under increasingly detailed feedback: (A) execution feedback (the public-fixture loss and which gradient groups are connected, or the error); (B) A plus M's verdict, the loss discrepancy and the total relative gradient discrepancy; (C) B plus per-example gradient projections and residuals per tensor group. A separate grader checked loss values and active gradients on four hidden tensor geometries, including batch size one.
+
+Only one generated program produced numerical feedback; the other 11 received execution or interface errors. After seeing this, we added six deliberately incorrect but runnable objectives as a separate cohort (18 more calls; 66 model calls in total). Under strict hidden grading, no program was initially correct and none was fixed in any condition, in either cohort (0/12 and 0/6 in every arm). A retrospective rule that accepts one complete objective function among several code blocks, applied to all 72 submissions, left the generated cohort at 0/12 and gave the controlled cohort A 0/6, B 0/6 and C 1/6: in one velocity-prediction task, condition C fixed the target's sign and passed all four hidden geometries, but a separate formula block made the full answer fail the original format. One recovered function is an example, not evidence of an overall advantage for richer feedback at this model size.
+
+\section{Reproducibility and statements}\label{app:repro}
+\textbf{Code and data.} All code, frozen specifications, per-probe verdicts, paired training records, sample grids and the figure scripts are in the project repository, \url{https://github.com/kianbqh/ece285-objective-testing}. The local results correspond to commit \texttt{ff5039e}; the E2 protocol was frozen at \texttt{1c21230} and the runner at \texttt{2079772} before the GPU runs; the extension results correspond to \texttt{f833cab}; the clean-checkout rerun, the matched-monitor reanalysis and the archived pilots are in \texttt{b61d661}. MNIST and CIFAR-10 are public datasets; no human subjects or personal data were involved.
+\textbf{Clean-checkout rerun.} A fresh checkout of \texttt{2079772} reran five of the 110 E2 probes, all at seed 90000 (Pythae clean MSE and BCE and \texttt{detach\_recon}; lucidrains clean and \texttt{target\_x0}; \texttt{target\_bias} and \texttt{detach\_pred} were not rerun), each version in a fresh process, with Pythae's MSE and BCE settings sharing one. It reused the installed environment, the data cache and the prepared upstream sources. Every verdict, source hash and setting matched; the Pythae records matched exactly and the largest numeric difference in the DDPM records was $2.89\times10^{-15}$. The rerun used the same Windows host, RTX 3080, Python 3.10.11 and PyTorch 2.6.0, so a fresh install on another machine remains untested.
+\textbf{Bias pilot.} Before the sampling study, a pilot on 64 held-out images found the same learned shift at $+0.01$ (0.0098--0.0101 at $t=50$, 500 and 950 on all three seeds) and, for seed 17 with 128 samples, mean pixel values of 0.169 (clean), 0.197 (biased), 0.197 (clean plus 0.01) and 0.169 (biased minus 0.01). Section~\ref{sec:rq4} reports the larger study.
+The clean controls of Figure~\ref{fig:recovery} were rerun on the RTX 3080, so their FD differs slightly from Figure~\ref{fig:bias}.
+\textbf{Cost.} Generating 10,000 samples with 100 DDIM steps and scoring FD took 35.8~s on the RTX 3080.
+\textbf{Compute.} E1, the sweep and E3-D ran on a GTX 1080 Ti (E3-D on UCSD DSMLP), E3 on CPU, and E2 and the sampling study on an RTX 3080.
+\textbf{Use of AI tools.} The E2 adapters were written by Codex agents under the frozen protocol; this is why RQ2 reports feasibility rather than human porting effort. AI assistants were also used to prepare injected targets and the runner, to draft and edit parts of this report, and to check numbers against the saved result files. The authors chose the research questions, designed the checks and experiments, and are responsible for all claims.
+\textbf{Acknowledgments.} We thank the ECE 285 course staff. Compute came from UCSD DSMLP and personal GPUs.
+\textbf{Conflicts of interest and funding.} The authors declare no conflicts of interest. This work received no external funding.

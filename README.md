@@ -1,40 +1,40 @@
 # Practical Objective Testing for VAE and Diffusion Training
 
-*ECE285 · Deep Generative Models*　 [课程报告](outputs/final/report.pdf)　/　[八分钟演示](outputs/final/slides.pdf)　/　[代码与复现](docs/reproduction.md)
+*ECE285 · Deep Generative Models*　 [Report](outputs/final/report.pdf)　/　[Eight-minute presentation](outputs/final/slides.pdf)　/　[Code and reproduction](docs/reproduction.md)
 
-给下面两个 VAE 看同一张手写数字，它们都能把它画回来。如果把原图拿走，让它们自己写几个数字呢？
+Show the two VAEs below the same handwritten digit, and both can draw it back. What happens if we take the original image away and let them write a few digits on their own?
 
-![MNIST 手写数字的配对实验。两个 VAE 都能重构输入；从同一个标准正态先验采样时，去掉 KL 项的一组生成了纹理。](docs/readme/vae-cover.png)
+![Paired experiment on MNIST handwritten digits. Both VAEs reconstruct their inputs; when sampling from the same standard normal prior, the version without the KL term generates texture.](docs/readme/vae-cover.png)
 
-左列的两行都读得出「6、1、2、7」。少了 KL 损失，编码器依然能为每张图找到足以还原它的位置，两组的重构误差都在 108 左右。右列改从标准正态分布抽取位置。对下面那个模型，这些位置落在了解码器不熟悉的地方，数字成了一团灰影。[VAE 实验记录](phase2/results/e3/e3_cpu_01/e3_report.md)
+Both rows in the left column read "6, 1, 2, 7". Without the KL loss, the encoder can still find a position for each image that is good enough to rebuild it, and both versions have a reconstruction error of about 108. The right column instead draws positions from a standard normal distribution. For the bottom model, these positions land where the decoder has never been, and the digits turn into gray smudges. [VAE experiment record](phase2/results/e3/e3_cpu_01/e3_report.md)
 
-## 从同一团噪声开始
+## Starting from the same noise
 
-扩散模型也有类似的错觉。把正确噪声标签 `ε` 换成 `ε + 0.01`，两个模型的验证误差都约为 **0.021**，生成数字的特征距离却从 **21–26** 升到 **52–65**。把偏移加大到 **+0.03**，就能直接看它怎样改变笔画。[较小偏移下的四组样本](docs/readme/ddpm-offset.png)
+Diffusion models can fool us in a similar way. If we replace the correct noise label `ε` with `ε + 0.01`, both models have a validation error of about **0.021**, but the feature distance of the generated digits rises from **21–26** to **52–65**. Increasing the offset to **+0.03** lets us see directly how it changes the strokes. [Four groups of samples at the smaller offset](docs/readme/ddpm-offset.png)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/denoising-still.png">
-  <img src="docs/readme/denoising.gif" alt="同一组噪声经历 100 步 DDIM 去噪。对比正常模型、目标偏移 +0.03 的模型，以及每步减去测得偏移后的同一模型。">
+  <img src="docs/readme/denoising.gif" alt="The same batch of noise going through 100 DDIM denoising steps. Compares the normal model, the model with a +0.03 target offset, and the same model with the measured offset subtracted at every step.">
 </picture>
 
-三列中相同位置的数字从同一份噪声出发。右边那列沿用中间模型的全部权重，每步只从预测噪声里减去一个数。这个数可以从训练代码里读出来。给平方损失三个试探预测，抛物线的最低点就告诉我们目标偏了多少。[动图最后一帧](docs/readme/denoising-still.png) · [三点估计的实验](phase2/results/extensions/challenge/summary.md)
+Digits in the same position across the three columns start from the same noise. The right column keeps all the weights of the middle model and only subtracts one number from the predicted noise at each step. That number can be read out of the training code: give the squared loss three trial predictions, and the minimum of the parabola tells us how far off the target is. [Last frame of the animation](docs/readme/denoising-still.png) · [Three-point estimation experiment](phase2/results/extensions/challenge/summary.md)
 
-**如果只是画面偏亮，最后把它调暗就够了吗？** 我们把成品的平均亮度调到与正常模型相同。在 +0.03 下，三个种子的特征距离反而都变大了。逐步减去测得的噪声偏移，三个种子的结果都回到了正常模型的范围。
+**If the images are just too bright, is it enough to darken them at the end?** We adjusted the average brightness of the finished images to match the normal model. At +0.03, the feature distance actually got worse on all three seeds. Subtracting the measured noise offset at every step brought all three seeds back into the normal model's range.
 
-![三个训练种子的 MNIST 特征距离，越低越好。偏移 +0.03 后为 189–225，匹配最终亮度后为 274–346，每步校正后回到 21–25。](docs/readme/sampling-distance.png)
+![MNIST feature distance over three training seeds, lower is better. With a +0.03 offset it is 189–225, after matching final brightness 274–346, and after per-step correction it returns to 21–25.](docs/readme/sampling-distance.png)
 
-FD 衡量真实与生成数字在同一个 MNIST 分类器特征空间中的分布差异。每个条件生成 10,000 张图，图中的三个观测对应三个配对训练种子。[逐种子数据](phase2/results/extensions/sampling/paired.csv) · [全部采样对照](phase2/results/extensions/sampling/report.md)
+FD measures the difference between the distributions of real and generated digits in the feature space of the same MNIST classifier. Each condition generates 10,000 images, and the three observations in the plot correspond to three paired training seeds. [Per-seed data](phase2/results/extensions/sampling/paired.csv) · [All sampling comparisons](phase2/results/extensions/sampling/report.md)
 
-## 能在训练之前发现吗？
+## Can we catch it before training?
 
-我们给 VAE 和 DDPM 植入了八类错误。数值梯度检查抓到 **2/8**。代码即使写错了公式，仍然可以把这个错误公式求导求对。检查目标函数应当满足的梯度关系，能抓到 **6/8**。那个始终多出来的常数偏移，恰好会在比较两次梯度时相减抵消。独立写一遍声明的公式，同时比较损失值和参数梯度，在这组探针上抓到了 **8/8**。[八个错误分别被谁抓到](phase2/results/followup/followup_01/a1_ablation.md)
+We planted eight kinds of errors in the VAE and DDPM. Numerical gradient checks catch **2/8**: even when the code writes the wrong formula, it can still differentiate that wrong formula correctly. Checking the gradient relations the objective should satisfy catches **6/8**; the constant offset that is always left over cancels out exactly when two gradients are compared. Writing the declared formula independently and comparing both the loss value and the parameter gradients catches **8/8** on this set of probes. [Which check caught each of the eight errors](phase2/results/followup/followup_01/a1_ablation.md)
 
-在固定版本的 Pythae 和 lucidrains 上，独立公式也检出了全部八类植入错误，30 次正确对照全部通过。性质测试遇到了一个实际限制：lucidrains 以 float32 保存噪声调度系数，严格输入容差下无法给出结论。[跨库结果](phase2/results/e2/external_20261123/audited_table.md)
+On pinned versions of Pythae and lucidrains, the independent formula also detected all eight planted errors, and all 30 correct controls passed. The property tests ran into one practical limit: lucidrains stores its noise schedule coefficients in float32, so under the strict input tolerance they could not reach a verdict. [Cross-library results](phase2/results/e2/external_20261123/audited_table.md)
 
-用下面这一行可以从存档重算偏移、核对采样得分，并复查代码修复实验的评分。只需 Python 标准库。
+The one line below recomputes the offsets from the archive, checks the sampling scores, and re-audits the scoring of the code repair experiment. It needs only the Python standard library.
 
 ```sh
 python phase2/extensions/audit_extensions.py
 ```
 
-[完整复现指南与实验档案](docs/reproduction.md) · [第一次 GPU 实验留下的记录](outputs/candidate2_week1_results_2026-10-21.md)
+[Full reproduction guide and experiment archive](docs/reproduction.md) · [Records from the first GPU experiment](outputs/candidate2_week1_results_2026-10-21.md)

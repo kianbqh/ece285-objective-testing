@@ -1,0 +1,406 @@
+% Complete proofs, adapted from proofs.tex (Nov 15 draft).
+
+\section{Detailed proofs and rounding}\label{app:proofs}
+\renewcommand{\thelemma}{A.\arabic{lemma}}\renewcommand{\thecorollary}{A.\arabic{corollary}}\renewcommand{\theremark}{A.\arabic{remark}}\renewcommand{\theequation}{A.\arabic{equation}}\setcounter{equation}{0}
+
+The appendices are supplementary material. Section~\ref{sec:theory} gives the complete statements and proofs; this appendix repeats them with every assumption spelled out, tabulates the predicted outcome of each catalog variant, and adds the rounding analysis. All statements are about exact arithmetic except Section~\ref{app:rounding}.
+
+\subsection{Setting}
+
+\paragraph{Probes.} A check evaluates a candidate at one fixed \emph{probe}. The model state (parameters, buffers,
+eval mode) is fixed, and every random input is supplied by the caller: images $x$ and reparameterization noise
+$\xi$ for the VAE, and images $x_0$, noise $\epsilon$ and timesteps $t$ for the DDPM. A candidate's loss is
+therefore a deterministic function of the parameters (and of $\beta$ for the VAE).
+
+\paragraph{Reported gradients.} A check never sees the loss as a mathematical function, only the loss value and
+the gradient that the candidate's backward pass returns. These two differ when the code detaches a tensor: the
+value still depends on that tensor, but the backward pass treats it as a constant. We therefore write
+$\hat G(\cdot)$ for the \emph{reported} gradient and keep it separate from the derivative $\nabla\hat L$ of the
+computed value. We call an implementation \emph{faithful} when $\hat G=\nabla\hat L$. This is the case when nothing on
+the path from the parameters to the loss is detached and autograd differentiates every operation correctly.
+
+\paragraph{Relation tests.} A relation test computes an observed difference of gradients $\Delta_{\mathrm{obs}}$ and
+an expected difference $\Delta_{\mathrm{exp}}$. We say the relation \emph{holds} when the residual
+$r=\Delta_{\mathrm{obs}}-\Delta_{\mathrm{exp}}$ is zero. The test \emph{fails} when
+\begin{equation}
+\|r\|_2>\tol=\mathrm{atol}+\mathrm{rtol}\,\max\big(\|\Delta_{\mathrm{obs}}\|_2,\|\Delta_{\mathrm{exp}}\|_2\big),
+\label{eq:decision}
+\end{equation}
+and the power checks of Section~3.2 decide whether a pass counts as a pass or as insufficient
+evidence. In exact arithmetic, a relation that holds never fails the test, because $\tol\ge\mathrm{atol}>0$.
+
+\subsection{The $\beta$-rules for the VAE (Proposition~\ref{prop:vae})}
+
+\paragraph{Assumption V.} The trainable parameters split into encoder parameters $\phi$ and decoder parameters
+$\theta$. The candidate's posterior outputs $\mu_i=\mu_i(\phi)$ and $v_i=v_i(\phi)$ depend on $\phi$ and the probe
+only: not on $\theta$, and not on $\beta$. The reference KL
+\[
+\Kref(\phi)=\frac1B\sum_{i=1}^B\tfrac12\sum_{j}\big(\mu_{ij}^2+e^{v_{ij}}-1-v_{ij}\big)
+\]
+is computed by our code from those outputs. Hence $\nabla_\theta\Kref=0$. Write
+$\Rbar=\frac1B\sum_iR_i$ for the batch-mean reconstruction term, so the declared loss is
+$L(\beta)=\Rbar+\beta\Kref$.
+
+For a candidate with reported gradients $\hat G_\phi(\beta)$ and $\hat G_\theta(\beta)$, define its \emph{excess
+gradients}
+\begin{equation}
+E_\phi(\beta)=\hat G_\phi(\beta)-\beta\nabla_\phi\Kref,\qquad E_\theta(\beta)=\hat G_\theta(\beta).
+\label{eq:excess}
+\end{equation}
+For a faithful candidate these are the gradients of $A(\beta)=\hat L(\beta)-\beta\Kref$, the function called $A$ in
+Proposition~\ref{prop:vae}. The two rules compare the candidate at two values $\beta_1\neq\beta_2$:
+\begin{align}
+\text{decoder rule:}\quad &r_{\mathrm{dec}}=\hat G_\theta(\beta_2)-\hat G_\theta(\beta_1)-0,\label{eq:rdec}\\
+\text{encoder rule:}\quad &r_{\mathrm{enc}}=\hat G_\phi(\beta_2)-\hat G_\phi(\beta_1)-(\beta_2-\beta_1)\nabla_\phi\Kref.\label{eq:renc}
+\end{align}
+
+\begin{sharpened}{Proposition~\ref{prop:vae}, detailed}
+Under Assumption V, for any candidate and any $\beta_1\neq\beta_2$:
+\begin{enumerate}
+\item[(a)] \emph{Residual identity.} $r_{\mathrm{dec}}=E_\theta(\beta_2)-E_\theta(\beta_1)$ and
+$r_{\mathrm{enc}}=E_\phi(\beta_2)-E_\phi(\beta_1)$.
+\item[(b)] \emph{Soundness.} The declared loss, and every faithful candidate whose value equals
+$\Rbar+\beta\Kref$ as a function of $(\phi,\theta)$ near the probe point, satisfy both relations exactly.
+\item[(c)] \emph{What passing certifies.} Both relations hold at $(\beta_1,\beta_2)$ if and only if
+$E(\beta_1)=E(\beta_2)$ on both parameter groups. They hold for every pair if and only if $E_\phi$ and $E_\theta$
+do not depend on $\beta$.
+\item[(d)] \emph{Blind spot.} Every candidate whose excess gradients do not depend on $\beta$ satisfies both
+relations exactly, however far it is from the declared loss.
+\item[(e)] \emph{Losses affine in $\beta$.} Suppose $\hat G(\beta)=G^{(0)}+\beta G^{(1)}$ on both groups. Then the
+following are equivalent: the relations hold at one pair $\beta_1\neq\beta_2$; they hold at every pair;
+$G^{(1)}_\theta=0$ and $G^{(1)}_\phi=\nabla_\phi\Kref$.
+\end{enumerate}
+\end{sharpened}
+
+\begin{proof}
+(a) By \eqref{eq:excess}, $\hat G_\theta=E_\theta$, so \eqref{eq:rdec} is already the stated difference. For the
+encoder,
+$\hat G_\phi(\beta_2)-\hat G_\phi(\beta_1)=E_\phi(\beta_2)-E_\phi(\beta_1)+(\beta_2-\beta_1)\nabla_\phi\Kref$;
+subtracting the expected side in \eqref{eq:renc} leaves $E_\phi(\beta_2)-E_\phi(\beta_1)$.
+
+(b) A faithful candidate has $\hat G=\nabla\hat L$. If $\hat L(\beta)=\Rbar+\beta\Kref$ on a neighbourhood of the
+probe point, the gradients agree there, and $\nabla_\theta\Kref=0$ gives
+\[
+E_\theta(\beta)=\nabla_\theta\Rbar,\qquad E_\phi(\beta)=\nabla_\phi\Rbar+\beta\nabla_\phi\Kref-\beta\nabla_\phi\Kref=\nabla_\phi\Rbar.
+\]
+Neither depends on $\beta$, so both residuals are zero by (a). The assumption asks for equality as functions near
+the point because two codes that agree in value only at the probe point can still have different gradients
+there. The
+correct catalog variants (\texttt{equivalent\_reduction}, and \texttt{distribution\_kl}, which computes the same
+closed-form KL through \texttt{torch.distributions}) compute the same function with different code, so (b)
+covers them.
+
+(c) By (a), $r_{\mathrm{dec}}=0$ and $r_{\mathrm{enc}}=0$ exactly when $E_\theta(\beta_1)=E_\theta(\beta_2)$ and
+$E_\phi(\beta_1)=E_\phi(\beta_2)$. Applying this to every pair shows that the relations hold for all pairs exactly
+when $E$ takes the same value at every $\beta$.
+
+(d) If $E$ does not depend on $\beta$, then $E(\beta_1)=E(\beta_2)$ for every pair, and (c) applies. Nothing in the
+argument bounds the size of $E-\nabla\Rbar$, which is the candidate's distance from the declared gradient.
+
+(e) With $\hat G=G^{(0)}+\beta G^{(1)}$,
+\[
+E_\theta(\beta)=G^{(0)}_\theta+\beta G^{(1)}_\theta,\qquad E_\phi(\beta)=G^{(0)}_\phi+\beta\big(G^{(1)}_\phi-\nabla_\phi\Kref\big),
+\]
+so $E(\beta_2)-E(\beta_1)=(\beta_2-\beta_1)\big(G^{(1)}_\theta,\;G^{(1)}_\phi-\nabla_\phi\Kref\big)$. Since
+$\beta_2-\beta_1\neq0$, this vanishes for one pair if and only if $G^{(1)}_\theta=0$ and
+$G^{(1)}_\phi=\nabla_\phi\Kref$, and that condition does not mention the pair. By (c), the three statements are
+equivalent.
+\end{proof}
+
+Part (e) explains why two values of $\beta$ are enough for every catalog variant: all of them are affine in $\beta$,
+so one pair decides the same question as all pairs. In words, an affine candidate passes both rules exactly when
+the $\beta$-coefficient of its gradient is the reference KL gradient on the encoder and zero on the decoder.
+
+\begin{corollary}[Predicted VAE outcomes]\label{cor:vae}
+Under Assumption V, with $\beta_1=0.2$, $\beta_2=1.3$ (so $\beta_2-\beta_1=1.1$), and writing $\rho=\mathrm{rtol}$,
+the residuals and failure conditions of the catalog variants are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Variant & $\hat G(\beta)$ (reported) & $r_{\mathrm{dec}}$ & $r_{\mathrm{enc}}$ & Fails when\\
+\midrule
+correct variants & $\nabla\Rbar+\beta\nabla\Kref$ & $0$ & $0$ & never\\
+\texttt{beta\_all} & $\beta(\nabla\Rbar+\nabla\Kref)$ & $1.1\,\nabla_\theta\Rbar$ & $1.1\,\nabla_\phi\Rbar$ & dec.: $1.1(1-\rho)\|\nabla_\theta\Rbar\|>\mathrm{atol}$\\
+\texttt{kl\_omitted} & $\nabla\Rbar$ & $0$ & $-1.1\,\nabla_\phi\Kref$ & enc.: $1.1(1-\rho)\|\nabla_\phi\Kref\|>\mathrm{atol}$\\
+\texttt{kl\_sign} & $\nabla\Rbar-\beta\nabla\Kref$ & $0$ & $-2.2\,\nabla_\phi\Kref$ & enc.: $1.1(2-\rho)\|\nabla_\phi\Kref\|>\mathrm{atol}$\\
+\texttt{detach\_recon} & $\beta\nabla\Kref$ & $0$ & $0$ & never (decoder: no power)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \texttt{frozen\_encoder} variant has no active encoder parameters, so the encoder rule is not applicable.
+\end{corollary}
+
+\begin{proof}
+The reported gradients follow from the catalog code. \texttt{detach\_recon} computes $\sg(\Rbar)+\beta\Kref$, whose
+backward pass drops $\nabla\Rbar$. The other variants are faithful. The residuals then follow from
+Proposition~\ref{prop:vae}(a); for example, \texttt{kl\_omitted} has $E_\phi(\beta)=\nabla_\phi\Rbar-\beta\nabla_\phi\Kref$, so
+$r_{\mathrm{enc}}=-1.1\,\nabla_\phi\Kref$.
+
+For the failure conditions, substitute into \eqref{eq:decision}.
+\begin{itemize}
+\item \texttt{beta\_all}, decoder rule: $\Delta_{\mathrm{exp}}=0$ and $\Delta_{\mathrm{obs}}=r_{\mathrm{dec}}$, so
+the rule fails iff $\|r\|>\mathrm{atol}+\rho\|r\|$.
+\item \texttt{kl\_omitted}, encoder rule: $\Delta_{\mathrm{obs}}=0$ and
+$\Delta_{\mathrm{exp}}=1.1\nabla_\phi\Kref$, so $\tol=\mathrm{atol}+1.1\rho\|\nabla_\phi\Kref\|$.
+\item \texttt{kl\_sign}, encoder rule: $\Delta_{\mathrm{obs}}=-1.1\nabla_\phi\Kref$ and
+$\Delta_{\mathrm{exp}}=1.1\nabla_\phi\Kref$, with the same $\tol$.
+\item \texttt{beta\_all}, encoder rule: it also fails when $\|\nabla_\phi\Rbar\|$ is large enough; the exact
+condition depends on the angle between $\nabla_\phi\Rbar$ and $\nabla_\phi\Kref$, and we do not need it.
+\end{itemize}
+For \texttt{detach\_recon}, both decoder gradients are zero, so the decoder rule's power check (both gradient
+norms at most atol) turns its pass into insufficient evidence. The encoder rule passes with power whenever
+$1.1\|\nabla_\phi\Kref\|>\mathrm{atol}+\rho\max(\|\hat G_\phi(\beta_1)\|,\|\hat G_\phi(\beta_2)\|)$. C1 therefore
+reports \emph{pass with gaps}, as in Table~\ref{tab:coverage}.
+\end{proof}
+
+\begin{remark}[The rules have no power when every posterior equals the prior]\label{rem:prior}
+If $\mu_i=0$ and $v_i=0$ for every $i$, then $K_i=0$, $\partial K_i/\partial\mu_{ij}=\mu_{ij}=0$ and
+$\partial K_i/\partial v_{ij}=\tfrac12(e^{v_{ij}}-1)=0$, so $\nabla_\phi\Kref=0$ by the chain rule. By
+Corollary~\ref{cor:vae}, the residuals of \texttt{kl\_omitted} and \texttt{kl\_sign} are then zero. At this point
+the two bugs have the same loss value and gradient as the correct loss, so no check that reads only those can tell
+them apart. The power check reports insufficient evidence instead of a pass, because
+$\|\Delta_{\mathrm{exp}}\|=0$. This is the \texttt{forced\_prior} state of the E1 sweep (Section~\ref{sec:rq1}), where we
+observed these outcomes.
+\end{remark}
+
+\begin{remark}[Losses not affine in $\beta$: a single pair checks a secant]\label{rem:secant}
+Part (e) needs affinity. For example, the faithful candidate $\Rbar+\beta^2\Kref$ has
+$E_\phi(\beta)=\nabla_\phi\Rbar+(\beta^2-\beta)\nabla_\phi\Kref$, so
+\[
+r_{\mathrm{enc}}=(\beta_2^2-\beta_2-\beta_1^2+\beta_1)\nabla_\phi\Kref=(\beta_2-\beta_1)(\beta_1+\beta_2-1)\nabla_\phi\Kref.
+\]
+It passes exactly the pairs with $\beta_1+\beta_2=1$. Our pair has $\beta_1+\beta_2=1.5$, so it is caught whenever
+$\nabla_\phi\Kref\neq0$. In general, a candidate that is not affine in $\beta$ passes the pair $(\beta_1,\beta_2)$
+exactly when $E(\beta_1)=E(\beta_2)$, by part (c). That is a condition on the secant of $E$ between the two
+values, weaker than $E$ being constant in $\beta$.
+\end{remark}
+
+\subsection{The fixed-$x_t$ rule for the DDPM (Proposition~\ref{prop:ddpm})}
+
+The schedule is the declared linear one: $\beta_t$ goes linearly from $10^{-4}$ to $0.02$ over $t=0,\dots,999$,
+$\abar_t=\prod_{s\le t}(1-\beta_s)$, $a_t=\sqrt{\abar_t}$ and $s_t=\sqrt{1-\abar_t}$. The perturbation is
+$\delta=0.03\,\mathrm{clip}(z,-2,2)\odot m$ with $z\sim\mathcal N(0,I)$ and the mask
+$m=\mathbf 1[|x_0|<0.9]$, so $|\delta|\le0.06$ elementwise and $\delta=0$ off the mask. The intervention is
+$T_\delta(x_0,\epsilon)=(x_0-\tfrac{s_t}{a_t}\delta,\;\epsilon+\delta)$.
+
+\begin{lemma}[The intervention fixes $x_t$ and stays in range]\label{lem:T}
+(i) $a_t x_0'+s_t\epsilon'=a_tx_0+s_t\epsilon$ for $(x_0',\epsilon')=T_\delta(x_0,\epsilon)$, for every $t$ and every
+$\delta$. (ii) If $x_0\in[-1,1]$ entrywise and $s_t/a_t\le5/3$, every entry of $x_0'$ lies in $[-1,1]$. Under the
+linear schedule this holds for
+every $t\le359$; at the E1 timesteps ($t\le175$), the largest shift is $0.06\cdot s_{175}/a_{175}\approx0.037$.
+\end{lemma}
+
+\begin{proof}
+(i) $a_t(x_0-\tfrac{s_t}{a_t}\delta)+s_t(\epsilon+\delta)=a_tx_0-s_t\delta+s_t\epsilon+s_t\delta$.
+
+(ii) Off the mask, $\delta=0$ and $x_0'=x_0\in[-1,1]$. On the mask, $|x_0|<0.9$ and
+$|x_0'-x_0|=\tfrac{s_t}{a_t}|\delta|\le\tfrac53\cdot0.06=0.1$, so $|x_0'|<1$. The ratio $s_t/a_t$ increases with
+$t$, because $\abar_t$ decreases. Evaluating the schedule gives $s_{359}/a_{359}\approx1.664\le5/3$ and
+$s_{360}/a_{360}\approx1.672>5/3$, and $s_{175}/a_{175}\approx0.619$.
+\end{proof}
+
+Part (ii) only matters for candidates that clip their inputs to $[-1,1]$. For such a candidate, a shifted image
+outside the range would change its network input, and the rule's precondition would report \emph{inconclusive}.
+The identities below do not need it.
+
+\paragraph{Assumption D.} The candidate's loss on the probe has the form
+\begin{equation}
+\hat\ell(\theta)=\sum_{i=1}^B\lambda_i\,\big\|p_i(\theta)-\tau_i\big\|_2^2,\qquad p_i(\theta)=f_\theta(\hat x_{t,i},t_i)\in\mathbb R^P,
+\label{eq:form}
+\end{equation}
+with the following properties:
+\begin{itemize}
+\item the weights $\lambda_i$ depend on neither $\theta$ nor $(x_0,\epsilon)$;
+\item the network acts on each example separately (eval mode);
+\item the precondition holds: the network input $\hat x_t$ is the same before and after $T_\delta$;
+\item the target moves linearly: $\tau_i(T_\delta(x_0,\epsilon))=\tau_i(x_0,\epsilon)+\kappa_i\,\delta_i$ for scalars
+$\kappa_i$ that may depend on $t_i$;
+\item the reported gradient is $\hat G=\sum_i2\lambda_i\tilde J_i^\top(p_i-\tau_i)$, where $J_i=\partial p_i/\partial\theta$
+and $\tilde J_i=J_i$ for a faithful candidate, or $\tilde J_i=0$ if the prediction is detached inside the loss.
+\end{itemize}
+The rule's expected side,
+$\Delta_{\mathrm{exp}}=-\frac2N\nabla_\theta\sum_iw_{t_i}\langle p_i,\delta_i\rangle=-\frac2N\sum_iw_{t_i}J_i^\top\delta_i$
+with $N=BP$, is computed by our code from the candidate's returned prediction, which keeps its graph.
+
+\begin{sharpened}{Proposition~\ref{prop:ddpm}, detailed}
+Under Assumption D, let $c_i=\lambda_i\kappa_i-w_{t_i}/N$.
+\begin{enumerate}
+\item[(a)] \emph{Residual identity.} For a faithful candidate, $r(\delta)=-2\sum_ic_iJ_i^\top\delta_i$. For a
+candidate with a detached prediction, $r(\delta)=\frac2N\sum_iw_{t_i}J_i^\top\delta_i=-\Delta_{\mathrm{exp}}$.
+\item[(b)] \emph{Soundness.} If $c_i=0$ for every $i$, the relation holds for every $\delta$. In particular, the
+declared loss ($\lambda_i=w_{t_i}/N$, $\tau_i=\epsilon_i$, $\kappa_i=1$) satisfies it.
+\item[(c)] \emph{What passing for every $\delta$ certifies.} Let $M_i$ be the coordinate projection onto the mask
+of example $i$. A faithful candidate satisfies the relation for every admissible $\delta$ if and only if, for each
+$i$, either $c_i=0$ (the weight times the target's response, $\lambda_i\kappa_i$, equals the declared
+$w_{t_i}/N$) or $J_i^\top M_i=0$ (no masked output of example $i$ depends on $\theta$ at this point).
+\item[(d)] \emph{Blind spot.} Adding to the target any term $b_i(\hat x_{t,i},t_i)$ that depends on the probe only
+through $x_t$ and $t$, and not on $\theta$, changes neither $\kappa_i$ nor the residual. This rule never detects
+such errors, a constant bias among them.
+\end{enumerate}
+\end{sharpened}
+
+\begin{proof}
+(a) By Assumption D the prediction $p_i$ and the Jacobians $J_i$ and $\tilde J_i$ are the same before and after
+$T_\delta$, because they depend on the probe only through $\hat x_t$ and $t$. Only the target changes, by
+$\kappa_i\delta_i$. Hence
+\[
+\Delta_{\mathrm{obs}}=\sum_i2\lambda_i\tilde J_i^\top\big(p_i-\tau_i-\kappa_i\delta_i\big)-\sum_i2\lambda_i\tilde J_i^\top(p_i-\tau_i)=-2\sum_i\lambda_i\kappa_i\tilde J_i^\top\delta_i.
+\]
+With $\tilde J_i=J_i$, subtracting $\Delta_{\mathrm{exp}}$ gives $-2\sum_i(\lambda_i\kappa_i-w_{t_i}/N)J_i^\top\delta_i$. With
+$\tilde J_i=0$, $\Delta_{\mathrm{obs}}=0$ and $r=-\Delta_{\mathrm{exp}}$.
+
+(b) Immediate from (a). The declared loss \eqref{eq:ddpm} has
+$\lambda_i=w_{t_i}/(BP)=w_{t_i}/N$, and $\tau_i=\epsilon_i$ moves by $\delta_i$ under $T_\delta$, so $\kappa_i=1$
+and $c_i=0$.
+
+(c) If every $i$ has $c_i=0$ or $J_i^\top M_i=0$, then each term $c_iJ_i^\top\delta_i=c_iJ_i^\top M_i\delta_i$
+vanishes (since $\delta_i=M_i\delta_i$), so $r=0$. Conversely, suppose $r(\delta)=0$ for every admissible $\delta$.
+The admissible set contains every $\delta$ whose masked entries lie in $[-0.06,0.06]$ and whose other entries are
+zero. This set contains a ball, of positive radius, around the origin of the masked subspace, and $r$ is linear
+in $\delta$, so $r$ vanishes on the whole masked subspace. Take $\delta$ with $\delta_j=0$ for $j\neq i$ and
+$\delta_i=M_iu$ for arbitrary $u$: then $c_iJ_i^\top M_iu=0$ for every $u$, so $c_i=0$ or $J_i^\top M_i=0$.
+
+(d) Under $T_\delta$ the term $b_i(\hat x_{t,i},t_i)$ is unchanged, by the precondition, so the target still moves
+by exactly $\kappa_i\delta_i$. Since $b_i$ does not depend on $\theta$, the reported gradient keeps the form in
+Assumption D with $\tau_i$ replaced by $\tau_i+b_i$. The proof of (a) goes through unchanged.
+\end{proof}
+
+The rule draws one random $\delta$ instead of testing every $\delta$. The next lemma bounds the probability that
+this single draw misses a mismatch that part (c) would catch.
+
+\begin{lemma}[One random $\delta$ is almost always enough]\label{lem:random}
+Fix a faithful candidate and the probe, and suppose some example has $c_i\neq0$ and $J_i^\top M_i\neq0$. Let
+$q=\Pr(|z|\ge2)\approx0.0455$ for $z\sim\mathcal N(0,1)$. Then, over the draw of $\delta$,
+$\Pr[r(\delta)=0]\le q^{\,n}$, where $n\ge1$ is the largest number of nonzero entries in a row of the matrix
+$c_iJ_i^\top M_i$. Even $n=1$ gives a bound of $0.0455$, and the bound shrinks geometrically when a parameter
+affects many masked pixels, which is common in convolutional and dense layers. We did not measure $n$ for the
+catalog networks.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be a row of $c_iJ_i^\top M_i$ with $n$ nonzero entries. Different examples occupy disjoint coordinates of
+$\delta$, so the entries of row $k$ of the linear map $\delta\mapsto r(\delta)$ that belong to example $i$ are
+exactly row $k$ of $-2c_iJ_i^\top M_i$. Hence $r_k(\delta)=\sum_{(i,p)\in S}\alpha_{ip}\delta_{ip}$, with all
+$\alpha_{ip}\neq0$, over a set $S$ of masked coordinates with $|S|\ge n$. The entries
+$\delta_{ip}=0.03\,\mathrm{clip}(z_{ip},-2,2)$ are independent.
+
+Condition on every entry outside $S$, and on which entries in $S$ are clipped (have $|z_{ip}|\ge2$). If at least one
+entry $(i,p)\in S$ is unclipped, its conditional distribution has a density on $(-0.06,0.06)$, and $r_k(\delta)=0$
+forces it to take one specific value given everything else. That event has conditional probability $0$. So
+$r_k(\delta)=0$ has positive probability only on the event that every entry of $S$ is clipped, which has
+probability $q^{|S|}\le q^{n}$. Finally, $r(\delta)=0$ implies $r_k(\delta)=0$.
+\end{proof}
+
+\begin{corollary}[Predicted DDPM outcomes]\label{cor:ddpm}
+Under Assumption D and the declared $w_t$, the catalog variants have the following values:
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Variant & $\lambda_i$ & target & $\kappa_i$ & $c_i$\\
+\midrule
+\texttt{canonical} and its two equivalents$^{*}$ & $1/N$ & $\epsilon$ & $1$ & $0$\\
+\texttt{weighted\_mse} & $w_{t_i}/N$ & $\epsilon$ & $1$ & $0$\\
+\texttt{target\_x0} & $1/N$ & $x_0$ & $-s_{t_i}/a_{t_i}$ & $-(1+s_{t_i}/a_{t_i})/N$\\
+\texttt{reduction\_sum} & $1/B=P/N$ & $\epsilon$ & $1$ & $(P-1)/N$\\
+\texttt{target\_bias} & $1/N$ & $\epsilon+0.1$ & $1$ & $0$\\
+\texttt{detach\_pred} & $1/N$ & $\epsilon$ & $1$ & (detached: $r=-\Delta_{\mathrm{exp}}$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+$^{*}$\texttt{equivalent\_reduction} and \texttt{microbatch\_equivalent}.
+Hence the correct variants and \texttt{target\_bias} satisfy the relation for every $\delta$ (the bias by
+Proposition~\ref{prop:ddpm}(d)). \texttt{target\_x0} and \texttt{reduction\_sum} have $c_i\neq0$ for every
+example, so unless $J_i^\top M_i=0$ for every example, they satisfy the relation with probability at most $q^n$
+(Lemma~\ref{lem:random}). \texttt{detach\_pred} fails whenever
+$(1-\mathrm{rtol})\|\Delta_{\mathrm{exp}}\|>\mathrm{atol}$.
+\end{corollary}
+
+\begin{proof}
+The table follows from the catalog code:
+\begin{itemize}
+\item \texttt{reduction\_sum} sums the squared error over the $P$ entries of each example and then averages over
+the batch, so $\lambda_i=1/B$.
+\item \texttt{microbatch\_equivalent} weights each slice's mean loss by the slice's share of the batch, so every
+example still gets $1/N$.
+\item \texttt{target\_x0} regresses $x_0$, which moves by $-\tfrac{s_t}{a_t}\delta$ under $T_\delta$.
+\item \texttt{target\_bias} adds the constant $0.1$, a case of (d).
+\end{itemize}
+The value of $c_i$ follows in each case, and the conclusions from Proposition~\ref{prop:ddpm} and
+Lemma~\ref{lem:random}. For \texttt{detach\_pred}, $\Delta_{\mathrm{obs}}=0$, so
+$\|r\|=\|\Delta_{\mathrm{exp}}\|$ and $\tol=\mathrm{atol}+\mathrm{rtol}\|\Delta_{\mathrm{exp}}\|$. A failure stands,
+because a failed test is never downgraded. If instead $(1-\mathrm{rtol})\|\Delta_{\mathrm{exp}}\|\le\mathrm{atol}$,
+the test passes, and since both reported gradients are zero, the power check turns that pass into insufficient
+evidence whenever $\|\Delta_{\mathrm{exp}}\|\le\mathrm{atol}$.
+\end{proof}
+
+\subsection{Predictions for S and M}
+
+Table~\ref{tab:coverage} also predicts the columns for the conventional checks and the reference. They
+follow from the definitions, but we record the argument here.
+
+\begin{lemma}[What S and M can see]\label{lem:sm-app}
+(i) S-finite fails exactly when the loss or a reported gradient is non-finite, or the reported gradient's norm is at
+most $10^{-12}$. (ii) S-gradcheck compares the reported directional derivatives
+$\langle\hat G,d\rangle$ with finite differences of the computed loss along eight directions $d$. A faithful
+candidate fails it only if the finite-difference truncation and rounding errors exceed its tolerance (or the loss is
+not smooth at the probe); an unfaithful one fails when $|\langle\hat G-\nabla\hat L,d\rangle|$ exceeds the tolerance plus
+these errors. (iii) M compares the candidate's loss
+value and reported gradients with a reference implementation of the declared loss, evaluated on the candidate's
+own outputs. It fails whenever the value or a reported gradient differs from the reference by more than its
+tolerance.
+\end{lemma}
+
+\begin{proof}
+(i) and (iii) restate the definitions. For (ii), a faithful candidate has $\hat G=\nabla\hat L$, so the directional
+derivatives equal the limits of the finite differences. A central difference with step $\varrho$ has truncation error $O(\varrho^2)$ when $\hat L$ is three times continuously
+differentiable, and rounding error of order $u/\varrho$ ($u$ the unit roundoff); when these are below the tolerance, the two agree. Numerically,
+gradcheck can therefore also fail on a faithful candidate.
+\end{proof}
+
+Applied to the catalog:
+\begin{itemize}
+\item \textbf{S-finite} fails only on \texttt{detach\_pred}, whose reported gradient is exactly zero.
+\texttt{detach\_recon} keeps the KL gradient, so its gradient norm stays above $10^{-12}$.
+\item \textbf{S-gradcheck} is expected to fail only on the two detached variants. It fails on them whenever the dropped
+gradient ($\nabla\Rbar$ for \texttt{detach\_recon}, the whole gradient for \texttt{detach\_pred}) has a projection on
+one of the eight dense directions larger than gradcheck's tolerance. This held on every E1 and sweep probe. The
+other six
+bugs change the computed loss itself and stay faithful to it, so gradcheck passes them.
+\item \textbf{M} fails on all eight bugs whenever the difference is above tolerance:
+\begin{itemize}
+\item the value differs for V1--V3 and D1--D3;
+\item the reported gradient differs for V4 and D4.
+\end{itemize}
+\end{itemize}
+In the \texttt{forced\_prior} state (Remark~\ref{rem:prior}), $\Kref=0$ and $\nabla_\phi\Kref=0$. So
+\texttt{kl\_omitted} and \texttt{kl\_sign} match the reference in both value and gradient, and M passes them, as it
+should. At that point they agree with the declared loss in value and gradient.
+
+\subsection{Rounding}\label{app:rounding}
+
+The propositions are exact. The test sees computed vectors
+$\tilde\Delta_{\mathrm{obs}}=\Delta_{\mathrm{obs}}+e_o$ and $\tilde\Delta_{\mathrm{exp}}=\Delta_{\mathrm{exp}}+e_e$. Suppose
+$\|e_o\|,\|e_e\|\le\gamma$. The computed residual norm lies within $2\gamma$ of $\|r\|$, by the triangle inequality. The
+computed tolerance lies within $\mathrm{rtol}\,\gamma$ of the exact $\tol$, because $\max$ and the norm are
+1-Lipschitz. Hence:
+\begin{itemize}
+\item the test fails whenever $\|r\|>\tol+(2+\mathrm{rtol})\gamma$;
+\item the test passes whenever $\|r\|<\tol-(2+\mathrm{rtol})\gamma$;
+\item a relation that holds ($r=0$) passes whenever $(2+\mathrm{rtol})\gamma<\mathrm{atol}$, because
+$\tol\ge\mathrm{atol}$.
+\end{itemize}
+The failure conditions in Corollaries~\ref{cor:vae} and~\ref{cor:ddpm} therefore carry over with atol replaced by
+$\mathrm{atol}+(2+\mathrm{rtol})\gamma$.
+
+We do not prove a bound on $\gamma$; it depends on the network and on the order of floating-point operations.
+Empirically:
+\begin{itemize}
+\item in float64, the 1,280 correct-variant probes of the sweep's precision part raise no false alarm of C0,
+the encoder rule or C1 even at $\mathrm{atol}=10^{-9}$, $\mathrm{rtol}=10^{-7}$. This is consistent with $\gamma$
+below about $10^{-9}$ there;
+\item in float32, the same grid gives false-alarm rates of 25\% to 87.5\% at tolerances below $10^{-6}/10^{-4}$,
+which is
+consistent with the float32 setting $10^{-5}/10^{-3}$ chosen earlier for portability runs.
+\end{itemize}
