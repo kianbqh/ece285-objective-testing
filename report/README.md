@@ -4,7 +4,7 @@
 
 | Pages in the PDF | Contents |
 | --- | --- |
-| 1–8 | Main text, including the per-seed VAE sampling experiment, the historical DDPM diagnoses and discussion |
+| 1–8 | Main text, including the eight-error comparison, two-way target-bias intervention and historical DDPM diagnoses |
 | 9–10 | References |
 | 11–23 | Proofs, ablations, repair results, protocols and historical source comparisons |
 
@@ -22,6 +22,7 @@ To rebuild the Min-SNR figure from the archived timestep weights and paired gene
 
 ## Experiment records
 
+- The [paired sampling records](../phase2/results/extensions/sampling/report.md) give the clean, induced-bias and corrected FD for each dose and the prediction shifts on fixed validation inputs.
 - The original VAE and DDPM checks, images and training runs are indexed in the [figure and data guide](../outputs/final/README.md).
 - The [independent implementation check](../outputs/blind-ddpm-2026-12-05/README.md) and [historical KL failure](../outputs/real-ddpm-pair-2026-12-05/README.md) include the blind diagnoses and source reviews.
 - The [two silent DDPM cases](../outputs/silent-ddpm-2026-12-11/README.md) include the matched training traces, frozen-checkpoint samples, per-seed scores and author patches. To verify the archived measurements and identities, run `python ../outputs/silent-ddpm-2026-12-11/verify_archive.py`.

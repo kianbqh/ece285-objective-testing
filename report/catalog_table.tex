@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Eight planted errors before and after training. A checkmark means detection on both networks at each of three seeds before training, a dash means a miss, and IE means insufficient evidence. The training columns summarize three seeds of the MLP VAE or MNIST U-Net. An alarm counts only if the same type of alarm was absent from the matched clean run's own loss.}
+\label{tab:coverage}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcccl>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \multicolumn{3}{c}{Step-zero checks} & \multicolumn{2}{c}{Paired training} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Planted change & Gradcheck & M & C1 & Loss alarm & Training outcome \\
+\midrule
+V1 \ $\beta(R+K)$ & -- & \cmark & \cmark & None & Rate and distortion matched $\beta=1$ \\
+V2 \ Omit $K$ & -- & \cmark & \cmark & None & Prior FD 817--895 (clean 259--284) \\
+V3 \ $R-\beta K$ & -- & \cmark & \cmark & Trend on 2/3 seeds & Test $K$ reached $5.5\!\times\!10^{26}$ \\
+V4 \ Detach $R$ & \cmark & \cmark & IE & None & Decoder untrained, test $R$ 546--548 \\
+\addlinespace[2pt]
+D1 \ Target $x_0$ & -- & \cmark & \cmark & None & Flat samples, FD 1214--1272 \\
+D2 \ Sum pixel losses & -- & \cmark & \cmark & Non-finite, SGD step 4 & Adam FD 21--26, SGD stopped \\
+D3 \ Target $\epsilon+0.1$ & -- & \cmark & -- & None & FD 722--837 (52--65 at $+0.01$) \\
+D4 \ Detach prediction & \cmark & \cmark & \cmark & No progress at step 2,000 & Weights unchanged, FD 677--799 \\
+\midrule
+Errors detected (of 8) & 2 & 8 & 6 & \multicolumn{2}{l}{S-finite detected 1 and C0 detected 4.} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -2,6 +2,8 @@
 
 \subsection{Probe construction and run settings}
 
+\textbf{Correct controls.} Both families included the canonical objective and an algebraically equivalent reduction. The VAE also used a distribution-based KL calculation and a frozen encoder. The DDPM also used declared timestep weights and microbatch accumulation equivalent to a full batch. The standalone encoder rule raised no false alarms on the three applicable VAE controls. It does not apply to a frozen encoder or to the four DDPM controls.
+
 \textbf{Decision rule.} With observed and expected sides $\Delta_{\mathrm{obs}},\Delta_{\mathrm{exp}}$, a relation passes if $\|\Delta_{\mathrm{obs}}-\Delta_{\mathrm{exp}}\|_2\le\tol=\mathrm{atol}+\mathrm{rtol}\max(\|\Delta_{\mathrm{obs}}\|_2,\|\Delta_{\mathrm{exp}}\|_2)$, with atol $10^{-7}$ and rtol $10^{-5}$ fixed before the pilot (float32: $10^{-5}/10^{-3}$, set before E1). A pass becomes \emph{insufficient evidence} when the rule lacks detection power at the probe (the response it tests is too small to tell from none at its tolerance): for the decoder rule, when both compared gradient norms are at most atol; for the other rules, when $\|\Delta_{\mathrm{exp}}\|_2\le\mathrm{atol}+\mathrm{rtol}\max(\|g_1\|_2,\|g_2\|_2)$, where $g_1,g_2$ are the two gradients compared. Failures are never downgraded; rules with no active parameters are \emph{not applicable}; exceptions are execution failures. An error counts as detected only if the check fails on every probe of it (six per variant in E1: two implementations at three seeds; ten per version in E2); a false alarm is any failing probe of a correct variant. In a test suite, a failure should be triaged by its diagnosis before it blocks (a pure loss scale changed little under Adam in our runs but diverged under SGD), and persistent \emph{insufficient evidence} or \emph{inconclusive} should escalate unless a known cause explains it. Figure~\ref{fig:pipeline} summarizes the pipeline.
 
 
@@ -108,7 +110,7 @@ V3 & \texttt{kl\_sign} & \cmark\ / \cmark & \cmark\ / \cmark & -- & KL weight $-
 V4 & \texttt{detach\_recon} & \cmark\ / IE & \cmark\ / IE & \cmark & $R$ weight 0 & none & decoder untrained, $R\approx546$ \\
 D1 & \texttt{target\_x0} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & 19/20 & target $x_0$ & none & flat samples, FD 1214--1272 \\
 D2 & \texttt{reduction\_sum} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & scale 3,072 & SGD only (step 4) & Adam: $\approx$ correct model \\
-D3 & \texttt{target\_bias} & \cmark\ / -- & \cmark\ / --$^\dagger$ & -- & constant $-0.1$ & none & FD 52--65 at $+0.01$ vs.\ 21--26 \\
+D3 & \texttt{target\_bias} & \cmark\ / -- & \cmark\ / --$^\dagger$ & -- & target $\epsilon+0.1$ & none & FD 52--65 at $+0.01$ vs.\ 21--26 \\
 D4 & \texttt{detach\_pred} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & no gradient & step 2,000 & no training, FD 677--799 \\
 \midrule
 \multicolumn{2}{@{}l}{correct variants (alarms)} & 0 / 0 & 0/30 / 0/20 & 0 of 160 & matches & DDPM trend (clean Adam) & reference \\

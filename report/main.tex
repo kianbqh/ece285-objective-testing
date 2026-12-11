@@ -48,7 +48,7 @@ University of California, San Diego\\
 \maketitle
 
 \begin{abstract}
-A loss can decrease while a generative model learns the wrong target. We tested whether that error could be found before training by fixing the model, data and noise and checking the loss and gradients against the declared objective. Across eight planted errors in $\beta$-VAEs and noise-prediction DDPMs, numerical gradient checks detected two, gradient relations detected six, and an independent implementation of the formula detected all eight. The reference also detected the eight changes in two external libraries. In paired MNIST runs, shifting the diffusion target by $0.01$ left validation noise MSE near $0.021$, yet the feature distance of generated digits rose from 21--26 to 52--65. Three loss evaluations estimated the shift. Subtracting it at each sampling step restored the distance to the clean range without retraining. Two historical versions produced identical training traces on a known mixture. Their samplers turned the same frozen MNIST denoiser's predictions into digits in one version and speckle in the other. A one-step test located the error in its reverse mean before we inspected the maintainer's patch. The training objective and the sampling update each need their own reference.
+A loss can decrease while a generative model learns the wrong target. We held inputs, parameters and noise fixed and compared the loss and gradients with the declared objective. On eight planted errors in $\beta$-VAEs and noise-prediction DDPMs, numerical gradient checks detected two, gradient relations six, and an independent formula all eight. The formula comparison also flagged all eight error types in two external libraries. On MNIST, shifting the diffusion target by $+0.01$ left validation noise MSE near $0.021$, yet the feature distance of generated digits rose from 21--26 to 52--65. Adding the same shift to a clean denoiser reproduced the degradation. Subtracting the shift estimated from three loss queries brought the biased model's distance back into the clean range. Two historical DDPM revisions had identical training trajectories on a known mixture. Before inspecting the patch, we found an incorrect reverse mean in one denoising step. Swapping means and variances showed that the mean accounted for most of the distribution error on this mixture.
 \end{abstract}
 
 \section{Introduction}
@@ -56,15 +56,16 @@ A VAE trained without its KL penalty can still reconstruct a digit. When we drew
 
 We study two objectives with explicit mathematical specifications, the $\beta$-VAE~\citep{kingma2014vae,higgins2017betavae} and noise-prediction DDPM~\citep{ho2020ddpm}. Public code illustrates why the specification matters. Averaging the Keras VAE example's KL term across two latent dimensions halves its weight relative to a sum, a convention its maintainer described as tunable~\citep{kerasio270}. In a diffusion library, maintainers addressed an indexing error in the schedule and a reversed bound in continuous-time SNR weighting~\citep{lucidrains18,lucidrains363}. A separate pull request reports a mismatch between assigned noise and the target in immiscible training~\citep{lucidrains375}. The question also arises for generated code. Even the best model evaluated by ResearchCodeBench implemented fewer than 40\% of the benchmarked research contributions correctly~\citep{hua2025researchcodebench}.
 
-Our questions are practical. Which checks distinguish a correct objective from an implementation that differentiates the wrong expression? Can the same checks run on another library? When an error escapes the training curve, how much does it matter to samples, and can we locate the operation responsible? We first compare checks on a fixed set of mutations, then train paired models. Finally we apply the diagnostic procedure to unmodified public code with the version identities hidden. This sequence lets us distinguish a known bias we can measure from an unknown fault we have to locate.
+We first ask which checks detect an incorrect objective before the first update, and what must change to run them on a different library. Paired training then connects each error to its effect on samples. For a known target shift, we test whether adding or removing the measured bias changes generation as predicted. Finally, we hide the identities of historical DDPM revisions and ask how far their behavior alone can localize a fault.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/vae-samples.png}
-\caption{An MLP $\beta$-VAE (5,000 steps, seed 17) trained with $R+0.7K$ (left) and without the KL term (right). Reconstructions of the same test digits look alike (test $R$ 107.3--108.4 vs.\ 107.8--109.2 over three seeds), but samples from the $\mathcal N(0,I)$ prior contain mostly texture in the model trained without KL. M and the encoder relation flag this loss at step 0; paired training-loss alarms did not distinguish these runs.}
+\caption{An MLP $\beta$-VAE trained for 5,000 steps with $R+0.7K$ (left) or without KL (right). At seed 17, both reconstruct test digits, but the second model produces texture from the standard normal prior. The formula and encoder checks flag the omission before training. Neither training loss triggered a trend, spike or non-finite alarm. Against a matched clean run, KL separated for 200 consecutive steps starting at steps 31, 28 and 31 for seeds 17, 29 and 43. Reconstruction never met that criterion.}
 \label{fig:running}
 \end{figure}
 
+\newpage
 \section{Related work}
 Incorrect losses appear in taxonomies of deep-learning faults~\citep{humbatova2020taxonomy}. \citet{hong2024silent} attributed 62 of 365 PyTorch forum cases to the use of a loss or activation function. Training monitors track symptoms such as stalled loss or vanishing gradients~\citep{zhang2021autotrainer,schoop2021umlaut}, and TrainCheck infers invariants about API calls and program state~\citep{jiang2025traincheck}. We ask a narrower question that often has a known answer: what loss and gradient should a specified pair of inputs produce?
 
@@ -73,7 +74,7 @@ An independently written formula provides a second implementation to compare aga
 \section{Method}
 %=====================================================================
 
-\subsection{Declared objectives, implementations and probes}
+\subsection{Declared objectives, implementations and probes}\label{sec:probes}
 \textbf{$\beta$-VAE.} For MNIST~\citep{lecun1998mnist} images $x_i\in[0,1]^{784}$, encoder outputs $(\mu_i,v_i)$ with $v=\log\sigma^2$, fixed noise $\xi_i$ and decoder logits $\eta_i=g_\theta(\mu_i+e^{v_i/2}\odot\xi_i)$,
 \begin{equation}
 L(\phi,\theta;\beta)=\frac1B\sum_{i=1}^B\Big[\underbrace{\textstyle\sum_{p}\mathrm{BCE}(\eta_{ip},x_{ip})}_{R_i}+\beta\,\underbrace{\tfrac12\textstyle\sum_{j=1}^{8}\big(\mu_{ij}^2+e^{v_{ij}}-1-v_{ij}\big)}_{K_i}\Big],\qquad \beta=0.7 .
@@ -85,7 +86,7 @@ L(\phi,\theta;\beta)=\frac1B\sum_{i=1}^B\Big[\underbrace{\textstyle\sum_{p}\math
 \label{eq:ddpm}
 \end{equation}
 with $w_t=1$, or declared weights $w_t=0.5+t/999$ for one correct variant.
-\textbf{Implementations and catalog.} Each family has two networks sharing the loss code: MLP and convolutional VAEs (102,816 and 107,201 parameters, latent dimension 8) and a small U-Net and a dilated residual DDPM (11,707 and 10,503). The catalog has four incorrect and four correct variants per family, each a single named change to one term of the loss (Table~\ref{tab:coverage}). We chose the errors ourselves; all fall in the loss-related fault categories of \citet{humbatova2020taxonomy}, and the catalog is not a sample of real bugs, so counts on it do not estimate detection rates on real code. Every check runs at fixed \emph{probes}: float64, batch $B=4$, eval mode, CIFAR-10~\citep{krizhevsky2009cifar} or MNIST images, and all noise and timesteps supplied by the caller.
+\textbf{Implementations and catalog.} Each family has two networks sharing the loss code: MLP and convolutional VAEs (102,816 and 107,201 parameters, latent dimension 8) and a small U-Net and a dilated residual DDPM (11,707 and 10,503). The catalog has four incorrect and four correct variants per family, each a single named change to one term of the loss (Table~\ref{tab:coverage}). We chose the errors ourselves; all fall in the loss-related fault categories of \citet{humbatova2020taxonomy}, and the catalog is not a sample of real bugs, so counts on it do not estimate detection rates on real code. The primary catalog checks use fixed \emph{probes}: float64, batch $B=4$, eval mode, CIFAR-10~\citep{krizhevsky2009cifar} or MNIST images, and all noise and timesteps supplied by the caller.
 
 \subsection{Checks and decision rule}
 \textbf{S.} \emph{S-finite} passes if the loss and gradients are finite and the gradient norm exceeds $10^{-12}$. \emph{S-grad} runs \texttt{torch.autograd.gradcheck} along eight dense $\pm1$ directions (step $10^{-6}$, atol $10^{-4}$, rtol $10^{-3}$).
@@ -102,55 +103,32 @@ For the DDPM, $\delta=0.03\,\mathrm{clip}(z,-2,2)\odot\mathbf 1[|x_0|<0.9]$, wit
 \end{equation}
 The pilot suite C0 has the decoder and fixed-$x_t$ rules. C1 adds the encoder rule and power checks. C1 fails if any applicable rule fails, passes if all pass, and otherwise reports \emph{pass with gaps}.
 
-\textbf{Interpreting a probe.} We compare the observed and expected gradient changes using an absolute tolerance plus a relative tolerance times the larger norm. The float64 tolerances are $10^{-7}$ and $10^{-5}$. We use $10^{-5}$ and $10^{-3}$ for float32. If the change expected under the hypothesis is too small to distinguish from zero, a passing relation carries insufficient evidence. For the DDPM we first check that the inputs really do agree. If that precondition fails, the gradient comparison has no verdict. An error counts as detected only if the check flags it on every designated probe. One failing probe of a correct variant counts as a false alarm. Appendix~\ref{app:protocol} gives the decision rule, including exceptions and probe-specific thresholds.
+\textbf{Interpreting a probe.} We compare the observed and expected gradient changes using an absolute tolerance plus a relative tolerance times the larger norm. The two tolerances are $10^{-7}$ and $10^{-5}$ in float64, and $10^{-5}$ and $10^{-3}$ in float32. The decoder rule expects zero change. Equal, nonzero gradients can therefore be informative. A pass carries insufficient evidence if both decoder gradient norms are at or below the absolute tolerance. For the encoder and DDPM rules, a pass carries insufficient evidence if the expected change is too small relative to the gradients being compared. The DDPM rule abstains when its inputs fail the fixed-input check. We count a detection only if every designated probe flags the error, and a false alarm if any probe flags a correct variant (Appendix~\ref{app:protocol}).
 
 \subsection{What a passing relation tells us}\label{sec:theory}
 For the VAE, changing $\beta$ isolates the KL contribution to the reported gradient. Omitting KL changes the encoder's response. Detaching reconstruction removes a $\beta$-independent term, so its loss of gradient cancels in the subtraction. A decoder with no reconstruction gradient provides too little signal to certify a pass. More generally, the two rules determine the $\beta$-dependent part of the gradient and leave a $\beta$-independent error unconstrained (Proposition~\ref{prop:vae}).
 
 For the DDPM, $T_\delta$ keeps the noisy input and timestep fixed. The network therefore returns the same prediction and Jacobian. The change in gradient measures how the target responds to the known displacement $\delta$. An additive target bias that depends only on the fixed input and timestep has the same value before and after this intervention. Its contribution cancels exactly, even when the bias changes the generated distribution. Proposition~\ref{prop:ddpm} gives the conditions on the weights and Jacobian. Appendix~\ref{app:proofs} derives both identities, their blind spots, and the effect of rounding.
 
-\begin{table}[t]
-\centering
-\caption{Catalog, predicted outcomes (Propositions~\ref{prop:vae}--\ref{prop:ddpm}, Lemma~\ref{lem:sm-app}) and observed E1 outcomes. \cmark\ = detected on every probe, -- = missed, IE = insufficient evidence (C1: pass with gaps), n/a = not applicable. All 96 E1 cells (16 variants $\times$ 2 implementations $\times$ 3 seeds) matched the prediction. Correct variants: VAE \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{distribution\_kl}, \texttt{frozen\_encoder}; DDPM \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{weighted\_mse}, \texttt{microbatch\_equivalent}.}
-\label{tab:coverage}
-\footnotesize\setlength{\tabcolsep}{3.5pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lllcccccc@{}}
-\toprule
-ID & Incorrect variant & Change to the loss & S-finite & S-grad & M & C0 & Enc. & C1 \\
-\midrule
-V1 & \texttt{beta\_all} & $\beta(R+K)$ & -- & -- & \cmark & \cmark & \cmark & \cmark \\
-V2 & \texttt{kl\_omitted} & $R$ & -- & -- & \cmark & -- & \cmark & \cmark \\
-V3 & \texttt{kl\_sign} & $R-\beta K$ & -- & -- & \cmark & -- & \cmark & \cmark \\
-V4 & \texttt{detach\_recon} & $\mathrm{sg}(R)+\beta K$ & -- & \cmark & \cmark & -- & -- & IE \\
-D1 & \texttt{target\_x0} & target $x_0$ & -- & -- & \cmark & \cmark & n/a & \cmark \\
-D2 & \texttt{reduction\_sum} & sum over pixels & -- & -- & \cmark & \cmark & n/a & \cmark \\
-D3 & \texttt{target\_bias} & target $\epsilon+0.1$ & -- & -- & \cmark & -- & n/a & -- \\
-D4 & \texttt{detach\_pred} & $\mathrm{sg}(\epsilon_\theta)$ & \cmark & \cmark & \cmark & \cmark & n/a & \cmark \\
-\midrule
-\multicolumn{3}{@{}l}{Errors detected (of 8) / false alarms on 8 correct variants} & 1 / 0 & 2 / 0 & 8 / 0 & 4 / 0 & 3 / 0 & 6 / 0 \\
-\multicolumn{3}{@{}l}{Needs from the code} & grads & grads & spec, outputs & noise, $t$ control & $(\mu,v)$ & C0+Enc. \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
 \section{Experiments}
 \subsection{Models, data and comparisons}\label{sec:setup}
-The fixed-input studies use two local networks per model family and two external libraries. Within each family the local networks share loss code, so the eight catalog entries count eight error types. In the MNIST training studies, each pair shares initial parameters, minibatch order and noise. We use 55,000 images for training, 5,000 for validation and the 10,000 official test images for evaluation. The VAE runs use Adam~\citep{kingma2015adam} for 5,000 steps. The main DDPM runs use 10,000 updates and a 100-step DDIM sampler~\citep{song2021ddim} on the exponential moving average of the weights.
+The small networks in Section~\ref{sec:probes} serve as fixed-input probes. For paired MNIST training we matched initialization, minibatch order and noise within each seed and used 55,000 training, 5,000 validation and 10,000 test images. The VAEs took 5,000 Adam updates~\citep{kingma2015adam}. The main DDPM generation study trained a separate 0.94M-parameter U-Net for 10,000 updates and used its exponential moving average for 100-step DDIM sampling~\citep{song2021ddim}.
 
 We measure sample quality by the Fr\'echet distance (FD)~\citep{heusel2017gans} between 128-dimensional features of frozen MNIST classifiers. The VAE and DDPM evaluations use the same classifier architecture with separate checkpoints. Each paired comparison uses one fixed checkpoint. Smaller distances indicate better agreement with the test distribution in this feature space. The controlled experiments use 10,000 generated digits per run and report the range across training seeds 17, 29 and 43. The historical experiments have their own paired budgets and reference distributions.
 
 \subsection{Coverage and precision}\label{sec:rq1}\label{sec:ablation}
-The independent reference flagged each of the eight planted errors across two local implementations and three seeds. Gradcheck detected the two detached-gradient variants. All six other programs differentiated their own loss consistently. Adding the VAE encoder relation raised the relation suite's coverage from four to six errors. The two unresolved cases differed: a detached reconstruction yielded insufficient evidence, while a constant shift in the diffusion target satisfied the fixed-input relation (Table~\ref{tab:coverage}).
+The outcomes on all 96 initial probes (16 variants, two networks per family, three seeds) matched our predictions. The independent reference flagged every planted error on these probes. Gradcheck detected the two detached-gradient variants. All six other programs differentiated their own loss consistently. Adding the VAE encoder relation raised the relation suite's coverage from four to six errors. The two unresolved cases differed: a detached reconstruction yielded insufficient evidence, while a constant shift in the diffusion target satisfied the fixed-input relation (Table~\ref{tab:coverage}).
+
+\input{catalog_table}
 
 To test how much the choice of probe mattered, we varied initialization, checkpoints, batch size, noise level, intervention strength and precision in a 31,360-probe sweep. In E1 and the random-initialization axis of the sweep, no correct variant was flagged in 3,248 probes. A deliberately uninformative VAE state illustrates the limit of that result. When the posterior equals the prior, both the KL value and its gradient vanish. Even the independent reference then passed a missing KL term and a reversed KL sign. On these small networks, one reference evaluation on CPU took 0.4--1.2 times the wall time of one Adam step. That comparison used batch size 4 for the probe and 64 for training. Detailed detection floors, precision settings and costs appear in Appendix~\ref{app:protocol}.
 
 Coverage counts hide a distinction between finding many kinds of error and finding a small instance of one. We swept the size of each mutation and recorded the smallest tested size detected on all ten probes and at every larger tested size. For the VAE loss $[1+\eta(\beta-1)]R+\beta K$, the decoder gradient should be independent of $\beta$. In float64 the relation detected leakage onto reconstruction at $\eta=10^{-8}$, whereas the reference comparison first detected it consistently at $10^{-4}$. For a constant DDPM target shift, the reference detected $10^{-5}$ in float64 and $10^{-3}$ in float32. The fixed-input relation missed every tested shift, including $0.1$. Tightening a tolerance can reveal a small residual; it cannot reveal one that is zero by construction.
 
 \subsection{Transfer to Pythae and lucidrains}\label{sec:e2}
-We connected the unchanged checks to pinned versions of Pythae~\citep{chadebec2022pythae} and a public DDPM implementation~\citep{lucidrains2026ddpm}. The reference flagged all 80 probes of the eight planted errors and passed all 30 clean probes. The Pythae relation tests reproduced the local pattern. In the DDPM library, schedule coefficients were stored in float32 even with a float64 network. Reconstructing the noisy inputs independently gave differences of $3.63$--$5.13\times10^{-8}$, above the primary input tolerance of $10^{-8}$. The rule therefore abstained. At the prespecified secondary tolerance of $10^{-5}$, the DDPM verdicts again matched the local pattern. This distinction matters whenever failure to reproduce an input could be mistaken for evidence of an incorrect loss.
+We reused the comparison code and gradient relations in pinned versions of Pythae~\citep{chadebec2022pythae} and lucidrains' DDPM~\citep{lucidrains2026ddpm}. Pythae's adapter supplied a reference for its reconstruction convention, half the per-image sum of squared errors. We tested the four VAE mutations under that convention and used BCE as an additional clean control. Across the libraries, M passed all 30 clean probes and flagged all 80 mutant probes. Of those 80, 70 produced differentiable losses and ten detached DDPM predictions yielded losses without a gradient. Pythae's relation verdicts reproduced the local pattern. In lucidrains, float32 schedule buffers gave input discrepancies of $3.63$--$5.13\times10^{-8}$ with a float64 network. The DDPM rule abstained at its primary $10^{-8}$ tolerance. Its verdicts matched the local pattern at the prespecified secondary tolerance of $10^{-5}$.
 
-The adapters comprised 64 and 36 lines, respectively. AI-assisted implementation and shared setup prevent us from estimating the human time saved by either check. In a clean checkout on the same machine, five archived probes reproduced all their verdicts.
+The adapters were 64 and 36 lines, respectively. AI assistance and shared setup preclude an estimate of human porting time. Five archived probes reproduced their verdicts in a clean checkout on the same machine.
 
 \subsection{What changed after training}\label{sec:rq3}
 Removing the MLP VAE's KL penalty left its test reconstruction loss close to the clean range (Figure~\ref{fig:running}), yet its prior-sample FD rose from 258.6--283.6 to 817.0--894.9. We kept each decoder fixed and fitted a ten-component Gaussian mixture to the posterior means of 10,000 training images. Drawing from that mixture reduced FD to 145.8--152.2. The clean model scored 137.8--143.1 with the same sampler. The decoder could still use the learned codes, but a standard normal prior rarely supplied suitable ones~\citep{ghosh2020rae}.
@@ -186,7 +164,7 @@ For diffusion, adding $0.01$ to each target noise value changed held-out noise M
 \end{figure}
 
 \subsection{Measuring and intervening on a uniform bias}\label{sec:rq4}
-We first fitted the observed gradient to the terms that appear in the declared objective. The fitted coefficients identified each of the 320 catalog probes, including a missing KL term and a pixel reduction with the wrong scale. The basis spans the catalog by design. A more specific test asks how far a squared-error target has shifted along the all-ones direction. At fixed noise $\epsilon$, we substitute predictions $\epsilon-h$, $\epsilon$ and $\epsilon+h$, with $h=0.05$. The three resulting losses locate the minimum of this one-dimensional quadratic:
+We fitted the observed gradients to a basis chosen to span the catalog. The fit classified all 160 correct controls and assigned all 160 mutant probes to their planted error type. To estimate a uniform shift without supplying its size, we fixed the true noise $\epsilon$ and substituted three predictions, $\epsilon-h$, $\epsilon$ and $\epsilon+h$, with $h=0.05$. Their scalar losses locate the minimum along the all-ones direction:
 
 \begin{equation}
 \hat b=\frac{h\,(\ell_--\ell_+)}{2\,(\ell_++\ell_--2\ell_0)} .
@@ -195,25 +173,26 @@ We first fitted the observed gradient to the terms that appear in the declared o
 
 At six seeds the estimates recovered both archived training shifts, $+0.010$ and $+0.030$. These doses were known when the assay was designed. A flat loss gave zero curvature and no estimate. Alternating positive and negative column offsets gave a zero projection even though the full reference flagged the error.
 
-We then subtracted the measured shift from the biased model's prediction at each DDIM step, holding its weights and initial noise fixed (Figure~\ref{fig:recovery}). At $+0.03$, FD fell from 189.05--224.97 to 20.78--24.93, within the observed clean range. Shifting only the final images to match the clean model's mean brightness made FD worse on every seed (274.27--345.91). At $+0.01$, stepwise correction reached 20.73--25.34. Because we did not estimate sampling uncertainty in FD, returning to this range does not establish that the models generate identical distributions.
+Did the denoiser learn the shift in its objective? On 1,000 fixed validation images, the mean difference in predicted noise between the $+0.01$ model and its clean pair ranged from 0.0099 to 0.0102 over three seeds and timesteps 50, 500 and 950. We then intervened in both directions at every DDIM step with the weights frozen (Figure~\ref{fig:recovery}). Adding $+0.01$ to the clean denoiser raised FD from 20.65--26.07 to 51.73--67.33. Subtracting the measured shift from the biased denoiser lowered FD from 51.92--64.22 to 20.73--25.34. Matching the final images' mean brightness closed only 3.3--4.8\% of the paired FD gap. At $+0.03$, stepwise correction lowered FD from 189.05--224.97 to 20.78--24.93. Brightness matching worsened it on all three seeds. Stepwise subtraction returned FD to the observed clean range at both doses. We did not estimate sampling uncertainty or establish equality of the distributions.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/offset-recovery.png}
-\caption{Subtracting a measured bias from a biased DDPM at sampling time. Within each seed, conditions share initial noise, 10,000 samples and 100 DDIM steps. ``Subtract estimate'' removes $\hat b$ from the predicted noise at every step; ``match brightness'' shifts the final images to the clean model's mean.}
+\caption{Interventions on frozen DDPM checkpoints. We reran the controls from Figure~\ref{fig:bias} in a separate sampling evaluation. Clean FD here is 20.65--26.07. Each seed shares starting noise across conditions (10,000 images, 100 DDIM steps). \emph{Clean + offset} adds the training dose to clean noise predictions, \emph{Subtract estimate} removes $\hat b$ from biased predictions, and \emph{Match brightness} shifts only the final images.}
 \label{fig:recovery}
 \end{figure}
 
 \input{historical}
 
+\newpage
 \section{Discussion and limitations}
-The independent formula covered the most error types at step zero. It needs a trustworthy specification, controlled randomness and access to the predicted quantities. A relation can be more sensitive when the correct response is exactly zero, as in the VAE decoder test. Both approaches read the network's outputs at fixed inputs. The timestep distribution, reparameterization, mixed-precision training and reverse sampler each require additional checks.
+The independent formula covered the most error types at step zero in our catalog. It needs a trustworthy specification, controlled randomness and access to the predicted quantities. A relation can be more sensitive when the correct response is exactly zero, as in the VAE decoder test. Both approaches read the network's outputs at fixed inputs. The timestep distribution, reparameterization, mixed-precision training and reverse sampler each require additional checks.
 
-The MNIST sampler case also exposed a limitation of the evaluation itself. The repaired sampler produced recognizable strokes, and its average classifier confidence was 0.887, compared with 0.525 for the parent. Yet distance to the nearest real image in classifier feature space favored the parent on two of three seeds. With only 24 images per sampler, these measurements do not establish a reliable ranking of MNIST generators. Our quantitative claim about the reverse update rests on the known mixture, where we could evaluate distance to the target distribution and exchange the mean and variance under identical noise. The digit grids show what that failure looked like on a trained image model.
+On the frozen MNIST denoiser, the repaired sampler produced recognizable strokes and had higher mean classifier confidence (0.8865 vs.\ 0.5247). Yet the distance to the nearest real image in feature space favored the parent on two of three seeds. Twenty-four images per sampler give limited evidence about MNIST quality. The quantitative attribution to the reverse mean rests on the known mixture, where the target distribution and the mean--variance exchange were both available.
 
-The historical comparisons sharpen this distinction. Equal prediction residuals at different noise levels exposed the training-weight fault before sample quality was scored. For the reverse-update error, the two versions had identical training trajectories. Fixing the predictor and changing one part of the sampler isolated the error. These were selected version pairs and small-scale tests, so their outcomes do not estimate a detection rate across repositories.
+In a one-revision code-repair pilot, strict grading gave 0/12 generated and 0/6 controlled repairs under each feedback condition. A retrospective rule extracting the unique complete function accepted one velocity-target sign repair with detailed feedback (1/6, compared with 0/6 in each other condition). Only one generated program ran far enough to receive a numerical discrepancy. The pilot leaves the value of richer feedback unresolved (Appendix~\ref{app:repair}).
 
-Diagnosis also precedes a separate engineering question: can a code model act on the evidence? Under each feedback condition, a single revision passed the hidden checks for 0/12 naturally generated programs and 0/6 runnable controlled programs (Appendix~\ref{app:repair}). Only one of the twelve generated programs initially ran far enough to receive a numerical discrepancy. All six controlled programs did, and even there, supplying the failing term did not yield a passing revision. We can use the probes to check a proposed fix. This experiment provides no evidence that richer feedback alone makes a model produce one.
+The two historical faults called for different controls. A fixed prediction error exposed the wrong timestep weights before we scored samples. Identical training trajectories led us to hold the predictor fixed and exchange sampler components in the other case. These selected revisions do not estimate detection rates across repositories.
 
 \textbf{Use of AI tools.} AI assistants helped construct adapters and fixtures, prepare and execute blinded comparisons in separated roles, and edit the manuscript. The authors are responsible for the reported claims. Protocols, code, source identities and paired measurements are available in the accompanying repository.
 
