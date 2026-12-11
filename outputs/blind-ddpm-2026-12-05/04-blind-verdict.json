@@ -1,0 +1,23 @@
+{
+  "sealed_utc": "2026-12-05T12:14:01.9219517Z",
+  "upstream_commit": "1bc7bbbdc414d83d4abf2ad8cc1446dc36c4e4d5",
+  "before_source_review": true,
+  "files": {
+    "01-protocol.md": "fa2cd7639250cbdb81577269d5d84f516c0150bfdc06ceb075fc21606e85e702",
+    "01-protocol-lock.json": "cbe2bfbc1a038729dcf996cd59e25112f118a2d42b810c9a2e14b747b856d79c",
+    "acquisition.json": "2ba736888a070eef8ce65b8f8f2c1ffe17dbb25ce3ddd023fd744488234bf480",
+    "blind_ref.py": "ded783fb0b63d7dab925a6d3a6a666adc33e569cae78af59cac2a069fbf7be60",
+    "run_blind.py": "13288d5bf326f3e5d6cf4b377e78eefb5352dc99dd13e6e75252c3d56d396d72",
+    "02-discovery.json": "17ddd1ada330d42ef00a2f36821d34dc16848c38052e65e1ead6d5df4eda8d4a",
+    "02-discovery-lock.json": "1c3f7c8c2f3e013fed623f90423d1520715185abdb5e57a95ad64f7259590ec0",
+    "03-holdout.json": "95df956a08b070c0e3cbb2ba8dbee1883aebe852610a86cd16cbbaaaacd3a6b4",
+    "precision_probe.py": "787614168777520457be586bf2d1535cbe66cfad4dccbcae02357e6f1b59b1cb",
+    "precision.json": "ba48dddc6c810a143344dcc4b54ff812d6f2d4a6867a55fc0867de0855e21d69",
+    "native_unet_probe.py": "55a3b63d53c3d4a9362ef22c9fc4fbfb5acf9af0fdb316a8819cbb2d03d230d4",
+    "native_unet.json": "d493846a18e748547dcb91e689b01ce94cb2a1ec914797b18b0ac4f1f279ac72"
+  },
+  "verdict": "No defect detected in configured epsilon MSE, parameter gradient, supplied times/noise, or the tested one-step reverse formulas under the preregistered tolerances. No offset compensation or code fix indicated.",
+  "precision_prediction": "All 200 isolated forward schedule coefficients from the float64 interface exactly equal the independently calculated coefficient rounded to float32 and widened back. Expect float32 coefficient materialization or an equivalent precision boundary before application. Its code location and applicability outside q_sample are still unknown. Do not infer every small residual is explained.",
+  "native_unet": "Same-batch one-step probe and all parameter gradients are consistent with independent reference at native fp32 tolerance. No generator quality inference.",
+  "limitations": "One original upstream version, one configuration, five seeded synthetic batches, known-noise oracle for reverse steps, adjunct random U-Net on one batch. Does not establish all code paths correct or ability to find naturally occurring faults."
+}

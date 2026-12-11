@@ -1,0 +1,3018 @@
+{
+  "label": "A",
+  "stage": "holdout",
+  "started_utc": "2026-12-05T12:23:38.447164+00:00",
+  "script_sha256": "8559e9c17eb3271ce1f31b5a46a572ef7d57ab990323489df46f30596ee82dc3",
+  "cases": [
+    {
+      "seed": 487,
+      "kind": "eps",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 5.204170427930421e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000002,
+            0.010000000000000005,
+            0.010000000000000002
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.08733085823619244,
+            0.08991059280982074,
+            0.11873033078757318
+          ],
+          "expected": [
+            0.08733085823619244,
+            0.08991059280982074,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.6653345369377348e-16,
+          "reference_max": 3.5217652320861816
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": -4.3368086899420154e-18,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000000000001,
+          "loss_zero": 0.0,
+          "loss_plus": 0.002500000000000002,
+          "curvature": 0.005000000000000003,
+          "curvature_floor": 1.7763568394002517e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 1.1061006721657662e-08,
+          "reference_max": 0.3144282053641045,
+          "actual": [
+            -0.3144282164251112,
+            -0.2438283523151676
+          ],
+          "expected": [
+            -0.3144282053641045,
+            -0.24382835257264043
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 8.80916128931375e-09,
+          "reference_max": 1.1021903895674756,
+          "actual": [
+            1.0311010604273017,
+            1.102190390624342,
+            0.693256692924725
+          ],
+          "expected": [
+            1.0311010610683102,
+            1.1021903895674756,
+            0.6932567017338863
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.1035764169164963e-07,
+          "reference_max": 1.3147469102463676,
+          "actual": [
+            1.3147470206040093,
+            1.1951673753689205,
+            0.9299188972877329
+          ],
+          "expected": [
+            1.3147469102463676,
+            1.1951673671616405,
+            0.9299189501949539
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 4.003667909355246e-09,
+          "reference_max": 0.0225910277082125
+        }
+      ],
+      "implied_minus_declared_mean": -2.4241648574547688e-18
+    },
+    {
+      "seed": 487,
+      "kind": "eps",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 5.204170427930421e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000002,
+            0.010000000000000005,
+            0.010000000000000002
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.08733085823619244,
+            0.08991059280982074,
+            0.11873033078757318
+          ],
+          "expected": [
+            0.08733085823619244,
+            0.08991059280982074,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.6653345369377348e-16,
+          "reference_max": 3.5217652320861816
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": -4.3368086899420154e-18,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000000000001,
+          "loss_zero": 0.0,
+          "loss_plus": 0.002500000000000002,
+          "curvature": 0.005000000000000003,
+          "curvature_floor": 1.7763568394002517e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 1.1061006721657662e-08,
+          "reference_max": 0.3144282053641045,
+          "actual": [
+            -0.3144282164251112,
+            -0.2438283523151676
+          ],
+          "expected": [
+            -0.3144282053641045,
+            -0.24382835257264043
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 8.80916128931375e-09,
+          "reference_max": 1.1021903895674756,
+          "actual": [
+            1.0311010604273017,
+            1.102190390624342,
+            0.693256692924725
+          ],
+          "expected": [
+            1.0311010610683102,
+            1.1021903895674756,
+            0.6932567017338863
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.1035764169164963e-07,
+          "reference_max": 1.3147469102463676,
+          "actual": [
+            1.3147470206040093,
+            1.1951673753689205,
+            0.9299188972877329
+          ],
+          "expected": [
+            1.3147469102463676,
+            1.1951673671616405,
+            0.9299189501949539
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 4.003667909355246e-09,
+          "reference_max": 0.0225910277082125
+        }
+      ],
+      "implied_minus_declared_mean": -2.4241648574547688e-18
+    },
+    {
+      "seed": 487,
+      "kind": "x_0",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.01,
+            0.01,
+            0.009999999999999998
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.0873308582361924,
+            0.08991059280982071,
+            0.11873033078757318
+          ],
+          "expected": [
+            0.0873308582361924,
+            0.08991059280982071,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 0.9980843383102024
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 0.0,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000000000022,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000022,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356839400252e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 6.730287660516865e-09,
+          "reference_max": 0.4860181573522561,
+          "actual": [
+            -0.48601815062196846,
+            -0.4188025087522389
+          ],
+          "expected": [
+            -0.4860181573522561,
+            -0.41880250900971183
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 2.823255851325257e-09,
+          "reference_max": 0.42122447903458704,
+          "actual": [
+            0.2848291364650511,
+            0.3108162565924611,
+            0.4212244818578429
+          ],
+          "expected": [
+            0.2848291341216859,
+            0.31081625873959173,
+            0.42122447903458704
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.5378498592880836,
+          "actual": [
+            0.5000154979313856,
+            0.47059807293736716,
+            0.5378498592880836
+          ],
+          "expected": [
+            0.5000154979313856,
+            0.47059807293736716,
+            0.5378498592880836
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.010010527316641442
+        }
+      ],
+      "implied_minus_declared_mean": -3.922587859941146e-18
+    },
+    {
+      "seed": 487,
+      "kind": "x_0",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.01,
+            0.01,
+            0.009999999999999998
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.0873308582361924,
+            0.08991059280982071,
+            0.11873033078757318
+          ],
+          "expected": [
+            0.0873308582361924,
+            0.08991059280982071,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 0.9980843383102024
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 0.0,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000000000022,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000022,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356839400252e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 6.730287660516865e-09,
+          "reference_max": 0.4860181573522561,
+          "actual": [
+            -0.48601815062196846,
+            -0.4188025087522389
+          ],
+          "expected": [
+            -0.4860181573522561,
+            -0.41880250900971183
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 2.823255851325257e-09,
+          "reference_max": 0.42122447903458704,
+          "actual": [
+            0.2848291364650511,
+            0.3108162565924611,
+            0.4212244818578429
+          ],
+          "expected": [
+            0.2848291341216859,
+            0.31081625873959173,
+            0.42122447903458704
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.5378498592880836,
+          "actual": [
+            0.5000154979313856,
+            0.47059807293736716,
+            0.5378498592880836
+          ],
+          "expected": [
+            0.5000154979313856,
+            0.47059807293736716,
+            0.5378498592880836
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.010010527316641442
+        }
+      ],
+      "implied_minus_declared_mean": -3.922587859941146e-18
+    },
+    {
+      "seed": 487,
+      "kind": "mean",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.2318074378765212e-15,
+          "reference_max": 0.0,
+          "actual": [
+            3.227587825232692e-31,
+            1.671787688741995e-16,
+            1.2318074378765212e-15
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 3.864042801005052e-10,
+          "reference_max": 0.01,
+          "actual": [
+            0.009999999999999997,
+            0.009999999834133326,
+            0.00999999961359572
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.4407277038053223e-09,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.08733085823619241,
+            0.08991059265258064,
+            0.11873033222830089
+          ],
+          "expected": [
+            0.0873308582361924,
+            0.08991059280982072,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 2.532000133864676e-09,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.012800052713203e-07,
+          "reference_max": 1.8590547491947162
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 9.204539322578412e-10,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000920458614,
+          "loss_zero": 4.663287355835736e-16,
+          "loss_plus": 0.002499999907955075,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.7763569048027687e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 2.8031043486365093e-08,
+          "reference_max": 0.7669866222137549,
+          "actual": [
+            -0.7669866502447984,
+            -0.41244659831004604
+          ],
+          "expected": [
+            -0.7669866222137549,
+            -0.412446596726611
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 3.348149579807114e-08,
+          "reference_max": 0.42075534284546784,
+          "actual": [
+            0.2830732174660153,
+            0.28449317636852006,
+            0.42075537632696364
+          ],
+          "expected": [
+            0.2830732151004511,
+            0.2844931653587831,
+            0.42075534284546784
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 2.1824387630431374e-08,
+          "reference_max": 0.8497140736662246,
+          "actual": [
+            0.5000154979313856,
+            0.4939291695194527,
+            0.8497140954906123
+          ],
+          "expected": [
+            0.5000154979313849,
+            0.4939291628164443,
+            0.8497140736662246
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.946154418175361e-10,
+          "reference_max": 0.01620550472199889
+        }
+      ],
+      "implied_minus_declared_mean": 9.204539319159014e-10
+    },
+    {
+      "seed": 487,
+      "kind": "mean",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 7.73615305149633e-08,
+          "reference_max": 1.8958524215052333
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            12.0,
+            60.0
+          ],
+          "expected": [
+            0.0,
+            12.0,
+            60.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.2318074378765212e-15,
+          "reference_max": 0.0,
+          "actual": [
+            3.227587825232692e-31,
+            1.671787688741995e-16,
+            1.2318074378765212e-15
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 3.864042801005052e-10,
+          "reference_max": 0.01,
+          "actual": [
+            0.009999999999999997,
+            0.009999999834133326,
+            0.00999999961359572
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 1.4407277038053223e-09,
+          "reference_max": 0.11873033078757318,
+          "actual": [
+            0.08733085823619241,
+            0.08991059265258064,
+            0.11873033222830089
+          ],
+          "expected": [
+            0.0873308582361924,
+            0.08991059280982072,
+            0.11873033078757318
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 2.532000133864676e-09,
+          "reference_max": 0.021576454758644108
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.012800052713203e-07,
+          "reference_max": 1.8590547491947162
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 9.204539322578412e-10,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000920458614,
+          "loss_zero": 4.663287355835736e-16,
+          "loss_plus": 0.002499999907955075,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.7763569048027687e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 2.8031043486365093e-08,
+          "reference_max": 0.7669866222137549,
+          "actual": [
+            -0.7669866502447984,
+            -0.41244659831004604
+          ],
+          "expected": [
+            -0.7669866222137549,
+            -0.412446596726611
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 3.348149579807114e-08,
+          "reference_max": 0.42075534284546784,
+          "actual": [
+            0.2830732174660153,
+            0.28449317636852006,
+            0.42075537632696364
+          ],
+          "expected": [
+            0.2830732151004511,
+            0.2844931653587831,
+            0.42075534284546784
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            3
+          ],
+          "expected_shape": [
+            3
+          ],
+          "ok": true,
+          "max_abs": 2.1824387630431374e-08,
+          "reference_max": 0.8497140736662246,
+          "actual": [
+            0.5000154979313856,
+            0.4939291695194527,
+            0.8497140954906123
+          ],
+          "expected": [
+            0.5000154979313849,
+            0.4939291628164443,
+            0.8497140736662246
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "expected_shape": [
+            3,
+            1,
+            13,
+            8
+          ],
+          "ok": true,
+          "max_abs": 1.946154418175361e-10,
+          "reference_max": 0.01620550472199889
+        }
+      ],
+      "implied_minus_declared_mean": 9.204539319159014e-10
+    },
+    {
+      "seed": 619,
+      "kind": "eps",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 5.204170427930421e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000005,
+            0.010000000000000002,
+            0.010000000000000005,
+            0.010000000000000002
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.10698691337825296,
+          "actual": [
+            0.10698691337825296,
+            0.07707751805511853,
+            0.09365065840748016,
+            0.08826205776824356
+          ],
+          "expected": [
+            0.10698691337825296,
+            0.07707751805511853,
+            0.09365065840748016,
+            0.08826205776824356
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 3.139962911605835
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": -2.1684043449710077e-18,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000000000001,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000014,
+          "curvature": 0.005000000000000003,
+          "curvature_floor": 1.7763568394002514e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 5.979840289604965e-09,
+          "reference_max": 0.6834739127487859,
+          "actual": [
+            -0.6834739187286262,
+            -0.43964619346219996
+          ],
+          "expected": [
+            -0.6834739127487859,
+            -0.4396461935483082
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 1.0624570889739005e-08,
+          "reference_max": 1.0085680162459962,
+          "actual": [
+            1.0085680168469124,
+            0.9679591117491051,
+            0.7996233186267736,
+            0.8176937855382675
+          ],
+          "expected": [
+            1.0085680162459962,
+            0.9679591117189511,
+            0.7996233292513445,
+            0.8176937808142254
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 6.604184599190432e-08,
+          "reference_max": 1.2233186835321412,
+          "actual": [
+            1.0948754257992224,
+            1.151902987272229,
+            1.0399227035510674,
+            1.2233187213864165
+          ],
+          "expected": [
+            1.094875366713563,
+            1.151902921230383,
+            1.0399227674902505,
+            1.2233186835321412
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 4.3527433671308735e-09,
+          "reference_max": 0.020328500620763978
+        }
+      ],
+      "implied_minus_declared_mean": 8.177982101033519e-19
+    },
+    {
+      "seed": 619,
+      "kind": "eps",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 5.204170427930421e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000005,
+            0.010000000000000002,
+            0.010000000000000005,
+            0.010000000000000002
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.10698691337825296,
+          "actual": [
+            0.10698691337825296,
+            0.07707751805511853,
+            0.09365065840748016,
+            0.08826205776824356
+          ],
+          "expected": [
+            0.10698691337825296,
+            0.07707751805511853,
+            0.09365065840748016,
+            0.08826205776824356
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 3.139962911605835
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": -2.1684043449710077e-18,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000000000001,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000014,
+          "curvature": 0.005000000000000003,
+          "curvature_floor": 1.7763568394002514e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 5.979840289604965e-09,
+          "reference_max": 0.6834739127487859,
+          "actual": [
+            -0.6834739187286262,
+            -0.43964619346219996
+          ],
+          "expected": [
+            -0.6834739127487859,
+            -0.4396461935483082
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 1.0624570889739005e-08,
+          "reference_max": 1.0085680162459962,
+          "actual": [
+            1.0085680168469124,
+            0.9679591117491051,
+            0.7996233186267736,
+            0.8176937855382675
+          ],
+          "expected": [
+            1.0085680162459962,
+            0.9679591117189511,
+            0.7996233292513445,
+            0.8176937808142254
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 6.604184599190432e-08,
+          "reference_max": 1.2233186835321412,
+          "actual": [
+            1.0948754257992224,
+            1.151902987272229,
+            1.0399227035510674,
+            1.2233187213864165
+          ],
+          "expected": [
+            1.094875366713563,
+            1.151902921230383,
+            1.0399227674902505,
+            1.2233186835321412
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 4.3527433671308735e-09,
+          "reference_max": 0.020328500620763978
+        }
+      ],
+      "implied_minus_declared_mean": 8.177982101033519e-19
+    },
+    {
+      "seed": 619,
+      "kind": "x_0",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.009999999999999997,
+            0.009999999999999997,
+            0.01,
+            0.01
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.10698691337825293,
+          "actual": [
+            0.10698691337825293,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824356
+          ],
+          "expected": [
+            0.10698691337825293,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824356
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 0.989517286008598
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 0.0,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000000000022,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000022,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356839400252e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 5.658848722944754e-09,
+          "reference_max": 0.4753448512504525,
+          "actual": [
+            -0.4753448455916038,
+            -0.343698119988445
+          ],
+          "expected": [
+            -0.4753448512504525,
+            -0.34369812007455314
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 2.3569901030917606e-09,
+          "reference_max": 0.4106862911606739,
+          "actual": [
+            0.26359778535245354,
+            0.3034567081431217,
+            0.2908529163567189,
+            0.41068629056591704
+          ],
+          "expected": [
+            0.26359778299546344,
+            0.30345670581940504,
+            0.2908529156649489,
+            0.4106862911606739
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.5361250448786129,
+          "actual": [
+            0.46315099947168537,
+            0.5177954558282502,
+            0.48772956103080367,
+            0.5361250448786129
+          ],
+          "expected": [
+            0.46315099947168537,
+            0.5177954558282502,
+            0.48772956103080367,
+            0.5361250448786129
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.011272970678316271
+        }
+      ],
+      "implied_minus_declared_mean": 5.575896887068309e-19
+    },
+    {
+      "seed": 619,
+      "kind": "x_0",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "actual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.01,
+          "actual": [
+            0.009999999999999997,
+            0.009999999999999997,
+            0.01,
+            0.01
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.10698691337825293,
+          "actual": [
+            0.10698691337825293,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824356
+          ],
+          "expected": [
+            0.10698691337825293,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824356
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.1102230246251565e-16,
+          "reference_max": 0.989517286008598
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 0.0,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.0025000000000000022,
+          "loss_zero": 0.0,
+          "loss_plus": 0.0025000000000000022,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356839400252e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 5.658848722944754e-09,
+          "reference_max": 0.4753448512504525,
+          "actual": [
+            -0.4753448455916038,
+            -0.343698119988445
+          ],
+          "expected": [
+            -0.4753448512504525,
+            -0.34369812007455314
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 2.3569901030917606e-09,
+          "reference_max": 0.4106862911606739,
+          "actual": [
+            0.26359778535245354,
+            0.3034567081431217,
+            0.2908529163567189,
+            0.41068629056591704
+          ],
+          "expected": [
+            0.26359778299546344,
+            0.30345670581940504,
+            0.2908529156649489,
+            0.4106862911606739
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 0.5361250448786129,
+          "actual": [
+            0.46315099947168537,
+            0.5177954558282502,
+            0.48772956103080367,
+            0.5361250448786129
+          ],
+          "expected": [
+            0.46315099947168537,
+            0.5177954558282502,
+            0.48772956103080367,
+            0.5361250448786129
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.011272970678316271
+        }
+      ],
+      "implied_minus_declared_mean": 5.575896887068309e-19
+    },
+    {
+      "seed": 619,
+      "kind": "mean",
+      "variance": "fixed-small",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 1.6953981538764377e-15,
+          "reference_max": 0.0,
+          "actual": [
+            3.2720879118819218e-31,
+            9.552479107401418e-17,
+            1.6953981538764377e-15,
+            7.240965715296897e-17
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.20082000834776e-10,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000012,
+            0.010000000030360919,
+            0.009999999679918,
+            0.010000000152619594
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.628730371740829e-10,
+          "reference_max": 0.10698691337825295,
+          "actual": [
+            0.1069869133782529,
+            0.0770775180389596,
+            0.09365065871250938,
+            0.08826205813111658
+          ],
+          "expected": [
+            0.10698691337825295,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824354
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.1710799919086596e-09,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.0089799973300728e-07,
+          "reference_max": 2.7155544643754346
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 1.7137918037826703e-10,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000017138386,
+          "loss_zero": 4.658331505258553e-16,
+          "loss_plus": 0.0024999999828625497,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356851577806e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 2.0416930590627658e-08,
+          "reference_max": 1.0053746639094066,
+          "actual": [
+            -1.0053746843263371,
+            -0.38223373696890756
+          ],
+          "expected": [
+            -1.0053746639094066,
+            -0.3822337367122574
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 5.1673315959455124e-08,
+          "reference_max": 0.6239763240785323,
+          "actual": [
+            0.260227411380441,
+            0.2976535265342629,
+            0.6239763757518483,
+            0.4663768038465698
+          ],
+          "expected": [
+            0.26022740898238017,
+            0.29765351404865475,
+            0.6239763240785323,
+            0.46637680903155426
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 2.3396562243149788e-08,
+          "reference_max": 0.9752490383291055,
+          "actual": [
+            0.46315099947168537,
+            0.5203453251292012,
+            0.7348424929413889,
+            0.9752490481999843
+          ],
+          "expected": [
+            0.46315099947168464,
+            0.5203453017326389,
+            0.7348424741866351,
+            0.9752490383291055
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 2.1547135777011395e-10,
+          "reference_max": 0.017510789385384102
+        }
+      ],
+      "implied_minus_declared_mean": 1.7137917816649472e-10
+    },
+    {
+      "seed": 619,
+      "kind": "mean",
+      "variance": "fixed-large",
+      "checks": [
+        {
+          "test": "actual_training_xt",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 6.518098993879562e-08,
+          "reference_max": 2.7914745696416063
+        },
+        {
+          "test": "actual_training_t",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 0.0,
+          "reference_max": 60.0,
+          "actual": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ],
+          "expected": [
+            0.0,
+            4.0,
+            60.0,
+            57.0
+          ]
+        },
+        {
+          "test": "loss_at_correct_answer",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 1.6953981538764377e-15,
+          "reference_max": 0.0,
+          "actual": [
+            3.2720879118819218e-31,
+            9.552479107401418e-17,
+            1.6953981538764377e-15,
+            7.240965715296897e-17
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "test": "loss_at_plus_0.1",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.20082000834776e-10,
+          "reference_max": 0.01,
+          "actual": [
+            0.010000000000000012,
+            0.010000000030360919,
+            0.009999999679918,
+            0.010000000152619594
+          ],
+          "expected": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "test": "per_example_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 3.628730371740829e-10,
+          "reference_max": 0.10698691337825295,
+          "actual": [
+            0.1069869133782529,
+            0.0770775180389596,
+            0.09365065871250938,
+            0.08826205813111658
+          ],
+          "expected": [
+            0.10698691337825295,
+            0.07707751805511853,
+            0.09365065840748014,
+            0.08826205776824354
+          ]
+        },
+        {
+          "test": "output_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 3.1710799919086596e-09,
+          "reference_max": 0.03463161620412555
+        },
+        {
+          "test": "implied_target",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 1.0089799973300728e-07,
+          "reference_max": 2.7155544643754346
+        },
+        {
+          "test": "three_point",
+          "ok": true,
+          "estimate": 1.7137918037826703e-10,
+          "status": "ok",
+          "h": 0.05,
+          "loss_minus": 0.002500000017138386,
+          "loss_zero": 4.658331505258553e-16,
+          "loss_plus": 0.0024999999828625497,
+          "curvature": 0.0050000000000000044,
+          "curvature_floor": 1.776356851577806e-17
+        },
+        {
+          "test": "connected_parameter_gradient",
+          "actual_shape": [
+            2
+          ],
+          "expected_shape": [
+            2
+          ],
+          "ok": true,
+          "max_abs": 2.0416930590627658e-08,
+          "reference_max": 1.0053746639094066,
+          "actual": [
+            -1.0053746843263371,
+            -0.38223373696890756
+          ],
+          "expected": [
+            -1.0053746639094066,
+            -0.3822337367122574
+          ]
+        },
+        {
+          "test": "loss_after_one_step",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 5.1673315959455124e-08,
+          "reference_max": 0.6239763240785323,
+          "actual": [
+            0.260227411380441,
+            0.2976535265342629,
+            0.6239763757518483,
+            0.4663768038465698
+          ],
+          "expected": [
+            0.26022740898238017,
+            0.29765351404865475,
+            0.6239763240785323,
+            0.46637680903155426
+          ]
+        },
+        {
+          "test": "implicit_noise_loss",
+          "actual_shape": [
+            4
+          ],
+          "expected_shape": [
+            4
+          ],
+          "ok": true,
+          "max_abs": 2.3396562243149788e-08,
+          "reference_max": 0.9752490383291055,
+          "actual": [
+            0.46315099947168537,
+            0.5203453251292012,
+            0.7348424929413889,
+            0.9752490481999843
+          ],
+          "expected": [
+            0.46315099947168464,
+            0.5203453017326389,
+            0.7348424741866351,
+            0.9752490383291055
+          ]
+        },
+        {
+          "test": "implicit_noise_gradient",
+          "actual_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "expected_shape": [
+            4,
+            2,
+            5,
+            7
+          ],
+          "ok": true,
+          "max_abs": 2.1547135777011395e-10,
+          "reference_max": 0.017510789385384102
+        }
+      ],
+      "implied_minus_declared_mean": 1.7137917816649472e-10
+    }
+  ],
+  "learned_mse_api_only": [
+    "AssertionError",
+    "AssertionError"
+  ],
+  "summary": {
+    "complete_cases": 12,
+    "stops": [],
+    "numeric_checks": 144,
+    "failure_types": []
+  }
+}

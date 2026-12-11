@@ -1,0 +1,78 @@
+{
+  ".github/workflows/python-publish.yml": {
+    "oid": "4e1ef42d2b7c2a905e0f8ca522e6e62ff27a9416",
+    "sha256": "8c59d0a4e66b939192adf6f9cbeac0d5ebdeaab1581ace5da609a971e9d11f07"
+  },
+  ".gitignore": {
+    "oid": "d8468d53f23f41e565bba1aac1a18fcb1380a221",
+    "sha256": "06cb0881fb2afcdd9254d909e344fffa55661385aded64dadd265415e6300f20"
+  },
+  "LICENSE": {
+    "oid": "cad43213602892aadc2290cca7afa74cc9f6af64",
+    "sha256": "02cf6ed7df17f94fafa61e67a089ee51faac006db35ffa173c70e6763c253cf6"
+  },
+  "README.md": {
+    "oid": "858c776da5c4a448114faf8f53ccf94589150e49",
+    "sha256": "78f09173451012b123d77b9a25a0e2a8d04fb39db3e47bd45936b1ef2038fbf3"
+  },
+  "denoising_diffusion_pytorch/__init__.py": {
+    "oid": "ab5108d4cef1fa149e100ced939e2acbadd384bd",
+    "sha256": "0be7318933b3a2b01a5d626a0073c9354eb4e1b3e534cedce48387b536f6e44f"
+  },
+  "denoising_diffusion_pytorch/classifier_free_guidance.py": {
+    "oid": "e256a276012634182e9851009575b491cb6cd49c",
+    "sha256": "b81ca40f2a394d5dd81ea0cd2a94b13c0a53831654b5ceb82f1f7acd7d5ccadc"
+  },
+  "denoising_diffusion_pytorch/continuous_time_gaussian_diffusion.py": {
+    "oid": "d445d46963a262911bf208168753b3202c08cc9c",
+    "sha256": "af5c85258d0c38efcdab17f7b158db01e54ec20f83080890e6fb4b2757622197"
+  },
+  "denoising_diffusion_pytorch/denoising_diffusion_pytorch.py": {
+    "oid": "cb8f568f11e088418ea87615bd75cbdcc06f1b8c",
+    "sha256": "cb612636edaeec1223a8d6da6d84d7a6358dd9dfd4311a2099528c61727f9cef"
+  },
+  "denoising_diffusion_pytorch/denoising_diffusion_pytorch_1d.py": {
+    "oid": "0cf37aabdc2dde6dc099d0745042d6cc1b6b2ca7",
+    "sha256": "92f6519313db74d3992d00d0d88d4f7c435c4ea3f20b0b801a2ebdefd94cc5a5"
+  },
+  "denoising_diffusion_pytorch/elucidated_diffusion.py": {
+    "oid": "263b7789b848bfc781f1e9c811d71afa86704e75",
+    "sha256": "e14838632dc4eef2cc1d01d642d8632719fa264fa5bf067c863987b2cf7e01e6"
+  },
+  "denoising_diffusion_pytorch/guided_diffusion.py": {
+    "oid": "9d20279e64c8b71acd31dcfa5fab0b0a7168db7c",
+    "sha256": "8c8c17025a285014d655a663e272d34b56cf4d23da1bab25118b973e88495050"
+  },
+  "denoising_diffusion_pytorch/learned_gaussian_diffusion.py": {
+    "oid": "d6a4f8fc5fa86c8c673e816609c2f69d840e2600",
+    "sha256": "e8a81a0524d806e9cbf71197f92dd87b728f468b1fd1777a89438391e8ae5c90"
+  },
+  "denoising_diffusion_pytorch/simple_diffusion.py": {
+    "oid": "289fcaabb6d647ac631b831a6e6cc0d6cc7f0c4b",
+    "sha256": "114ab279bff58c71cf8322057c581e400608d0ffea953b0441e7c6f7e3e1e270"
+  },
+  "denoising_diffusion_pytorch/v_param_continuous_time_gaussian_diffusion.py": {
+    "oid": "c42fb84178ddfcfe0376c1bb9eeec263d6859cde",
+    "sha256": "086182162cfe7066d79c07441ab0faaf0331f23d06e28714c472851142dc8327"
+  },
+  "denoising_diffusion_pytorch/version.py": {
+    "oid": "0bb84ff29a0b359f223fe123066899784816782d",
+    "sha256": "9af43b9c9c1cc0491bc83f4e6124df10f7569eb5307e011fea491b618ff32ea5"
+  },
+  "denoising_diffusion_pytorch/weighted_objective_gaussian_diffusion.py": {
+    "oid": "b24eebb2c47568bf22c8f5090f5ec6d1b6d7c36c",
+    "sha256": "67bec91e3a1413997f2965af8e507a3042979f539c7891d3e5cda552fbc336b4"
+  },
+  "images/denoising-diffusion.png": {
+    "oid": "bbc1b01356b1cb9f68a223b1de8057bfed67d2fb",
+    "sha256": "edee10f3142a2fa108e560dd6984eaee120858a2f86baa71e8350c8140d106aa"
+  },
+  "images/sample.png": {
+    "oid": "82a5ea45dd140fee6aa2007ab30a9be00fec9c47",
+    "sha256": "71bb9b1f016ebadfe9f32012eb045d6782bf58c79461190b662419c3dd4e6f3a"
+  },
+  "setup.py": {
+    "oid": "1594e2b7055c699c0a4deddab4317fc898dd485b",
+    "sha256": "2a3b27dacc8f25f872fc2fb73b2e58786c4792e098c47af57e8236250e2c50ec"
+  }
+}

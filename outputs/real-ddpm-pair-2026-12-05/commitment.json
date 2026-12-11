@@ -1,0 +1,12 @@
+{
+  "algorithm": "SHA-256 of the exact UTF-8 bytes of private answer.json including random 256-bit salt and version mapping",
+  "commitment": "2fc5e8eef706ddb98726aec4046809fde6c76cc2ab21fb512cf2fbb9c1dac624",
+  "contents": "Two complete original tracked file trees, independent directories, no Git history; verified against every original Git blob. File bytes untouched; read-only; uniform file times.",
+  "created_utc": "2026-12-05T12:20:50.844619+00:00",
+  "randomization": "OS cryptographic random source; order randomized before test",
+  "schema": 1,
+  "targets": [
+    "A",
+    "B"
+  ]
+}

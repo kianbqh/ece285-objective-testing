@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-05T12:21:19.5922659Z",
+  "files": {
+    "01-plan.md": "7fd66030e9eff2ad27a8102beb71743a8ff03c2f05debf1413fdb404931fc793",
+    "mse-protocol.md": "a1c342f9244a687fca60d7125941b81721a7a1de51fad70dfbfbd3d71c848839",
+    "mse_probe.py": "8559e9c17eb3271ce1f31b5a46a572ef7d57ab990323489df46f30596ee82dc3",
+    "oracle.py": "254a3a38fcb3a87d15ebc972faf33e6c27afa35f4ea33bbcde37b80092d9f424",
+    "target_api.py": "ecfc9b2a593f08aa919473a76e3fee1a665202f0bf703291bd34706082f0df94",
+    "commitment.json": "f8cf1b9a2514cf484fa588a625f5a0dcd1e945a0b910efd7a5acac7489fb7a2e",
+    "public-interface.md": "69375448be96a63c901ee4c5ee101263599021ff6865bb06898c8d9643612747"
+  }
+}

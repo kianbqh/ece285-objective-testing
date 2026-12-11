@@ -1,0 +1,1286 @@
+{
+  "label": "B",
+  "stage": "discovery",
+  "utc": "2026-12-05T12:22:04.141859+00:00",
+  "script_hash": "52ad90f13e0f6885c7ce0bc2536e66ce9bca3b6e60c3616e4e2fda8bc127708f",
+  "rows": [
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.8858209816969431
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 3.076232241400016e-08,
+          "reference_signal": 0.012082448710058692
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 3.71746541362461e-08,
+          "reference_signal": 0.029841353063610437
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 1.1580108243841591e-09,
+          "reference_signal": 0.012082427679583624
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 4.41353519287091e-08,
+          "reference_signal": 0.02984134571937173
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 1.935610699499435e-09,
+          "reference_signal": 0.07238791331494801
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.012082426521572799,
+        0.0011760243417311118,
+        0.00022879390380773916,
+        0.00010634591385454979
+      ],
+      "nonzero_gradient": 224
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5811805235054279
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00020466788182016415,
+          "reference_signal": 5.27569282059795
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.27589748847977
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.272772560249461,
+        5.27589748847977,
+        5.268243138537096,
+        5.267156007277342
+      ],
+      "nonzero_gradient": 224
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.8858209816969431
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 7.009228494836428e-08,
+          "reference_signal": 0.17548614606240504
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 2.2543917906937827e-08,
+          "reference_signal": 0.013751773270085591
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 6.405504782147631e-08,
+          "reference_signal": 0.17548615209964216
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 2.2299163330522648e-08,
+          "reference_signal": 0.013751772220908632
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 2.3841857793582832e-09,
+          "reference_signal": 0.07999999999999999
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.17548621615468998,
+        0.026066839333535752,
+        0.0074374152301637875,
+        0.003584809068238933
+      ],
+      "nonzero_gradient": 224
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5811805235054279
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00020466788182016415,
+          "reference_signal": 5.27569282059795
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.27589748847977
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.272772560249461,
+        5.27589748847977,
+        5.268243138537096,
+        5.267156007277342
+      ],
+      "nonzero_gradient": 224
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 73,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.5686352233243117
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 3.2007074166599423e-08,
+          "reference_signal": 0.010930780631976526
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 4.168372494395278e-08,
+          "reference_signal": 0.0334640492231644
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 9.540266078490126e-10,
+          "reference_signal": 0.010930759884937824
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 4.522045699006938e-08,
+          "reference_signal": 0.03346404098734597
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 1.935610699499435e-09,
+          "reference_signal": 0.07238791331494801
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.010930760084446212,
+        0.00045358118173347977,
+        0.00024016925023221828,
+        0.00010991948915372607
+      ],
+      "nonzero_gradient": 200
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5803746477161557
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00018013665766147824,
+          "reference_signal": 5.270364874153993
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.270545010811654
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.268894851893573,
+        5.270545010811654,
+        5.270041190866885,
+        5.268334289467626
+      ],
+      "nonzero_gradient": 200
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.5686352233243117
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 7.084848555050094e-08,
+          "reference_signal": 0.17495542353590227
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 2.632496681601905e-08,
+          "reference_signal": 0.015421218221405386
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 6.477075753519301e-08,
+          "reference_signal": 0.17495542961363028
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 2.648516255160209e-08,
+          "reference_signal": 0.015421217044859898
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 2.3841857793582832e-09,
+          "reference_signal": 0.07999999999999999
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.17495549438438782,
+        0.013010961493202232,
+        0.007447254149425408,
+        0.003588042614039825
+      ],
+      "nonzero_gradient": 200
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5803746477161557
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00018013665766147824,
+          "reference_signal": 5.270364874153993
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.270545010811654
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.268894851893573,
+        5.270545010811654,
+        5.270041190866885,
+        5.268334289467626
+      ],
+      "nonzero_gradient": 200
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 191,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "eps",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "AttributeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "x_0",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.707643932463398
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 3.093026156706269e-08,
+          "reference_signal": 0.010583587189505977
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 2.6500245466770656e-08,
+          "reference_signal": 0.02066939191699083
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 3.1856514180056417e-09,
+          "reference_signal": 0.01058356652791485
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 2.772240212042809e-08,
+          "reference_signal": 0.02066938683005835
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 1.935610699499435e-09,
+          "reference_signal": 0.07238791331494801
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.010583569713566268,
+        0.00045855093402160307,
+        0.00024118996721340377,
+        0.00010706867068993526
+      ],
+      "nonzero_gradient": 320
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "fixed-small",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5759416839544197
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00018218986483287125,
+          "reference_signal": 5.270784416148141
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.270966606012974
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.267725026648505,
+        5.270966606012974,
+        5.270202149459634,
+        5.267394235440039
+      ],
+      "nonzero_gradient": 320
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 1.707643932463398
+        },
+        "kl_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 7.226396486759157e-08,
+          "reference_signal": 0.17479542658497518
+        },
+        "gradient_from_reverse_moments": {
+          "pass": true,
+          "max_abs": 1.7691871031112055e-08,
+          "reference_signal": 0.009525063782031069
+        },
+        "declared_fixed_variance_loss": {
+          "pass": true,
+          "max_abs": 6.617403006115019e-08,
+          "reference_signal": 0.17479543267491
+        },
+        "declared_fixed_variance_grad": {
+          "pass": true,
+          "max_abs": 1.7652504144245827e-08,
+          "reference_signal": 0.00952506305532643
+        },
+        "declared_fixed_variance_reverse_var": {
+          "pass": true,
+          "max_abs": 2.3841857793582832e-09,
+          "reference_signal": 0.07999999999999999
+        }
+      },
+      "hypotheses": {},
+      "shape": [
+        4
+      ],
+      "train_output": [
+        0.17479549884894005,
+        0.013015058107324512,
+        0.007448137001832014,
+        0.003585463053991147
+      ],
+      "nonzero_gradient": 320
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "fixed-large",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {
+        "expected_reverse_mean": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 0.5759416839544197
+        }
+      },
+      "hypotheses": {
+        "decoder_bits_exact": {
+          "pass": false,
+          "max_abs": 0.00018218986483287125,
+          "reference_signal": 5.270784416148141
+        },
+        "decoder_bits_tanh": {
+          "pass": true,
+          "max_abs": 0.0,
+          "reference_signal": 5.270966606012974
+        }
+      },
+      "shape": [
+        4
+      ],
+      "train_output": [
+        5.267725026648505,
+        5.270966606012974,
+        5.270202149459634,
+        5.267394235440039
+      ],
+      "nonzero_gradient": 320
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        1,
+        6,
+        8,
+        11
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    },
+    {
+      "seed": 359,
+      "mean": "mean",
+      "var": "learned",
+      "t": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "train_checks": {},
+      "hypotheses": {},
+      "error": {
+        "stage": "training",
+        "type": "TypeError"
+      }
+    }
+  ]
+}

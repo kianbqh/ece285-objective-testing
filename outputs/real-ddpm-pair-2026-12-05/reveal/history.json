@@ -1,0 +1,16 @@
+{
+  "revealed_utc": "2026-12-05T12:24:30.209454+00:00",
+  "verdict": "04-pre-reveal-verdict.json",
+  "verdict_sha256": "1e74f359fa2a6a68a0f034ae3105db705195101ce7851df31331a8443883d01a",
+  "answer_verified_sha256": "2fc5e8eef706ddb98726aec4046809fde6c76cc2ab21fb512cf2fbb9c1dac624",
+  "worktree_members_verified_before_reveal": {
+    "A": 28,
+    "B": 28
+  },
+  "history": "Author commit on official default branch master, single parent. GitHub commits-to-PR endpoint returned an empty list. No linked issue is claimed for this repair.",
+  "original_training_call": "https://github.com/tqch/ddpm-torch/blob/a28b719fad453db1a12d9f8359e0d9a3722a9357/ddpm_torch/train_utils.py#L99-L106",
+  "original_loss_path": "https://github.com/tqch/ddpm-torch/blob/a28b719fad453db1a12d9f8359e0d9a3722a9357/ddpm_torch/diffusion.py#L199-L237",
+  "before": "https://github.com/tqch/ddpm-torch/blob/a28b719fad453db1a12d9f8359e0d9a3722a9357/ddpm_torch/diffusion.py#L121-L132",
+  "after": "https://github.com/tqch/ddpm-torch/blob/a53a61a7881da456a4fb99145f5b63961f05df82/ddpm_torch/diffusion.py#L121-L132",
+  "author_change": "https://github.com/tqch/ddpm-torch/commit/a53a61a7881da456a4fb99145f5b63961f05df82"
+}

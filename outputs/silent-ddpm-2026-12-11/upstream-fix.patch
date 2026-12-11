@@ -1,0 +1,67 @@
+commit b8f8e4072d86321808488d31e2442a1c1604b572
+Author:     Phil Wang <lucidrains@gmail.com>
+AuthorDate: Wed Mar 22 14:10:11 2023 -0700
+Commit:     Phil Wang <lucidrains@gmail.com>
+CommitDate: Wed Mar 22 14:10:11 2023 -0700
+
+    fix min snr logic, thanks to @justinlovelace
+
+diff --git a/denoising_diffusion_pytorch/classifier_free_guidance.py b/denoising_diffusion_pytorch/classifier_free_guidance.py
+index d678bc1..e256a27 100644
+--- a/denoising_diffusion_pytorch/classifier_free_guidance.py
++++ b/denoising_diffusion_pytorch/classifier_free_guidance.py
+@@ -562,7 +562,7 @@ class GaussianDiffusion(nn.Module):
+ 
+         maybe_clipped_snr = snr.clone()
+         if min_snr_loss_weight:
+-            maybe_clipped_snr.clamp_(min = min_snr_gamma)
++            maybe_clipped_snr.clamp_(max = min_snr_gamma)
+ 
+         if objective == 'pred_noise':
+             loss_weight = maybe_clipped_snr / snr
+diff --git a/denoising_diffusion_pytorch/denoising_diffusion_pytorch.py b/denoising_diffusion_pytorch/denoising_diffusion_pytorch.py
+index b6c8e57..cb8f568 100644
+--- a/denoising_diffusion_pytorch/denoising_diffusion_pytorch.py
++++ b/denoising_diffusion_pytorch/denoising_diffusion_pytorch.py
+@@ -538,7 +538,7 @@ class GaussianDiffusion(nn.Module):
+ 
+         maybe_clipped_snr = snr.clone()
+         if min_snr_loss_weight:
+-            maybe_clipped_snr.clamp_(min = min_snr_gamma)
++            maybe_clipped_snr.clamp_(max = min_snr_gamma)
+ 
+         if objective == 'pred_noise':
+             register_buffer('loss_weight', maybe_clipped_snr / snr)
+diff --git a/denoising_diffusion_pytorch/guided_diffusion.py b/denoising_diffusion_pytorch/guided_diffusion.py
+index c77237b..9d20279 100644
+--- a/denoising_diffusion_pytorch/guided_diffusion.py
++++ b/denoising_diffusion_pytorch/guided_diffusion.py
+@@ -532,7 +532,7 @@ class GaussianDiffusion(nn.Module):
+ 
+         maybe_clipped_snr = snr.clone()
+         if min_snr_loss_weight:
+-            maybe_clipped_snr.clamp_(min = min_snr_gamma)
++            maybe_clipped_snr.clamp_(max = min_snr_gamma)
+ 
+         if objective == 'pred_noise':
+             loss_weight = maybe_clipped_snr / snr
+diff --git a/denoising_diffusion_pytorch/simple_diffusion.py b/denoising_diffusion_pytorch/simple_diffusion.py
+index 7c309a4..289fcaa 100644
+--- a/denoising_diffusion_pytorch/simple_diffusion.py
++++ b/denoising_diffusion_pytorch/simple_diffusion.py
+@@ -690,7 +690,7 @@ class GaussianDiffusion(nn.Module):
+ 
+         maybe_clip_snr = snr.clone()
+         if self.min_snr_loss_weight:
+-            maybe_clip_snr.clamp_(min = self.min_snr_gamma)
++            maybe_clip_snr.clamp_(max = self.min_snr_gamma)
+ 
+         if self.pred_objective == 'v':
+             loss_weight = maybe_clip_snr / (snr + 1)
+diff --git a/denoising_diffusion_pytorch/version.py b/denoising_diffusion_pytorch/version.py
+index c3b3841..0bb84ff 100644
+--- a/denoising_diffusion_pytorch/version.py
++++ b/denoising_diffusion_pytorch/version.py
+@@ -1 +1 @@
+-__version__ = '1.5.2'
++__version__ = '1.5.3'

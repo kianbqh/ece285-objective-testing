@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256",
+  "answer_contents": "Byte-for-byte hash of a custodian JSON with a random 256-bit salt, selected repository, parent, fixed commit, and assignment.",
+  "answer_sha256": "87c1a59a028968ce480154499199f23619af5c2c5fbfee495471fc8a24fabb14",
+  "locked_utc": "2026-12-11T13:59:44.785669+00:00",
+  "snapshot_verification": "All tracked regular files from the respective Git tree were materialized verbatim, verified against Git blob IDs, and marked read-only.",
+  "tree_manifests_sha256": {
+    "A": "facc1458a8ec7e1809adff70606afa8f5cc619effa40923e06e559579c731df8",
+    "B": "2ec9139215561f6d05127a9b23677674941155cf896400557f6680c8cdae8084"
+  }
+}

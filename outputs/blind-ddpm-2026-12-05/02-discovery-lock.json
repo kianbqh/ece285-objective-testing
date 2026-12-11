@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-05T12:12:57.1924953Z",
+  "discovery_hash": "17ddd1ada330d42ef00a2f36821d34dc16848c38052e65e1ead6d5df4eda8d4a",
+  "runner_hash": "13288d5bf326f3e5d6cf4b377e78eefb5352dc99dd13e6e75252c3d56d396d72",
+  "before": "held-out inputs and source inspection",
+  "decision": "All 48 primary checks passed, no common-offset intervention indicated. Several checks exceed strict 1e-10 tolerances. Schedule coefficient rounding is a candidate explanation, not yet confirmed. Predicted held-out behavior: primary comparisons pass, no signed bias. Keep tolerances unchanged."
+}

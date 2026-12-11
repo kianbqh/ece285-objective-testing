@@ -1,0 +1,76 @@
+{
+  "recorded_utc": "2026-12-05T12:11:04.762255+00:00",
+  "target": {
+    "url": "https://github.com/openai/improved-diffusion.git",
+    "commit": "1bc7bbbdc414d83d4abf2ad8cc1446dc36c4e4d5",
+    "upstream_commit_date": "2024-03-12T21:02:06-04:00",
+    "tracked_diff": "",
+    "files": {
+      "improved_diffusion/gaussian_diffusion.py": {
+        "git_blob": "403d474f3bc3486dff7618d262f6437b2ab43e5c",
+        "working_sha256": "c9c6770bcde4a77fa43e25009e501506d3f94d54bf01a5c46d44fdb120c7596b"
+      },
+      "improved_diffusion/losses.py": {
+        "git_blob": "251e42e4f36a31bb5e1aeda874b3a45d722000a2",
+        "working_sha256": "0b0f5a5532910fbc7f16d30f2b891d8f1e20aa88881589ce4eacc2cc6ce06026"
+      },
+      "improved_diffusion/nn.py": {
+        "git_blob": "a4cd59c2324b003626b8cf4c7581effd334908d3",
+        "working_sha256": "d9547fb22b421a16dc079cb82a9d98630100b5e1b2a710d343f4d3f90b8661f3"
+      }
+    }
+  },
+  "selection": "A public, independently versioned DDPM implementation with a directly controllable noise argument. Selected before any target outcome was known. No intentional edits or fault injection.",
+  "novelty": {
+    "project_revision": "b06f18023c65d4a8c7d8b4f97e4409f857548746",
+    "previous_external_sources": {
+      "pythae": "https://github.com/clementchadebec/benchmark_VAE.git",
+      "lucidrains": "https://github.com/lucidrains/denoising-diffusion-pytorch.git"
+    },
+    "project_tree_patterns": "improved[-_ ]diffusion|github.com/openai/improved",
+    "current_tracked_text_matches": [],
+    "all_local_refs_matching_text_history": [],
+    "historical_text_pathspecs": [
+      "*.md",
+      "*.json",
+      "*.yaml",
+      "*.yml",
+      "*.py",
+      "*.txt"
+    ],
+    "limit": "Search covers accessible project records and local refs, not unrecorded prior activity or third-party histories. All-local-refs log filtered to text pathspecs; separate current tree lookup included CSV."
+  },
+  "blind_interface": {
+    "module": "improved_diffusion.gaussian_diffusion",
+    "GaussianDiffusion": {
+      "__init__": "self, *, betas, model_mean_type, model_var_type, loss_type, rescale_timesteps=False",
+      "q_sample": "self, x_start, t, noise=None",
+      "p_mean_variance": "self, model, x, t, clip_denoised=True, denoised_fn=None, model_kwargs=None",
+      "ddim_sample": "self, model, x, t, clip_denoised=True, denoised_fn=None, model_kwargs=None, eta=0.0",
+      "training_losses": "self, model, x_start, t, model_kwargs=None, noise=None"
+    },
+    "module_functions": {
+      "get_named_beta_schedule": "schedule_name, num_diffusion_timesteps"
+    },
+    "enum_members": {
+      "ModelMeanType": [
+        "PREVIOUS_X",
+        "START_X",
+        "EPSILON"
+      ],
+      "ModelVarType": [
+        "LEARNED",
+        "FIXED_SMALL",
+        "FIXED_LARGE",
+        "LEARNED_RANGE"
+      ],
+      "LossType": [
+        "MSE",
+        "RESCALED_MSE",
+        "KL",
+        "RESCALED_KL"
+      ]
+    }
+  },
+  "access_before_verdict": "Git metadata, hashes, directory names, whitelisted AST signatures and enum member names; upstream README model flags only. No target bodies, tests, issues, fixes or model outcomes inspected by custodian."
+}

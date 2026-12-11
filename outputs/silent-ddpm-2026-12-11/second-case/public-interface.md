@@ -1,0 +1,11 @@
+# Case 2 blinded contract
+
+Import `build` from `case_api.py` with Python and Torch. The two labels are `A` and `B`. No original names or source files should be accessed until predictions are locked. All methods work on CPU. This common adapter has been committed before diagnosis.
+
+- `c = build("A", steps=1000, beta_start=1e-4, beta_end=.02, device="cpu", schedule="linear")`. Public schedules are `c.betas` and `c.alpha_bar`, each of length steps, indexed from zero. The other upstream schedule is `cosine`.
+- `xt, eps = c.forward_noise(x0,t,noise=None)` takes NCHW and a length-B int64 vector of time indices on the same device. Supply a tensor of the same shape as x0 to control noise. Training data live in [-1,1].
+- `scalar = c.loss(prediction, eps)` exposes the native scalar training objective with autograd intact. Time sampling, predictor, optimizer, data and weights are supplied by the investigator.
+- `xprev = c.step(x, t, eps, noise=None)` exposes one iteration of the actual sampling loop before display conversion. Scalar integer t, NCHW x, epsilon prediction and optional controlled Gaussian innovation of the same shape. Return is in model coordinates, with no added output conversion by the adapter.
+- `images = c.sample(predictor,batch=16,channels=1,condition=0,seed=11)` executes the whole upstream sampling method from fresh normal noise. 1 channel gives 28 × 28, 3 channels gives 32 × 32. Predictor accepts `(xt, timestep_vector, condition_vector)` and returns noise of the same shape. Native display output lies in [0,1]. Explicit initial noise can instead be supplied by iterating `step` yourself.
+- Device portability: only the constructor's explicit allocation via `.cuda()` was mapped to the chosen device. The schedule, native noising, loss, and sampling operations are preserved. The single-step view executes the original loop body. The complete sampling entry point is independently available, so a manual replay can be compared with passing a callback that records inputs to the complete loop. No quality measurements were made by the custodian.
+- Commitments: `commitment.json` contains the sealed key hash. After diagnosis the custodian can disclose canonical key bytes, the revision hashes, source hashes and anonymous payload hashes. Python 3.10+ may be used for this extracted interface.

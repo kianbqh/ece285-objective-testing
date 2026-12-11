@@ -1,0 +1,434 @@
+{
+  "stage": "holdout",
+  "utc": "2026-12-05T12:13:06.976957+00:00",
+  "git_pin": "1bc7bbbdc414d83d4abf2ad8cc1446dc36c4e4d5",
+  "torch": "2.6.0+cpu",
+  "numpy": "1.26.4",
+  "python": "3.10.11",
+  "device": "CPU",
+  "code_sha256": {
+    "run_blind.py": "13288d5bf326f3e5d6cf4b377e78eefb5352dc99dd13e6e75252c3d56d396d72",
+    "blind_ref.py": "ded783fb0b63d7dab925a6d3a6a666adc33e569cae78af59cac2a069fbf7be60",
+    "01-protocol.md": "fa2cd7639250cbdb81577269d5d84f516c0150bfdc06ceb075fc21606e85e702",
+    "estimator.py": "564cbdcb84db98c695bf120355b10542397ba1a5927a03049e0e2a0f311c1c01"
+  },
+  "batches": [
+    {
+      "seed": 196613,
+      "shape": [
+        5,
+        1,
+        8,
+        10
+      ],
+      "times": [
+        0,
+        9,
+        41,
+        82,
+        99
+      ],
+      "checks": [
+        {
+          "name": "q_sample",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 6.16010755738472e-08,
+          "reference_max": 1.8760225660092613,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "loss_at_true_noise",
+          "shape": [
+            5
+          ],
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "loss_at_plus_0.1",
+          "shape": [
+            5
+          ],
+          "max_abs": 5.204170427930421e-18,
+          "reference_max": 0.01,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "spatially_varying_loss",
+          "shape": [
+            5
+          ],
+          "max_abs": 0.0,
+          "reference_max": 0.12018442340908782,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "spatially_varying_output_gradient",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 3.469446951953614e-18,
+          "reference_max": 0.0316827793559525,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "implied_target_minus_known_noise",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 2.220446049250313e-16,
+          "reference_max": 0.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "native_training_denoiser_input",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 6.16010755738472e-08,
+          "reference_max": 1.8760225660092613,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "native_training_denoiser_time",
+          "shape": [
+            5
+          ],
+          "max_abs": 0.0,
+          "reference_max": 99.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "learnable_denoiser_loss",
+          "shape": [
+            5
+          ],
+          "max_abs": 9.571029746524573e-09,
+          "reference_max": 1.0186428055706156,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "learnable_denoiser_parameter_gradient",
+          "shape": [
+            3
+          ],
+          "max_abs": 4.4547108668524515e-08,
+          "reference_max": 3.5908182436436347,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "reference_parameter_gradient_has_signal",
+          "passed": true,
+          "max_abs_reference_gradient": 3.5908182436436347
+        },
+        {
+          "name": "three_point_signed_shift",
+          "passed": true,
+          "details": {
+            "estimate": 0.0,
+            "status": "ok",
+            "h": 0.05,
+            "loss_minus": 0.0025000000000000014,
+            "loss_zero": 0.0,
+            "loss_plus": 0.0025000000000000014,
+            "curvature": 0.005000000000000003,
+            "curvature_floor": 1.7763568394002514e-17
+          }
+        },
+        {
+          "name": "reverse_estimated_clean_image",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 6.828704957051457e-08,
+          "reference_max": 0.998536561858012,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddpm_posterior_mean",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 4.723579438703496e-08,
+          "reference_max": 1.8479282635247323,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddpm_posterior_variance",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 5.147536008553999e-10,
+          "reference_max": 0.019774058961225787,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddim_eta_zero_single_update",
+          "shape": [
+            5,
+            1,
+            8,
+            10
+          ],
+          "max_abs": 1.5658167312748716e-07,
+          "reference_max": 1.8713126259884443,
+          "passed": true,
+          "strict": false
+        }
+      ],
+      "recommendation": "No uniform intervention indicated"
+    },
+    {
+      "seed": 262147,
+      "shape": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "times": [
+        1,
+        27,
+        78
+      ],
+      "checks": [
+        {
+          "name": "q_sample",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 6.905702631954114e-08,
+          "reference_max": 1.9742666424589042,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "loss_at_true_noise",
+          "shape": [
+            3
+          ],
+          "max_abs": 0.0,
+          "reference_max": 0.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "loss_at_plus_0.1",
+          "shape": [
+            3
+          ],
+          "max_abs": 6.938893903907228e-18,
+          "reference_max": 0.01,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "spatially_varying_loss",
+          "shape": [
+            3
+          ],
+          "max_abs": 0.0,
+          "reference_max": 0.10518663237667664,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "spatially_varying_output_gradient",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 1.734723475976807e-18,
+          "reference_max": 0.013778524238401197,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "implied_target_minus_known_noise",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 2.220446049250313e-16,
+          "reference_max": 0.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "native_training_denoiser_input",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 6.905702631954114e-08,
+          "reference_max": 1.9742666424589042,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "native_training_denoiser_time",
+          "shape": [
+            3
+          ],
+          "max_abs": 0.0,
+          "reference_max": 78.0,
+          "passed": true,
+          "strict": true
+        },
+        {
+          "name": "learnable_denoiser_loss",
+          "shape": [
+            3
+          ],
+          "max_abs": 9.098666930995591e-09,
+          "reference_max": 1.1001547120254456,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "learnable_denoiser_parameter_gradient",
+          "shape": [
+            3
+          ],
+          "max_abs": 5.933252422707369e-08,
+          "reference_max": 2.0027763906869644,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "reference_parameter_gradient_has_signal",
+          "passed": true,
+          "max_abs_reference_gradient": 2.0027763906869644
+        },
+        {
+          "name": "three_point_signed_shift",
+          "passed": true,
+          "details": {
+            "estimate": 0.0,
+            "status": "ok",
+            "h": 0.05,
+            "loss_minus": 0.002500000000000002,
+            "loss_zero": 0.0,
+            "loss_plus": 0.002500000000000002,
+            "curvature": 0.005000000000000004,
+            "curvature_floor": 1.7763568394002517e-17
+          }
+        },
+        {
+          "name": "reverse_estimated_clean_image",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 6.336664726269703e-08,
+          "reference_max": 0.9962738009410883,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddpm_posterior_mean",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 4.93498503173484e-08,
+          "reference_max": 1.935353042765765,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddpm_posterior_variance",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 4.3785141484731227e-10,
+          "reference_max": 0.015584237435702815,
+          "passed": true,
+          "strict": false
+        },
+        {
+          "name": "ddim_eta_zero_single_update",
+          "shape": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "max_abs": 1.465537741829337e-06,
+          "reference_max": 1.9625029179448508,
+          "passed": true,
+          "strict": false
+        }
+      ],
+      "recommendation": "No uniform intervention indicated"
+    }
+  ],
+  "totals": {
+    "reported_checks": 32,
+    "failed": [],
+    "incomplete_batches": 0,
+    "strict_precision_only": [
+      "ddim_eta_zero_single_update",
+      "ddpm_posterior_mean",
+      "ddpm_posterior_variance",
+      "learnable_denoiser_loss",
+      "learnable_denoiser_parameter_gradient",
+      "native_training_denoiser_input",
+      "q_sample",
+      "reverse_estimated_clean_image"
+    ]
+  }
+}

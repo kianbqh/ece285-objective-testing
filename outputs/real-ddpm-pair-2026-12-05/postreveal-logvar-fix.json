@@ -1,0 +1,38 @@
+{
+  "classification": "post-reveal follow-up of separate historical issue #9; excluded from blind scores",
+  "utc": "2026-12-05T12:26:21.100509+00:00",
+  "stage": "fix",
+  "commit": "5a2566e1583aa442ed0d5ea414da7c1d6d38261f",
+  "fix_commit": "5a2566e1583aa442ed0d5ea414da7c1d6d38261f",
+  "direct_parent": "9a8ecb57cf1ab2dca04ba1135b09992d456108a8",
+  "original_git_blobs": {
+    "diffusion.py": "7c62860bf90814d5b04176492e2375d94be67c05",
+    "functions.py": "967c6417790f1f5edc2c8894384ad7635725eace"
+  },
+  "steps": 17,
+  "third_value_at_first_timestep": -4.605170185988091,
+  "max_abs_error_vs_log_variance": 0.0,
+  "max_abs_error_vs_standard_deviation": 4.705170185988091,
+  "contract_pass_log_variance": true,
+  "matches_standard_deviation": false,
+  "variance_max_abs_error": 0.0,
+  "all_observed_third_values": [
+    -4.605170185988091,
+    -3.6228576585719416,
+    -2.9992990958584222,
+    -2.539305664712239,
+    -2.1762905226802483,
+    -1.8786137903292073,
+    -1.628515317538259,
+    -1.4149393136827855,
+    -1.230490535325832,
+    -1.0699490128702394,
+    -0.9294704317041663,
+    -0.8061229478991963,
+    -0.6976032283162011,
+    -0.6020543355045589,
+    -0.5179446008379587,
+    -0.443984651572334,
+    -0.37906921362603274
+  ]
+}

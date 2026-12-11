@@ -1,0 +1,15 @@
+{
+  "revealed_utc": "2026-12-11T14:23:10.278313+00:00",
+  "blind_verdict": "05-pre-reveal-verdict.json",
+  "verdict_sha256": "5f7e0f03151c903055882df906b0f650ef1717b3f892273dba67a62798a6110a",
+  "target_answer_sha256": "87c1a59a028968ce480154499199f23619af5c2c5fbfee495471fc8a24fabb14",
+  "verified_tracked_file_counts": {
+    "A": 19,
+    "B": 19
+  },
+  "git_relationship": "fixed commit has exactly the recorded single parent",
+  "target_commit_url": "https://github.com/lucidrains/denoising-diffusion-pytorch/commit/b8f8e4072d86321808488d31e2442a1c1604b572",
+  "target_parent_url": "https://github.com/lucidrains/denoising-diffusion-pytorch/commit/e6f2d01d453fc2597881ca477bdd7d545f93490a",
+  "upstream_commit_subject": "fix min snr logic, thanks to @justinlovelace",
+  "article_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Hang_Efficient_Diffusion_Training_via_Min-SNR_Weighting_Strategy_ICCV_2023_paper.pdf"
+}

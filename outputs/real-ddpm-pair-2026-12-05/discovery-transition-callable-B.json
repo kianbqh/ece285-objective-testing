@@ -1,0 +1,7 @@
+{
+  "stage": "discovery_exploratory_followup",
+  "version": "B",
+  "returned_object_type": "function",
+  "result_type": "Tensor",
+  "returned_exact_same_object": true
+}

@@ -1,0 +1,16 @@
+{
+  "label": "B",
+  "phase": "exploratory_after_discovery",
+  "q_tuple3_max_vs_log_variance": 4.705170187478207,
+  "q_tuple3_max_vs_standard_deviation": 2.47158329358399e-08,
+  "q_t0_tuple3": 0.10000000149011612,
+  "direct_mean_clip_false_predicted_clean_type": "function",
+  "direct_mean_clip_false_mean_max_vs_supplied": 0.0,
+  "eps_clip_False": {
+    "outcome": "AttributeError"
+  },
+  "eps_clip_True": {
+    "outcome": "returned",
+    "x0_max_abs_error": 1.4301597517363263e-08
+  }
+}

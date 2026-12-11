@@ -1,0 +1,23 @@
+{
+  "author": "tqch",
+  "buggy_id": "B",
+  "commit_time": "2022-08-16T22:42:18-05:00",
+  "file_counts": {
+    "A": 28,
+    "B": 28
+  },
+  "fix": "a53a61a7881da456a4fb99145f5b63961f05df82",
+  "fixed_id": "A",
+  "official_commit": "https://github.com/tqch/ddpm-torch/commit/a53a61a7881da456a4fb99145f5b63961f05df82",
+  "on_default_branch": true,
+  "original_change": "Before the fix the Python conditional expression is inside the lambda body; with clip_denoised=False, the call returns a lambda instead of its tensor argument. The native KL variational train_losses path calls _loss_term_bpd with clip_denoised=False, which reaches p_mean_var and fails for eps and x_0 prediction when it attempts posterior arithmetic on a function. In mean prediction the unusable diagnostic x_0 can propagate without affecting model_mean. The fix chooses between two callable lambdas at assignment. Default MSE loss is unaffected.",
+  "parent": "a28b719fad453db1a12d9f8359e0d9a3722a9357",
+  "repository": "https://github.com/tqch/ddpm-torch",
+  "salt": "9ae677ef2ebf18ea2629a089f1f974555eb35cb8d295e46e6ef052b535cb7f6b",
+  "schema": 1,
+  "snapshot_manifests": {
+    "A": "cca0995050a06def513e8cb8f174686c97ea3a2bfcdfaea21cbcfd43551b461b",
+    "B": "d60fda70da0bb3de4376e79ccdb8d134c152b803b6b8e212230ff2aae2ef9e32"
+  },
+  "upstream_subject": "fix a bug in if-else ternary operation"
+}

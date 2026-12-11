@@ -1,0 +1,418 @@
+{
+  "pred_noise_minsnr_0": {
+    "denoiser_inputs": [
+      {
+        "t": 63,
+        "x_sha256": "aea42d255dd0fbd606246c20c1007fec7d548969939e7c800be4e5287bb06166"
+      },
+      {
+        "t": 60,
+        "x_sha256": "823a09660cd9490117424cd6639f7b0f86e40a3fa54393616a1747facbd0ad02"
+      },
+      {
+        "t": 57,
+        "x_sha256": "b76ed02edca85b0acdd86fcd05ea799c22d94a8d9c47b499eb6a137c7cf94f2a"
+      },
+      {
+        "t": 55,
+        "x_sha256": "8063542a092914464c5c521194d74033f5863ac64ca8893fd1e8a41b20aada43"
+      },
+      {
+        "t": 52,
+        "x_sha256": "73097c523a9591776f98cf98b81655beef8fc3b6e7978bf4a96f6ff57cc4bf04"
+      },
+      {
+        "t": 49,
+        "x_sha256": "19af3cb071de9792aaa6cc65226bec798a10dd8cbb4b01dd61c561fa379af4cc"
+      },
+      {
+        "t": 47,
+        "x_sha256": "e6fc4780f7827c8aa6a7e44f1ea668c1ea2cc7354956970f1f9de7ee446761bc"
+      },
+      {
+        "t": 44,
+        "x_sha256": "dffb97952bd0dbb8df91f9b53b00f7d6c8576dc92229636c08834fde58f96796"
+      },
+      {
+        "t": 41,
+        "x_sha256": "43c286cd2597db26bb0089a6ce2db6458cbcccca178262ab6dea24a94027c181"
+      },
+      {
+        "t": 39,
+        "x_sha256": "33cc01f198c6f7d3d23ae475020228a601642e211ef2121e056eae16aab6cb76"
+      },
+      {
+        "t": 36,
+        "x_sha256": "55e95a67a4489d23395d45e8a1fa4a925344abbbf5532033e8b86e045f923dee"
+      },
+      {
+        "t": 33,
+        "x_sha256": "9856de05b12bdc89311a482a3c86f55c31e304c689d81fb4ebd4aaf99d0dbbc8"
+      },
+      {
+        "t": 31,
+        "x_sha256": "95ed3fc61d35f5d4b5d861927990c92858eb168aaf951b93de2a2b99d147906a"
+      },
+      {
+        "t": 28,
+        "x_sha256": "fb7c4284590a5020bdb1ab6fe09f90ddf9e4076b02cf73d5276a39fe2315e909"
+      },
+      {
+        "t": 25,
+        "x_sha256": "a4c5214e2753b375a20f19619bbb6aff964796be56f24c42b6412855b443a3a0"
+      },
+      {
+        "t": 23,
+        "x_sha256": "50787cf0b2fc20f342971be411171c0da17744bffef62ea5f1a127094c66c422"
+      },
+      {
+        "t": 20,
+        "x_sha256": "2272587e958ec69c1cc1b51c1c617e6a930e87d84583ea02e550072c2de9b88c"
+      },
+      {
+        "t": 17,
+        "x_sha256": "d0ae34f0d94acd4a87805e2327b6207ebf40439c508fe4f53b378b7c8a7a6eb9"
+      },
+      {
+        "t": 15,
+        "x_sha256": "3800ae0be2fe903174ff36a60777013ffcef2d80414b99bcb523395112d04666"
+      },
+      {
+        "t": 12,
+        "x_sha256": "b9b3e60089630fd1d5559be16ba95041514ed49b5c8dc9b09693f5afb33a29c0"
+      },
+      {
+        "t": 9,
+        "x_sha256": "e310db472993b32c47e63ae1590ffb76574ed66d43ae24931c47a0a84e5b8d8c"
+      },
+      {
+        "t": 7,
+        "x_sha256": "30b7d3a9668da01967530ec675030ad71aa646291dd9df61e473cbe59822b9d0"
+      },
+      {
+        "t": 4,
+        "x_sha256": "bc5289e4054c211754c5aa56afebde1ad40e50390ee70a4540feaca4c8c507ea"
+      },
+      {
+        "t": 1,
+        "x_sha256": "c3db0b9d14050c9177387ca7da03dbca94b0392f6b2f8485a88c829f1759b4d2"
+      }
+    ],
+    "output_sha256": "655764647d6bf9ba64be8ec164deabfbb1f3303ea1805418c35da8597cb0e411",
+    "mean": 0.5044138431549072,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "pred_noise_minsnr_1": {
+    "denoiser_inputs": [
+      {
+        "t": 63,
+        "x_sha256": "aea42d255dd0fbd606246c20c1007fec7d548969939e7c800be4e5287bb06166"
+      },
+      {
+        "t": 60,
+        "x_sha256": "823a09660cd9490117424cd6639f7b0f86e40a3fa54393616a1747facbd0ad02"
+      },
+      {
+        "t": 57,
+        "x_sha256": "b76ed02edca85b0acdd86fcd05ea799c22d94a8d9c47b499eb6a137c7cf94f2a"
+      },
+      {
+        "t": 55,
+        "x_sha256": "8063542a092914464c5c521194d74033f5863ac64ca8893fd1e8a41b20aada43"
+      },
+      {
+        "t": 52,
+        "x_sha256": "73097c523a9591776f98cf98b81655beef8fc3b6e7978bf4a96f6ff57cc4bf04"
+      },
+      {
+        "t": 49,
+        "x_sha256": "19af3cb071de9792aaa6cc65226bec798a10dd8cbb4b01dd61c561fa379af4cc"
+      },
+      {
+        "t": 47,
+        "x_sha256": "e6fc4780f7827c8aa6a7e44f1ea668c1ea2cc7354956970f1f9de7ee446761bc"
+      },
+      {
+        "t": 44,
+        "x_sha256": "dffb97952bd0dbb8df91f9b53b00f7d6c8576dc92229636c08834fde58f96796"
+      },
+      {
+        "t": 41,
+        "x_sha256": "43c286cd2597db26bb0089a6ce2db6458cbcccca178262ab6dea24a94027c181"
+      },
+      {
+        "t": 39,
+        "x_sha256": "33cc01f198c6f7d3d23ae475020228a601642e211ef2121e056eae16aab6cb76"
+      },
+      {
+        "t": 36,
+        "x_sha256": "55e95a67a4489d23395d45e8a1fa4a925344abbbf5532033e8b86e045f923dee"
+      },
+      {
+        "t": 33,
+        "x_sha256": "9856de05b12bdc89311a482a3c86f55c31e304c689d81fb4ebd4aaf99d0dbbc8"
+      },
+      {
+        "t": 31,
+        "x_sha256": "95ed3fc61d35f5d4b5d861927990c92858eb168aaf951b93de2a2b99d147906a"
+      },
+      {
+        "t": 28,
+        "x_sha256": "fb7c4284590a5020bdb1ab6fe09f90ddf9e4076b02cf73d5276a39fe2315e909"
+      },
+      {
+        "t": 25,
+        "x_sha256": "a4c5214e2753b375a20f19619bbb6aff964796be56f24c42b6412855b443a3a0"
+      },
+      {
+        "t": 23,
+        "x_sha256": "50787cf0b2fc20f342971be411171c0da17744bffef62ea5f1a127094c66c422"
+      },
+      {
+        "t": 20,
+        "x_sha256": "2272587e958ec69c1cc1b51c1c617e6a930e87d84583ea02e550072c2de9b88c"
+      },
+      {
+        "t": 17,
+        "x_sha256": "d0ae34f0d94acd4a87805e2327b6207ebf40439c508fe4f53b378b7c8a7a6eb9"
+      },
+      {
+        "t": 15,
+        "x_sha256": "3800ae0be2fe903174ff36a60777013ffcef2d80414b99bcb523395112d04666"
+      },
+      {
+        "t": 12,
+        "x_sha256": "b9b3e60089630fd1d5559be16ba95041514ed49b5c8dc9b09693f5afb33a29c0"
+      },
+      {
+        "t": 9,
+        "x_sha256": "e310db472993b32c47e63ae1590ffb76574ed66d43ae24931c47a0a84e5b8d8c"
+      },
+      {
+        "t": 7,
+        "x_sha256": "30b7d3a9668da01967530ec675030ad71aa646291dd9df61e473cbe59822b9d0"
+      },
+      {
+        "t": 4,
+        "x_sha256": "bc5289e4054c211754c5aa56afebde1ad40e50390ee70a4540feaca4c8c507ea"
+      },
+      {
+        "t": 1,
+        "x_sha256": "c3db0b9d14050c9177387ca7da03dbca94b0392f6b2f8485a88c829f1759b4d2"
+      }
+    ],
+    "output_sha256": "655764647d6bf9ba64be8ec164deabfbb1f3303ea1805418c35da8597cb0e411",
+    "mean": 0.5044138431549072,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "pred_v_minsnr_0": {
+    "denoiser_inputs": [
+      {
+        "t": 63,
+        "x_sha256": "aea42d255dd0fbd606246c20c1007fec7d548969939e7c800be4e5287bb06166"
+      },
+      {
+        "t": 60,
+        "x_sha256": "fa5fe0eeee7b881ea54b57ed4781b46b5696bb39b446b6368f2bda2a9a1bb851"
+      },
+      {
+        "t": 57,
+        "x_sha256": "887a8a01bafeaa09a6d44e32b131aa43d2d9a5ea717b81b68f258aa77106cd4e"
+      },
+      {
+        "t": 55,
+        "x_sha256": "89f909ddac6d74aa3cd4718b7f8447ddf7eb0d21da18b0942bd4ac2298593126"
+      },
+      {
+        "t": 52,
+        "x_sha256": "723de9d9e441d9116eed7a6f1f97c732bff9e04523e7716a4c41ab5bcad45958"
+      },
+      {
+        "t": 49,
+        "x_sha256": "b6fb895a290fd7394c42906af9ef891b55e4e7cc2e8936b7a0245cf2f9c525ef"
+      },
+      {
+        "t": 47,
+        "x_sha256": "42ec68527a83a0b5b90563f203b30fbb434380a925ad6c0b67fe9b27cee2d74c"
+      },
+      {
+        "t": 44,
+        "x_sha256": "9d23fb1e15eb644054323c40c81a2cc92f187309189729e6484c7cbc1477115a"
+      },
+      {
+        "t": 41,
+        "x_sha256": "1c27dfba63b23eeb9039ab8fdd51ff61f7ae79cf08e4c2e1fab2fa5577ad693c"
+      },
+      {
+        "t": 39,
+        "x_sha256": "acbee573e95d554ec9800aef3d02a48e5f8c34b6d747aff97710d7b3d3e38c83"
+      },
+      {
+        "t": 36,
+        "x_sha256": "4c629212889c855cb2b10ade9b40687d109ba3cade60d3534907dc8791a4001e"
+      },
+      {
+        "t": 33,
+        "x_sha256": "16ce30870b4bfb3ab0401de8dc0d0c7ac4df1f1125a0b55defa020ffeb466687"
+      },
+      {
+        "t": 31,
+        "x_sha256": "ec59b7adde4e5b7f5c550c567fc88bd6ee603216cae16cb1272004aa96d1597d"
+      },
+      {
+        "t": 28,
+        "x_sha256": "3b177f8e6156c29edd046c70d6a71b5045a38b7df0cdc84bc5a87c59adf3ffa9"
+      },
+      {
+        "t": 25,
+        "x_sha256": "b43c7e339d823ac052a062ab72b78da1547d2b0189cf1db93dce9cec491ce681"
+      },
+      {
+        "t": 23,
+        "x_sha256": "54760f3cf012d9391d4c9e1ec3c75ba127d71b31f7d9e09580a62d3e02080815"
+      },
+      {
+        "t": 20,
+        "x_sha256": "a5afbaf2777146544ca9899ab45bc98ab7a0c408277f28ceb8887a34893fd962"
+      },
+      {
+        "t": 17,
+        "x_sha256": "22f8dadb0770d7e064d37cafb25d39be2622fea1a42b9baac2d2e71dbe466c2e"
+      },
+      {
+        "t": 15,
+        "x_sha256": "59938547f68f16a2eb0b8564283a4a8b8f2da111b1560e84220c34193b78e040"
+      },
+      {
+        "t": 12,
+        "x_sha256": "cade1c06ccfc3fe1b73e6ca0bd9906d63bf1bc1ac5164fd67631041963628f93"
+      },
+      {
+        "t": 9,
+        "x_sha256": "c235cd9c18d991a01bd94dafef4d43b59e8d080880c9286f0f09fed0ef53d0a6"
+      },
+      {
+        "t": 7,
+        "x_sha256": "17c8ee54776fa91addb6deed9ad8c9cf7b367a8335636608b6e1e79cc60914b0"
+      },
+      {
+        "t": 4,
+        "x_sha256": "f22159f481d82a3bedb435e88bcf8fcd089a3386aab2d96ef3d6301d27a67737"
+      },
+      {
+        "t": 1,
+        "x_sha256": "330a8104f4417bc84023091602e1a1be6270e67a9e41485eddebcc54e8572101"
+      }
+    ],
+    "output_sha256": "abf5ce0f9825b2f8987e7a00b7ec0dec3778268cfbd6918208995a7dc6cacf68",
+    "mean": 0.4902714490890503,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "pred_v_minsnr_1": {
+    "denoiser_inputs": [
+      {
+        "t": 63,
+        "x_sha256": "aea42d255dd0fbd606246c20c1007fec7d548969939e7c800be4e5287bb06166"
+      },
+      {
+        "t": 60,
+        "x_sha256": "fa5fe0eeee7b881ea54b57ed4781b46b5696bb39b446b6368f2bda2a9a1bb851"
+      },
+      {
+        "t": 57,
+        "x_sha256": "887a8a01bafeaa09a6d44e32b131aa43d2d9a5ea717b81b68f258aa77106cd4e"
+      },
+      {
+        "t": 55,
+        "x_sha256": "89f909ddac6d74aa3cd4718b7f8447ddf7eb0d21da18b0942bd4ac2298593126"
+      },
+      {
+        "t": 52,
+        "x_sha256": "723de9d9e441d9116eed7a6f1f97c732bff9e04523e7716a4c41ab5bcad45958"
+      },
+      {
+        "t": 49,
+        "x_sha256": "b6fb895a290fd7394c42906af9ef891b55e4e7cc2e8936b7a0245cf2f9c525ef"
+      },
+      {
+        "t": 47,
+        "x_sha256": "42ec68527a83a0b5b90563f203b30fbb434380a925ad6c0b67fe9b27cee2d74c"
+      },
+      {
+        "t": 44,
+        "x_sha256": "9d23fb1e15eb644054323c40c81a2cc92f187309189729e6484c7cbc1477115a"
+      },
+      {
+        "t": 41,
+        "x_sha256": "1c27dfba63b23eeb9039ab8fdd51ff61f7ae79cf08e4c2e1fab2fa5577ad693c"
+      },
+      {
+        "t": 39,
+        "x_sha256": "acbee573e95d554ec9800aef3d02a48e5f8c34b6d747aff97710d7b3d3e38c83"
+      },
+      {
+        "t": 36,
+        "x_sha256": "4c629212889c855cb2b10ade9b40687d109ba3cade60d3534907dc8791a4001e"
+      },
+      {
+        "t": 33,
+        "x_sha256": "16ce30870b4bfb3ab0401de8dc0d0c7ac4df1f1125a0b55defa020ffeb466687"
+      },
+      {
+        "t": 31,
+        "x_sha256": "ec59b7adde4e5b7f5c550c567fc88bd6ee603216cae16cb1272004aa96d1597d"
+      },
+      {
+        "t": 28,
+        "x_sha256": "3b177f8e6156c29edd046c70d6a71b5045a38b7df0cdc84bc5a87c59adf3ffa9"
+      },
+      {
+        "t": 25,
+        "x_sha256": "b43c7e339d823ac052a062ab72b78da1547d2b0189cf1db93dce9cec491ce681"
+      },
+      {
+        "t": 23,
+        "x_sha256": "54760f3cf012d9391d4c9e1ec3c75ba127d71b31f7d9e09580a62d3e02080815"
+      },
+      {
+        "t": 20,
+        "x_sha256": "a5afbaf2777146544ca9899ab45bc98ab7a0c408277f28ceb8887a34893fd962"
+      },
+      {
+        "t": 17,
+        "x_sha256": "22f8dadb0770d7e064d37cafb25d39be2622fea1a42b9baac2d2e71dbe466c2e"
+      },
+      {
+        "t": 15,
+        "x_sha256": "59938547f68f16a2eb0b8564283a4a8b8f2da111b1560e84220c34193b78e040"
+      },
+      {
+        "t": 12,
+        "x_sha256": "cade1c06ccfc3fe1b73e6ca0bd9906d63bf1bc1ac5164fd67631041963628f93"
+      },
+      {
+        "t": 9,
+        "x_sha256": "c235cd9c18d991a01bd94dafef4d43b59e8d080880c9286f0f09fed0ef53d0a6"
+      },
+      {
+        "t": 7,
+        "x_sha256": "17c8ee54776fa91addb6deed9ad8c9cf7b367a8335636608b6e1e79cc60914b0"
+      },
+      {
+        "t": 4,
+        "x_sha256": "f22159f481d82a3bedb435e88bcf8fcd089a3386aab2d96ef3d6301d27a67737"
+      },
+      {
+        "t": 1,
+        "x_sha256": "330a8104f4417bc84023091602e1a1be6270e67a9e41485eddebcc54e8572101"
+      }
+    ],
+    "output_sha256": "abf5ce0f9825b2f8987e7a00b7ec0dec3778268cfbd6918208995a7dc6cacf68",
+    "mean": 0.4902714490890503,
+    "min": 0.0,
+    "max": 1.0
+  }
+}

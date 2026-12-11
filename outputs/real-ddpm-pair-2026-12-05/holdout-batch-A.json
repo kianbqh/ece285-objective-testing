@@ -1,0 +1,391 @@
+{
+  "label": "A",
+  "stage": "holdout",
+  "utc": "2026-12-05T12:23:41.644071+00:00",
+  "rows": [
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "eps",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "eps",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "x_0",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "x_0",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "mean",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "mse",
+      "mode": "mean",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 487,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "eps",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "eps",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "x_0",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "x_0",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "mean",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "mse",
+      "mode": "mean",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "eps",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "x_0",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "fixed-small",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "fixed-large",
+      "batch_shape": [
+        4
+      ],
+      "singles_shape": [
+        4
+      ],
+      "ok": true,
+      "max_abs": 0.0
+    },
+    {
+      "seed": 619,
+      "loss": "kl",
+      "mode": "mean",
+      "var": "learned",
+      "exception": "TypeError",
+      "stopped_at": "batch"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  ".gitignore": {
+    "git_blob": "7233e090e0a1f589b3e8a4cb73833dfa2e99d517",
+    "sha256": "a2f5a9ed2c777b1f643f15079c33c731e5cfb385095546bf7191d99475b593bc"
+  },
+  "README.md": {
+    "git_blob": "ae17b2bec1c52b196e77bdd5859798ebc028f8d0",
+    "sha256": "8b83fc91acaa7a9b0dff937f072b7cd6f94653a9ffb005c7e24fc19eeca329ef"
+  },
+  "assets/celeba_denoise_100.gif": {
+    "git_blob": "cc9ba68a8ae3de9914481536821baa9ce83f1326",
+    "sha256": "66567548c7b8a9d89de4dd4c59acd3918c6a864d7c94ab6005664e2a77fb93f2"
+  },
+  "assets/celeba_train_100.gif": {
+    "git_blob": "436142ac7f6ba5bea9aad3c6f71ccc758a87b16f",
+    "sha256": "89c76eeccc93d470cc640417d75f01e2b2eb2a513f9ef019a649e45d7d551086"
+  },
+  "assets/cifar10_denoise_100.gif": {
+    "git_blob": "23150563afa19a71cc5d8359cc41921fd3066469",
+    "sha256": "c5c681b360085f5267bbe6f3ad7dd8b7ecc4d467be6251e22f21d18ec5cb90eb"
+  },
+  "assets/cifar10_train_100.gif": {
+    "git_blob": "1c83846a4ac1807277f2664192b7b43b92cbcc8e",
+    "sha256": "5d41b000c1c78e4a902208637780cc90bb2c3f77958285c47b6f4036d735f878"
+  },
+  "assets/gaussian25.gif": {
+    "git_blob": "1549e6ce0dc786f37db965f2efe75c9e6b9f37de",
+    "sha256": "0a00cd7a8224ad75be33f00ead8fb30ee5a76b7c434febaf2fc847087de3dea1"
+  },
+  "assets/gaussian8.gif": {
+    "git_blob": "373d7c7f11708c8ce978bf5c300931ade4712863",
+    "sha256": "e33c698296436dea4e976e279b1cc90c458cf056d9ad6006066d7748c022dfd0"
+  },
+  "assets/swissroll.gif": {
+    "git_blob": "297643a7e39421efa95d1ef9e83baf4a4c53cc1b",
+    "sha256": "38a519d209004e33561703a181d022f1f25bbab084660d2d5215338aa29bb590"
+  },
+  "configs/celeba.json": {
+    "git_blob": "9540cfdff0b8d21a22d277f606d90051add27508",
+    "sha256": "f737d62b0ca372d7e16af59ac54367b09542e8e5a28b59126fd114890470e7b7"
+  },
+  "configs/cifar10.json": {
+    "git_blob": "3da7c86be64877aff29f76ae15e576a26a11d612",
+    "sha256": "40d64b74c4d8468d4801a8627d786ad02693532e273dea6eb2b877ab33c0756c"
+  },
+  "ddpm_torch/__init__.py": {
+    "git_blob": "dcee3e25a8c0a7c69b308e286c655714b2c84de5",
+    "sha256": "ffde6e021451c5d1580b25b7f18ce3214dce1730483ec0e54b312f1517caf6f6"
+  },
+  "ddpm_torch/datasets.py": {
+    "git_blob": "cfecf5b8ebd202fe37206913fbbd2cdc462ccaac",
+    "sha256": "c5c3c7945a2938e7a1a719a4ca45de996aabb454589dd062a55be3bdea7a9a8f"
+  },
+  "ddpm_torch/diffusion.py": {
+    "git_blob": "a0c699a1053275ad8367c5807271c986acf5d004",
+    "sha256": "b483d0bd79bb02849778d7f0a22b44da4ec8cc9f3bc70adb089d828735740644"
+  },
+  "ddpm_torch/functions.py": {
+    "git_blob": "af3bcaacd83987c8efa3ca93a779cecf708d2afc",
+    "sha256": "9ef75fbcd7adf2c233cb75d5d671f25dc6a505dcb4f621c098fe4dff73255af2"
+  },
+  "ddpm_torch/metrics/fid_score.py": {
+    "git_blob": "0ad37684f322cad92d9bc4eceeb88a6ab46cd384",
+    "sha256": "1e1dc084fe81705c31460d8e8ae8eaacb9b62cdb7ad1f92ea190739e32cf0cb7"
+  },
+  "ddpm_torch/metrics/inception.py": {
+    "git_blob": "34bdb2152f96f511978df1b44bc290e8984c5ce3",
+    "sha256": "5fb6d383c5da539bb9a472ab5529acd2cec4a3ed55e71112dbbbedbdcd5a3487"
+  },
+  "ddpm_torch/models/unet.py": {
+    "git_blob": "37044f04ceff1519e5a012f6e204059fd5e2f4ec",
+    "sha256": "dee6cdfade449c8511f460d19e85534727315fc1555fd93c0813dddcbea1ab72"
+  },
+  "ddpm_torch/modules.py": {
+    "git_blob": "65647be570827fe05ae3d397c5bb86f5a8b9e006",
+    "sha256": "c80a2d3c73789cc2fac71a0ee1d5935d572c68ca71dfb26e3564183e51091498"
+  },
+  "ddpm_torch/toy/__init__.py": {
+    "git_blob": "a56ee34237fcb8ab3521f8299fabc56ccf416732",
+    "sha256": "694551a3bcac12e7caed167c1a3c33ed23131c3c8b81c466ce4e07c6f6e0c8b1"
+  },
+  "ddpm_torch/toy/diffusion.py": {
+    "git_blob": "0bb3736d051790f91e1727da183eb08fb3b3e5b4",
+    "sha256": "a13aaef50e3e6a4313e660045f38d3e27cb4d9e1a398e4224be244ed28e7ac55"
+  },
+  "ddpm_torch/toy/toy_data.py": {
+    "git_blob": "a478a1df6e86a9ffd5bf96b114c85c074868ff4a",
+    "sha256": "9bf023024ea4d83abae05508e9dc4c8a6dfcdd0dde45b100e1e5147e278dd19a"
+  },
+  "ddpm_torch/toy/toy_model.py": {
+    "git_blob": "40cfd621087e0ba76364734d5b0f20fb5342f32f",
+    "sha256": "9ef0ea020c4e9edad309a417eea360e1e1ff367306fe9a073dd6c2865af9b2aa"
+  },
+  "ddpm_torch/toy/toy_utils.py": {
+    "git_blob": "add7005d9f4b840ef6aff08e28ea726f17e2c648",
+    "sha256": "70088703f057ed88022155b6777a4df8abbf9e0fbef5fd86b693e9c1b57d0ebd"
+  },
+  "ddpm_torch/train_utils.py": {
+    "git_blob": "677e66a25aa846b9a3313f8b32660648998cd508",
+    "sha256": "99373bfbd2089f3511cc0f3f977a799e260c3739f25475da42b858adcd54e8f8"
+  },
+  "ddpm_torch/utils.py": {
+    "git_blob": "706f5e7ee583c715f703173c9c0661f84ad05635",
+    "sha256": "6419e18713aa6746a50d1013f1bb039a9fc9f4fde4e7b9a4f1f367fc6f5b5a1c"
+  },
+  "train.py": {
+    "git_blob": "fddeb350b3c9b9fed85a2003bfa80e2fd091603d",
+    "sha256": "1c3db346420806e903d89dc7e4b5602bb8306574da5afb12832ca7d6d577e1aa"
+  },
+  "train_toy.py": {
+    "git_blob": "de67dc9189b5cc963b886ca6fb378d0549c33a7d",
+    "sha256": "998b8fad69583c61c562088fdce5537ad033f6aaaa38a38e6ce7353362a7cabf"
+  }
+}

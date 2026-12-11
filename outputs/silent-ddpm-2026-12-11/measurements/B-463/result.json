@@ -1,0 +1,99 @@
+{
+  "label": "B",
+  "seed": 463,
+  "objective": "pred_noise",
+  "min_snr": true,
+  "steps": 2000,
+  "batch": 64,
+  "initial_sha256": "995386f35c515523b90181e265d7ad6958de74bb7a66d64c58cde355dd3794b0",
+  "paired_stream_sha256": {
+    "1": [
+      "26f1a55c33ae2300d47224bd90ca1fad9e6a357272ce1e8490c0711e285b73a2",
+      "292cc6143787e2de20568f3bdb9d192f813ddfd8780d1ae73a0f6018ae8783c7",
+      "98961b50c6c629cab5784a33e0940003e84281830742b359cee489169044be52"
+    ],
+    "2000": [
+      "dc7c8589c97df3a2e6d35c3f8331a801adda55aae0f5d4d925e03e56b6455fa8",
+      "666ac36ad164b525299d517a043a032878d08bfefa60c42fd0da6e8738754e72",
+      "dd63e1f822383631c4a8133e06d6a3f770ff796d2144d96200f0e5c665d2b5b6"
+    ]
+  },
+  "train_seconds": 55.0619999999999,
+  "total_seconds": 60.82800000000043,
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "torch": "2.6.0+cu124",
+  "validation": [
+    {
+      "step": 1,
+      "unweighted_validation_mse": 1.0747907161712646
+    },
+    {
+      "step": 200,
+      "unweighted_validation_mse": 0.24026083946228027
+    },
+    {
+      "step": 400,
+      "unweighted_validation_mse": 0.12445129454135895
+    },
+    {
+      "step": 600,
+      "unweighted_validation_mse": 0.09283866733312607
+    },
+    {
+      "step": 800,
+      "unweighted_validation_mse": 0.0794343426823616
+    },
+    {
+      "step": 1000,
+      "unweighted_validation_mse": 0.07228869944810867
+    },
+    {
+      "step": 1200,
+      "unweighted_validation_mse": 0.06746425479650497
+    },
+    {
+      "step": 1400,
+      "unweighted_validation_mse": 0.06390880793333054
+    },
+    {
+      "step": 1600,
+      "unweighted_validation_mse": 0.061126839369535446
+    },
+    {
+      "step": 1800,
+      "unweighted_validation_mse": 0.058945465832948685
+    },
+    {
+      "step": 2000,
+      "unweighted_validation_mse": 0.05711604654788971
+    }
+  ],
+  "score": {
+    "metric": "Frechet distance in frozen MNIST classifier features",
+    "feature_dim": 128,
+    "feature_fd": 107.99625376868107,
+    "n_generated": 2048,
+    "n_real": 10000,
+    "sample_pixel_mean": 0.20771326533038667,
+    "declared_pixel_scale": "unit",
+    "classifier_sha256": "1edbd8a8a3825d34a0ded82332f6c754bc318fe89643eb67c2a080e5be08bcf4",
+    "reference_float32_sha256": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165",
+    "generated_float32_sha256": "12925a4e123261ced4801210543e2afcadd40881891bca428979c46ddc483f13"
+  },
+  "loss": {
+    "updates": 2000,
+    "finite": true,
+    "window": 200,
+    "first": 0.1223601147532463,
+    "last": 0.029545330284163354,
+    "median": 0.0343316774815321,
+    "minimum": 0.023288847878575325,
+    "maximum": 0.9155980348587036,
+    "stable": true
+  },
+  "sampler": "upstream DDIM eta=0, 24 steps",
+  "sampling_seed": 702041,
+  "samples": 2048,
+  "sampling_rng_start_sha256": "cd67f19cc5ec5e90b80b28c7bed91386f49e002d4f4f488d62f6b1a7ee91fa46",
+  "sampling_rng_end_sha256": "cf31468df53cda1a83102a53f5b5ad37b90d3171f5ea4d055aed4406ab0d49cf"
+}

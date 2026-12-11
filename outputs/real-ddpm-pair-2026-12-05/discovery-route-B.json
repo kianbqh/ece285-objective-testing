@@ -1,0 +1,1114 @@
+{
+  "label": "B",
+  "stage": "discovery",
+  "utc": "2026-12-05T12:23:08.166223+00:00",
+  "rows": [
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.03742075711488724,
+        0.03369196131825447,
+        0.12988923490047455
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.03742075711488724,
+        0.03369196131825447,
+        0.12988923490047455
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.03742075711488724,
+        0.03369196131825447,
+        0.12988923490047455
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        28.499773025512695,
+        12.01167106628418,
+        5.041153430938721
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        28.499773025512695,
+        12.01167106628418,
+        5.041153430938721
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 73,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        28.499773025512695,
+        12.01167106628418,
+        5.041153430938721
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.026042094454169273,
+        0.07290533930063248,
+        0.14955827593803406
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.026042094454169273,
+        0.07290533930063248,
+        0.14955827593803406
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.026042094454169273,
+        0.07290533930063248,
+        0.14955827593803406
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        21.10686683654785,
+        4.482810974121094,
+        5.804531574249268
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        21.10686683654785,
+        4.482810974121094,
+        5.804531574249268
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 191,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        21.10686683654785,
+        4.482810974121094,
+        5.804531574249268
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "eps",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        3.1165547370910645,
+        0.0,
+        0.0
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "x_0",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "exception": "AttributeError",
+          "missing_attribute": "ndim",
+          "receiver_type": "function"
+        }
+      ],
+      "ok": false,
+      "exception": "AttributeError",
+      "missing_attribute": "ndim",
+      "receiver_type": "function",
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": null,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.040277883410453796,
+        0.08273645490407944,
+        0.12898042798042297
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": true,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.040277883410453796,
+        0.08273645490407944,
+        0.12898042798042297
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "mse",
+      "force_clip": false,
+      "calls": [],
+      "ok": true,
+      "values": [
+        0.040277883410453796,
+        0.08273645490407944,
+        0.12898042798042297
+      ],
+      "network_calls": 1
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": null,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        31.27313995361328,
+        5.087307929992676,
+        5.005881309509277
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": true,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": true,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "Tensor"
+          ]
+        }
+      ],
+      "ok": true,
+      "values": [
+        31.27313995361328,
+        5.087307929992676,
+        5.005881309509277
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    },
+    {
+      "seed": 359,
+      "kind": "mean",
+      "loss": "kl",
+      "force_clip": false,
+      "calls": [
+        {
+          "requested_clip": false,
+          "requested_pred": true,
+          "used_clip": false,
+          "types": [
+            "Tensor",
+            "Tensor",
+            "Tensor",
+            "function"
+          ],
+          "callable_matches_identity": true
+        }
+      ],
+      "ok": true,
+      "values": [
+        31.27313995361328,
+        5.087307929992676,
+        5.005881309509277
+      ],
+      "network_calls": 1,
+      "requested_x0_return": {
+        "types": [
+          "Tensor",
+          "Tensor",
+          "Tensor",
+          "function"
+        ],
+        "callable_matches_identity": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "utc": "2026-12-11T14:12:56.200847+00:00",
+  "selected": {
+    "objective": "pred_noise",
+    "min_snr": true,
+    "A": [
+      1.0000000707805157,
+      1.0000000707805157,
+      1.0000000707805157,
+      2.904941700398922,
+      14.572753012180328,
+      250.82807540893555
+    ],
+    "reference_matches_A": 0,
+    "B": [
+      0.003158401887048967,
+      0.11765326489694417,
+      0.6236447021365166,
+      1.0000000707805157,
+      1.0000000707805157,
+      1.0000000707805157
+    ],
+    "reference_matches_B": 12,
+    "normalized_total_variation": 0.6603026356988361,
+    "relative_scale_difference": 0.9861983894531462
+  },
+  "profiles": [
+    {
+      "objective": "pred_noise",
+      "min_snr": true,
+      "A": [
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        2.904941700398922,
+        14.572753012180328,
+        250.82807540893555
+      ],
+      "reference_matches_A": 0,
+      "B": [
+        0.003158401887048967,
+        0.11765326489694417,
+        0.6236447021365166,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157
+      ],
+      "reference_matches_B": 12,
+      "normalized_total_variation": 0.6603026356988361,
+      "relative_scale_difference": 0.9861983894531462
+    },
+    {
+      "objective": "pred_noise",
+      "min_snr": false,
+      "A": [
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157
+      ],
+      "reference_matches_A": 12,
+      "B": [
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157,
+        1.0000000707805157
+      ],
+      "reference_matches_B": 12,
+      "normalized_total_variation": 0.0,
+      "relative_scale_difference": 0.0
+    },
+    {
+      "objective": "pred_v",
+      "min_snr": true,
+      "A": [
+        0.9993688203394413,
+        0.97701046615839,
+        0.8891032077372074,
+        1.8374213948845863,
+        3.7227140739560127,
+        4.902278073132038
+      ],
+      "reference_matches_A": 0,
+      "B": [
+        0.003156408274662681,
+        0.11494845384731889,
+        0.55448436178267,
+        0.6325157824903727,
+        0.25545720709487796,
+        0.01954437611857429
+      ],
+      "reference_matches_B": 12,
+      "normalized_total_variation": 0.5466424663652892,
+      "relative_scale_difference": 0.881443658825382
+    },
+    {
+      "objective": "pred_v",
+      "min_snr": false,
+      "A": [
+        0.9993688203394413,
+        0.97701046615839,
+        0.8891032077372074,
+        0.6325157824903727,
+        0.25545720709487796,
+        0.01954437611857429
+      ],
+      "reference_matches_A": 12,
+      "B": [
+        0.9993688203394413,
+        0.97701046615839,
+        0.8891032077372074,
+        0.6325157824903727,
+        0.25545720709487796,
+        0.01954437611857429
+      ],
+      "reference_matches_B": 12,
+      "normalized_total_variation": 0.0,
+      "relative_scale_difference": 0.0
+    }
+  ],
+  "input_sha256": {
+    "objective_A_l2.json": "5dcb13ab67e442089f83f134945e8ab5754e35204ed6f343c21b0081e0315625",
+    "objective_B_l2.json": "fd44b95fec2218dd09c47e1dad69c6d42c5bd6fb52262a70205c9ce1289911f3",
+    "01-protocol.md": "349d65530d9eb4747bb57389c27bcd1d1d88c33fdc0fcf4030e98f1b0393a60f",
+    "02-training-plan.md": "7a296e5bfe09d9ae235dab55dbbc16840b46279c06e5524becd867ce2f415575",
+    "objective_probe.py": "5d1e9fd9a17c370e4db55ab1525205ca70ad28156bfce24f815dcdba68ddf0db",
+    "train_pair.py": "453f2cf633ca327d462d6e63827cc47483ec57c6b73d7f298d8d95a5025b79cf",
+    "mnist_scoring.py": "ed6625ab1d07536e28f47fe9d771dd73d7dcc2db206d24dd0201cdc32875a4e6",
+    "paired_metrics.py": "cdefb2996a52a894f73eccff0f10af46ffd69b944c19800e19fac5e9a94ff5ab",
+    "target_api.py": "e0e2df26c83605f49433e1967671424e08c638b4fe2ee38adfefce95c02b3447",
+    "choose_config.py": "161a0b7283e763463984bb1e98ccec7a0bc1e423cdc3a9e09b6965c96e257045"
+  }
+}

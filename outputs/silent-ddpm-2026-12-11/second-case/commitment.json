@@ -1,0 +1,5 @@
+{
+  "algorithm": "SHA-256",
+  "commitment_sha256": "0e1123cd66daae187d648cb5675168357150b93c925b6f751e6e721db22f36e7",
+  "recompute": "sha256(raw bytes of disclosed key.json), then verify each raw source/adapter hash in key"
+}

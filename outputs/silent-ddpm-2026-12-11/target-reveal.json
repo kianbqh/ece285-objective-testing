@@ -1,0 +1,13 @@
+{
+  "fixed": "b8f8e4072d86321808488d31e2442a1c1604b572",
+  "historical_directions_measured": false,
+  "labels": {
+    "A": "e6f2d01d453fc2597881ca477bdd7d545f93490a",
+    "B": "b8f8e4072d86321808488d31e2442a1c1604b572"
+  },
+  "locked_utc": "2026-12-11T13:59:44.785669+00:00",
+  "parent": "e6f2d01d453fc2597881ca477bdd7d545f93490a",
+  "reason": "A maintainer-attributed correction on the native training path with a same-implementation control configuration, both revisions executable without mutating source. No trial runs or quality metrics were used to choose or assign the material.",
+  "repository": "https://github.com/lucidrains/denoising-diffusion-pytorch",
+  "salt": "1bc5a5b738edfb92a5578ec1db7916c63b3e29f066904ddae6240d053df439bd"
+}

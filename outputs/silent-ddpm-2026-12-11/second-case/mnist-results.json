@@ -1,0 +1,50 @@
+{
+  "checkpoint_sha256": "803b438f35fe04824a979bd281994c9522133022acd9d6f8b82536610d598f33",
+  "classifier_sha256": "1edbd8a8a3825d34a0ded82332f6c754bc318fe89643eb67c2a080e5be08bcf4",
+  "reference_1000": {
+    "nearest_real_feature_distance": 8.572063446044922,
+    "mean_confidence": 0.9835901856422424,
+    "pixel_mean": 0.13128270208835602,
+    "n_images": 1000
+  },
+  "n_reference": 1000,
+  "condition": "ignored; the course model is unconditional",
+  "rows": {
+    "A-17": {
+      "nearest_real_feature_distance": 9.111005783081055,
+      "mean_confidence": 0.9264416098594666,
+      "pixel_mean": 0.13921545445919037,
+      "n_images": 8
+    },
+    "B-17": {
+      "nearest_real_feature_distance": 10.34031867980957,
+      "mean_confidence": 0.4960058629512787,
+      "pixel_mean": 0.13354666531085968,
+      "n_images": 8
+    },
+    "A-29": {
+      "nearest_real_feature_distance": 14.364391326904297,
+      "mean_confidence": 0.7730861306190491,
+      "pixel_mean": 0.1395239382982254,
+      "n_images": 8
+    },
+    "B-29": {
+      "nearest_real_feature_distance": 11.576056480407715,
+      "mean_confidence": 0.5846142172813416,
+      "pixel_mean": 0.24775347113609314,
+      "n_images": 8
+    },
+    "A-43": {
+      "nearest_real_feature_distance": 10.404865264892578,
+      "mean_confidence": 0.959869384765625,
+      "pixel_mean": 0.1391671597957611,
+      "n_images": 8
+    },
+    "B-43": {
+      "nearest_real_feature_distance": 9.147748947143555,
+      "mean_confidence": 0.4935031831264496,
+      "pixel_mean": 0.04731539264321327,
+      "n_images": 8
+    }
+  }
+}

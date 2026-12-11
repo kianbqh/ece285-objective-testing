@@ -1,0 +1,36 @@
+{
+  "revision_evidence": {
+    "A": {
+      "revision": "7ed02a0e11853de8d1eddb72cc44959cbabd22fe",
+      "role": "fixed",
+      "raw_sha256": "c058752fce1a34030405b0b56748f69502c9db579c22c560261638a8bfa15343",
+      "derived_sha256": "fd616ae53be66841a89754ec5f0858c0d73dabef5b3d1073472e194bf60f3bbd",
+      "runtime_matches_derived": true
+    },
+    "B": {
+      "revision": "fd20ec844ac2dc7eeaea1f55151a002f0526460c",
+      "role": "parent",
+      "raw_sha256": "37fa70c865cc0a84590676e16f9a7ca7ba8003c48ab1bc0e6a4e8160ce2532d9",
+      "derived_sha256": "dd0f49b5e213a3c1a0b2e9c74926255ad8952504d33cd71c1a2b1d14595958c4",
+      "runtime_matches_derived": true
+    }
+  },
+  "direct_parent": "fd20ec844ac2dc7eeaea1f55151a002f0526460c",
+  "verified_hashes": {
+    "blind-verdict.md": "3db91c45fa42f94dcdbe78241a8ea180f7b649dc3f67efd9000d883864044d65",
+    "mnist-results.json": "cf05c33c68badc6a720c43c1879b3d870cc945f8d831c324467993eccc1716c5",
+    "key.json": "0e1123cd66daae187d648cb5675168357150b93c925b6f751e6e721db22f36e7",
+    "case_api.py": "e7be3ca0337a0713f0561313120b751c04ca157e21fbef2ddf3a6d2fc3743747",
+    "public-interface.md": "d404e2ed927eeb0676cbf7f7f11592fc0d09c5d79b3c2d4c33300d229d507206"
+  },
+  "raw_source_sha256_after_excluding_only_sample_function": "f6c1cd7821f2bcb8f9f65ae6c9a006dc9db78105b961b44b1e7bbdd7492d0610",
+  "full_commit_files": [
+    "A\t.gitignore",
+    "M\tREADME.md",
+    "M\tdiffuser_CIFAR_MNIST_Jan_23_25.py",
+    "A\tdiffuser_optimized_Oct_25_25.py",
+    "A\tdiffuser_plot_loss_Oct_25_25.py",
+    "A\tdiffusers_requirements.txt"
+  ],
+  "prior_smoke_check": "Within each version, five-step paired native sample() output equalled manually iterated instrumented step() bitwise on CPU (two 28x28 items)."
+}

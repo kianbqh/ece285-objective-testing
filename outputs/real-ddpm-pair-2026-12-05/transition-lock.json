@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-05T12:21:42.2205774Z",
+  "before": "first behavioral evaluation",
+  "digests": {
+    "transition-protocol.md": "34c4bf04977cb2532cff7f59fa14b6d1345d44cb11a81301252a31653d19297e",
+    "transition_probe.py": "89097f9d4e5014ed95a966713a6add9ad9dd89ffd28c50249b6723dd2e97d199",
+    "oracle.py": "254a3a38fcb3a87d15ebc972faf33e6c27afa35f4ea33bbcde37b80092d9f424",
+    "target_api.py": "ecfc9b2a593f08aa919473a76e3fee1a665202f0bf703291bd34706082f0df94",
+    "public-interface.md": "69375448be96a63c901ee4c5ee101263599021ff6865bb06898c8d9643612747"
+  }
+}

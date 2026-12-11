@@ -1,0 +1,117 @@
+{
+  "phase": "finished",
+  "commit": "1bc7bbbdc414d83d4abf2ad8cc1446dc36c4e4d5",
+  "seed": 104729,
+  "t": [
+    7,
+    83
+  ],
+  "shape": [
+    2,
+    1,
+    8,
+    8
+  ],
+  "native_model": {
+    "in_channels": 1,
+    "model_channels": 32,
+    "out_channels": 1,
+    "num_res_blocks": 1,
+    "attention_resolutions": [],
+    "dropout": 0.0,
+    "channel_mult": [
+      1,
+      2
+    ]
+  },
+  "parameters": 651041,
+  "optimizer": "SGD",
+  "lr": 0.001,
+  "torch": "2.6.0+cpu",
+  "device": "CPU float32",
+  "reference": "independent float64 forward mixture, float32 native U-Net, float64 reference loss",
+  "before": {
+    "native_losses": [
+      0.9995553493499756,
+      0.6745429635047913
+    ],
+    "reference_losses": [
+      0.999555384843015,
+      0.6745429178188295
+    ],
+    "xt": {
+      "max_absolute_error": 1.0089583091232868e-07,
+      "elements": 128,
+      "primary_violations": 0,
+      "strict_violations": 128
+    },
+    "t_match": true,
+    "prediction": {
+      "max_absolute_error": 0.0,
+      "elements": 128,
+      "primary_violations": 0,
+      "strict_violations": 0
+    },
+    "native_prediction_max_abs": 0.0,
+    "per_example_loss": {
+      "max_absolute_error": 4.56859617914418e-08,
+      "elements": 2,
+      "primary_violations": 0,
+      "strict_violations": 2
+    },
+    "gradients": {
+      "parameter_tensors": 110,
+      "connected_in_both": 110,
+      "native_nonzero_tensors": 2,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "primary_violations": 0,
+      "strict_violations": 240,
+      "compared_elements": 651041,
+      "exceptions": {}
+    }
+  },
+  "pre_step_replay_equal": true,
+  "after": {
+    "native_losses": [
+      0.9942566156387329,
+      0.6653246879577637
+    ],
+    "reference_losses": [
+      0.9942566596643501,
+      0.6653246938495395
+    ],
+    "xt": {
+      "max_absolute_error": 1.0089583091232868e-07,
+      "elements": 128,
+      "primary_violations": 0,
+      "strict_violations": 128
+    },
+    "t_match": true,
+    "prediction": {
+      "max_absolute_error": 7.450580596923828e-09,
+      "elements": 128,
+      "primary_violations": 0,
+      "strict_violations": 105
+    },
+    "native_prediction_max_abs": 0.02863367274403572,
+    "per_example_loss": {
+      "max_absolute_error": 4.402561715188824e-08,
+      "elements": 2,
+      "primary_violations": 0,
+      "strict_violations": 2
+    },
+    "gradients": {
+      "parameter_tensors": 110,
+      "connected_in_both": 110,
+      "native_nonzero_tensors": 38,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "primary_violations": 0,
+      "strict_violations": 6840,
+      "compared_elements": 651041,
+      "exceptions": {}
+    }
+  },
+  "mean_loss_change_on_same_batch": -0.007258504629135132,
+  "outcome": "pass",
+  "saved_utc": "2026-12-05T12:13:07.708666+00:00"
+}

@@ -1,0 +1,2074 @@
+{
+  "label": "B",
+  "stage": "holdout",
+  "utc": "2026-12-05T12:23:39.494322+00:00",
+  "probe_sha256": "89097f9d4e5014ed95a966713a6add9ad9dd89ffd28c50249b6723dd2e97d199",
+  "protocol_sha256": "34c4bf04977cb2532cff7f59fa14b6d1345d44cb11a81301252a31653d19297e",
+  "oracle_sha256": "254a3a38fcb3a87d15ebc972faf33e6c27afa35f4ea33bbcde37b80092d9f424",
+  "batches": [
+    {
+      "seed": 487,
+      "shape": [
+        4,
+        2,
+        6,
+        7
+      ],
+      "t": [
+        0,
+        3,
+        8,
+        16
+      ],
+      "checks": [
+        {
+          "name": "q.sample",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 6.503411453806507e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 2.451092884214745e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6062596808197327e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.log_var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 4.705170187478207,
+          "status": "differ"
+        },
+        {
+          "name": "q_posterior.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 1.6505939059996422e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q_posterior.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "q_posterior.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 1.6837810701275657e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 4.8961362963950705e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 1.6837810701275657e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 4.8961362963950705e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.eps.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 1.6365740096446757e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 1.6365740096446757e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.x_0.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.x0",
+          "required": true,
+          "status": "unobserved"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 4.683837219743303e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.returned_mean_equals_direct_prediction",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.returned_mean_equals_clipped_posterior",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.5757731412302591,
+          "status": "differ"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.x0",
+          "required": true,
+          "status": "unobserved"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 4.683837219743303e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.returned_mean_equals_direct_prediction",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.returned_mean_equals_clipped_posterior",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.5757731412302591,
+          "status": "differ"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.mean.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        }
+      ]
+    },
+    {
+      "seed": 619,
+      "shape": [
+        4,
+        2,
+        9,
+        10
+      ],
+      "t": [
+        0,
+        3,
+        8,
+        16
+      ],
+      "checks": [
+        {
+          "name": "q.sample",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 7.072365448834717e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 2.4500728557086404e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6062596808197327e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q.log_var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 4.705170187478207,
+          "status": "differ"
+        },
+        {
+          "name": "q_posterior.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 1.7535481955377463e-08,
+          "status": "pass"
+        },
+        {
+          "name": "q_posterior.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "q_posterior.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 1.5020484989136662e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 4.3696103846357914e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 1.5020484989136662e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 4.3696103846357914e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.eps.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.eps.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 1.7030784338345484e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "AttributeError"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 1.7030784338345484e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.x_0.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.x_0.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.x0",
+          "required": true,
+          "status": "unobserved"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip0.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 4.860098634651422e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.returned_mean_equals_direct_prediction",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.returned_mean_equals_clipped_posterior",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.5793785285476538,
+          "status": "differ"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.6330709701195545e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 1.086236567360288e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-small.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.x0",
+          "required": true,
+          "status": "unobserved"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.mean",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip0.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.x0",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 4.860098634651422e-07,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.returned_mean_equals_direct_prediction",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.returned_mean_equals_clipped_posterior",
+          "required": false,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.5793785285476538,
+          "status": "differ"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.var",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 2.682209010451686e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.log_var_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 8.91646250167355e-08,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.fixed-large.clip1.log_and_var_consistent_interior",
+          "required": true,
+          "returned_shape": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip0.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        },
+        {
+          "name": "p.mean.learned.clip1.denoiser_input",
+          "required": true,
+          "returned_shape": [
+            4,
+            2,
+            9,
+            10
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip1.denoiser_time",
+          "required": true,
+          "returned_shape": [
+            4
+          ],
+          "max_abs": 0.0,
+          "status": "pass"
+        },
+        {
+          "name": "p.mean.learned.clip1.interface",
+          "required": true,
+          "status": "exception",
+          "error": "TypeError"
+        }
+      ]
+    }
+  ],
+  "required_counts": {
+    "differ": 2,
+    "exception": 20,
+    "pass": 156,
+    "unobserved": 4
+  }
+}
