@@ -3,7 +3,7 @@
 \section{Detailed proofs and rounding}\label{app:proofs}
 \renewcommand{\thelemma}{A.\arabic{lemma}}\renewcommand{\thecorollary}{A.\arabic{corollary}}\renewcommand{\theremark}{A.\arabic{remark}}\renewcommand{\theequation}{A.\arabic{equation}}\setcounter{equation}{0}
 
-The appendices are supplementary material. Section~\ref{sec:theory} gives the complete statements and proofs; this appendix repeats them with every assumption spelled out, tabulates the predicted outcome of each catalog variant, and adds the rounding analysis. All statements are about exact arithmetic except Section~\ref{app:rounding}.
+Section~\ref{sec:theory} summarizes the two relations. Here we give their assumptions, prove the residual identities and derive the predicted outcomes for each catalog entry. All statements use exact arithmetic except in Section~\ref{app:rounding}.
 
 \subsection{Setting}
 
@@ -54,7 +54,7 @@ Proposition~\ref{prop:vae}. The two rules compare the candidate at two values $\
 \text{encoder rule:}\quad &r_{\mathrm{enc}}=\hat G_\phi(\beta_2)-\hat G_\phi(\beta_1)-(\beta_2-\beta_1)\nabla_\phi\Kref.\label{eq:renc}
 \end{align}
 
-\begin{sharpened}{Proposition~\ref{prop:vae}, detailed}
+\begin{proposition}[The VAE gradient identities]\label{prop:vae}
 Under Assumption V, for any candidate and any $\beta_1\neq\beta_2$:
 \begin{enumerate}
 \item[(a)] \emph{Residual identity.} $r_{\mathrm{dec}}=E_\theta(\beta_2)-E_\theta(\beta_1)$ and
@@ -70,7 +70,7 @@ relations exactly, however far it is from the declared loss.
 following are equivalent: the relations hold at one pair $\beta_1\neq\beta_2$; they hold at every pair;
 $G^{(1)}_\theta=0$ and $G^{(1)}_\phi=\nabla_\phi\Kref$.
 \end{enumerate}
-\end{sharpened}
+\end{proposition}
 
 \begin{proof}
 (a) By \eqref{eq:excess}, $\hat G_\theta=E_\theta$, so \eqref{eq:rdec} is already the stated difference. For the
@@ -223,7 +223,7 @@ The rule's expected side,
 $\Delta_{\mathrm{exp}}=-\frac2N\nabla_\theta\sum_iw_{t_i}\langle p_i,\delta_i\rangle=-\frac2N\sum_iw_{t_i}J_i^\top\delta_i$
 with $N=BP$, is computed by our code from the candidate's returned prediction, which keeps its graph.
 
-\begin{sharpened}{Proposition~\ref{prop:ddpm}, detailed}
+\begin{proposition}[The fixed-input DDPM identity]\label{prop:ddpm}
 Under Assumption D, let $c_i=\lambda_i\kappa_i-w_{t_i}/N$.
 \begin{enumerate}
 \item[(a)] \emph{Residual identity.} For a faithful candidate, $r(\delta)=-2\sum_ic_iJ_i^\top\delta_i$. For a
@@ -238,7 +238,7 @@ $w_{t_i}/N$) or $J_i^\top M_i=0$ (no masked output of example $i$ depends on $\t
 through $x_t$ and $t$, and not on $\theta$, changes neither $\kappa_i$ nor the residual. This rule never detects
 such errors, a constant bias among them.
 \end{enumerate}
-\end{sharpened}
+\end{proposition}
 
 \begin{proof}
 (a) By Assumption D the prediction $p_i$ and the Jacobians $J_i$ and $\tilde J_i$ are the same before and after

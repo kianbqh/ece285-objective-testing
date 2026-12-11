@@ -48,41 +48,28 @@ University of California, San Diego\\
 \maketitle
 
 \begin{abstract}
-A generative model's loss code can optimize the wrong objective while training runs normally and the loss decreases. We ask whether such \emph{silent objective errors} can be caught before the first optimizer step. For the $\beta$-VAE and noise-prediction DDPM losses we compare conventional checks, an independent reference implementation of the declared objective (M), and metamorphic relation tests (C1) derived from the objective's structure, and we prove what each relation certifies and cannot see. On 8 single-term errors we planted and 8 correct variants, C1 detects 6 errors and misses exactly the cases the propositions predict; M, which assumes a correct and independent declaration, detects all 8, as it must by construction, with no false alarms in 3,248 correct-variant probes. Through AI-written adapters of 64 and 36 lines, the frozen checks reproduce their verdicts on pinned versions of Pythae and lucidrains, except that C1's precondition fails on lucidrains' float32 schedule. In paired MNIST training, six of the eight errors raise no training-loss alarm beyond those of correct runs; two of these did little damage in our runs and three are visible on inspection, but one, a target bias of 0.01, barely changes validation error while more than doubling the Fr\'echet distance (FD) of generated digits. Three scalar loss queries measure such a uniform bias, and subtracting it at sampling time brings FD back within the range of the three clean models, which shows, as a diagnostic rather than a repair, that the bias explains the damage. The practical message is to compare a loss with its declared formula at step 0.
+A loss can decrease while a generative model learns the wrong target. We tested whether that error could be found before training by fixing the model, data and noise and checking the loss and gradients against the declared objective. Across eight planted errors in $\beta$-VAEs and noise-prediction DDPMs, numerical gradient checks detected two, gradient relations detected six, and an independent implementation of the formula detected all eight. The reference also detected the eight changes in two external libraries. In paired MNIST runs, shifting the diffusion target by $0.01$ left validation noise MSE near $0.021$, yet the feature distance of generated digits rose from 21--26 to 52--65. Three loss evaluations estimated the shift. Subtracting it at each sampling step restored the distance to the clean range without retraining. Two historical versions produced identical training traces on a known mixture. Their samplers turned the same frozen MNIST denoiser's predictions into digits in one version and speckle in the other. A one-step test located the error in its reverse mean before we inspected the maintainer's patch. The training objective and the sampling update each need their own reference.
 \end{abstract}
 
-%=====================================================================
 \section{Introduction}
-%=====================================================================
+A VAE trained without its KL penalty can still reconstruct a digit. When we drew codes from the prior and asked the same decoder to generate digits, it produced grey textures (Figure~\ref{fig:running}). The reconstruction task had given the encoder and decoder a reason to agree on a code for each image. It had given them no reason to place those codes where the sampler would look~\citep{ghosh2020rae,rosca2018distribution}.
 
-We study \emph{silent objective errors}: loss code that runs and trains but optimizes something other than the declared objective, such as a missing or sign-flipped KL term, $\beta$ on the wrong term, the wrong target or the wrong reduction. A decreasing loss is weak evidence that the right objective is optimized; without the KL term, for example, nothing ties a VAE's codes to the prior used for sampling~\citep{ghosh2020rae,rosca2018distribution}. Such errors appear in public code. The 2020 Keras VAE example averaged the KL over its two latent dimensions, halving the effective $\beta$~\citep{kerasio270}. In lucidrains' diffusion library, $\abar_{t-1}$ was once misindexed~\citep{lucidrains18}, a min-SNR weight was clamped in the wrong direction~\citep{lucidrains363}, and a training target did not match the noise added to $x_t$~\citep{lucidrains375}. On ResearchCodeBench, the best LLM correctly implements only 37.3\% of tasks from recent ML papers~\citep{hua2025researchcodebench}.
+We study two objectives with explicit mathematical specifications, the $\beta$-VAE~\citep{kingma2014vae,higgins2017betavae} and noise-prediction DDPM~\citep{ho2020ddpm}. Public code illustrates why the specification matters. Averaging the Keras VAE example's KL term across two latent dimensions halves its weight relative to a sum, a convention its maintainer described as tunable~\citep{kerasio270}. In a diffusion library, maintainers addressed an indexing error in the schedule and a reversed bound in continuous-time SNR weighting~\citep{lucidrains18,lucidrains363}. A separate pull request reports a mismatch between assigned noise and the target in immiscible training~\citep{lucidrains375}. The question also arises for generated code. Even the best model evaluated by ResearchCodeBench implemented fewer than 40\% of the benchmarked research contributions correctly~\citep{hua2025researchcodebench}.
 
-Figure~\ref{fig:running} shows our running example: a VAE trained without its KL term reconstructs test digits as well as the correct model, yet decodes noise from the prior, and its training loss gives no warning. We study the $\beta$-VAE loss~\citep{kingma2014vae,higgins2017betavae} and the noise-prediction DDPM loss~\citep{ho2020ddpm} and compare conventional checks (S), an independent mathematical reference (M) and relation tests derived from the objective (C). We ask four questions, each following from the previous answer.
-\textbf{RQ1 (coverage).} Which errors does each check detect or miss at step 0, and are the misses the ones the theory predicts?
-\textbf{RQ2 (transfer).} Do the frozen checks connect to library code, and do their verdicts reproduce? The mid-term planned a timed human porting comparison; the adapters were instead written with AI assistance, so we report adapter size and verdicts and leave human porting time unmeasured.
-\textbf{RQ3 (consequence).} Which errors would ordinary training signals reveal, and what do the silent ones do to the trained model?
-\textbf{RQ4 (diagnosis).} Does a failing check name the faulty term, and can a measured error explain the damage to samples?
+Our questions are practical. Which checks distinguish a correct objective from an implementation that differentiates the wrong expression? Can the same checks run on another library? When an error escapes the training curve, how much does it matter to samples, and can we locate the operation responsible? We first compare checks on a fixed set of mutations, then train paired models. Finally we apply the diagnostic procedure to unmodified public code with the version identities hidden. This sequence lets us distinguish a known bias we can measure from an unknown fault we have to locate.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/vae-samples.png}
-\caption{Running example: an MLP $\beta$-VAE (5,000 steps, seed 17) trained with $R+0.7K$ (left) and without the KL term (right). Reconstructions of the same test digits look alike (test $R$ 107.3--108.4 vs.\ 107.8--109.2 over three seeds), but samples from the $\mathcal N(0,I)$ prior are noise. M and the encoder relation flag this loss at step 0; the training loss never does.}
+\caption{An MLP $\beta$-VAE (5,000 steps, seed 17) trained with $R+0.7K$ (left) and without the KL term (right). Reconstructions of the same test digits look alike (test $R$ 107.3--108.4 vs.\ 107.8--109.2 over three seeds), but samples from the $\mathcal N(0,I)$ prior contain mostly texture in the model trained without KL. M and the encoder relation flag this loss at step 0; paired training-loss alarms did not distinguish these runs.}
 \label{fig:running}
 \end{figure}
 
-\textbf{Contributions.}
-(1)~Metamorphic relation tests for both objectives with power checks and \emph{insufficient evidence} outcomes, with complete proofs of what passing certifies and what each rule cannot see (Section~\ref{sec:theory}).
-(2)~A coverage study on 8 planted errors and 8 correct variants that reproduces every predicted verdict on 96 evaluations and a 31,360-probe sweep, with ablations over checks, tolerances, precision and mutation size (Sections~\ref{sec:rq1}--\ref{sec:ablation}).
-(3)~A reproduction of the frozen checks' verdicts on pinned versions of Pythae~\citep{chadebec2022pythae} and lucidrains~\citep{lucidrains2026ddpm} through AI-written adapters (110 GPU probes), including a precondition failure the local study could not show (Section~\ref{sec:e2}).
-(4)~Paired MNIST training showing which errors stay silent, and a three-query estimate of a uniform target bias whose subtraction at sampling time shows that the bias explains the sample damage (Sections~\ref{sec:rq3}--\ref{sec:rq4}).
+\section{Related work}
+Incorrect losses appear in taxonomies of deep-learning faults~\citep{humbatova2020taxonomy}. \citet{hong2024silent} attributed 62 of 365 PyTorch forum cases to the use of a loss or activation function. Training monitors track symptoms such as stalled loss or vanishing gradients~\citep{zhang2021autotrainer,schoop2021umlaut}, and TrainCheck infers invariants about API calls and program state~\citep{jiang2025traincheck}. We ask a narrower question that often has a known answer: what loss and gradient should a specified pair of inputs produce?
 
-%=====================================================================
-\section{Related Work}
-%=====================================================================
+An independently written formula provides a second implementation to compare against, a pseudo-oracle in the software-testing literature~\citep{barr2015oracle,davis1981pseudo}. Metamorphic tests instead predict how an output should change when an input changes~\citep{segura2016survey}. Earlier ML tests transformed data and compared trained predictions~\citep{xie2011metamorphic,dwarakanath2018identifying}. Gradient-level oracles have tested frameworks~\citep{yang2023fuzzing,mu2025modelmeta}, and DeepCrime mutates loss functions~\citep{humbatova2021deepcrime}. Our tests hold the parameter point and noise fixed, so an identity can be checked without retraining. This use of model-specific identities follows the approach of \citet{grosse2014testing} for MCMC.
 
-Wrong loss computation is a category in a taxonomy of real deep-learning faults~\citep{humbatova2020taxonomy}, and 16.9\% of 365 silent PyTorch bugs came from incorrect loss or activation functions~\citep{hong2024silent}. Training monitors look for symptoms such as vanishing gradients, NaNs or a stalled loss~\citep{zhang2021autotrainer,schoop2021umlaut}, and TrainCheck~\citep{jiang2025traincheck} infers API and state invariants; none compares a loss with its declared objective. Metamorphic testing of ML programs transforms training data and checks predictions, often only approximately after retraining~\citep{xie2011metamorphic,dwarakanath2018identifying}; $\nabla$Fuzz~\citep{yang2023fuzzing} and ModelMeta~\citep{mu2025modelmeta} use gradient-level oracles to test frameworks, and DeepCrime swaps whole loss functions~\citep{humbatova2021deepcrime} where we change single terms. In the terms of \citet{barr2015oracle}, S-finite is an implicit oracle and S-grad a consistency check of the code against itself, M is a pseudo-oracle~\citep{davis1981pseudo} as in differential testing, and C1's rules are metamorphic relations~\citep{segura2016survey}; unlike the ML metamorphic tests above, ours hold exactly at a fixed parameter point, transform an objective hyperparameter or a noise-preserving input, and come with a power check. \citet{grosse2014testing} test MCMC code against mathematical identities and carry one planted bug through their tests, the closest precedent for our relations and running example. We do not claim these kinds of test as new; our contribution is their analysis and evaluation for VAE and DDPM objectives.
-
-%=====================================================================
 \section{Method}
 %=====================================================================
 
@@ -113,64 +100,18 @@ For the DDPM, $\delta=0.03\,\mathrm{clip}(z,-2,2)\odot\mathbf 1[|x_0|<0.9]$, wit
 \nabla_\theta\hat\ell(T_\delta)-\nabla_\theta\hat\ell=-\tfrac{2}{N}\,\nabla_\theta\textstyle\sum_i w_{t_i}\big\langle\epsilon_\theta(x_{t_i},t_i),\delta_i\big\rangle .
 \label{eq:ddpmrule}
 \end{equation}
-The pilot suite C0 has the decoder and fixed-$x_t$ rules; C1 adds the encoder rule and power checks. C1 fails if any applicable rule fails, passes if all pass, and otherwise reports \emph{pass with gaps}.
-\textbf{Decision rule.} With observed and expected sides $\Delta_{\mathrm{obs}},\Delta_{\mathrm{exp}}$, a relation passes if $\|\Delta_{\mathrm{obs}}-\Delta_{\mathrm{exp}}\|_2\le\tol=\mathrm{atol}+\mathrm{rtol}\max(\|\Delta_{\mathrm{obs}}\|_2,\|\Delta_{\mathrm{exp}}\|_2)$, with atol $10^{-7}$ and rtol $10^{-5}$ fixed before the pilot (float32: $10^{-5}/10^{-3}$, set before E1). A pass becomes \emph{insufficient evidence} when the rule lacks detection power at the probe (the response it tests is too small to tell from none at its tolerance): for the decoder rule, when both compared gradient norms are at most atol; for the other rules, when $\|\Delta_{\mathrm{exp}}\|_2\le\mathrm{atol}+\mathrm{rtol}\max(\|g_1\|_2,\|g_2\|_2)$, where $g_1,g_2$ are the two gradients compared. Failures are never downgraded; rules with no active parameters are \emph{not applicable}; exceptions are execution failures. An error counts as detected only if the check fails on every probe of it (six per variant in E1: two implementations at three seeds; ten per version in E2); a false alarm is any failing probe of a correct variant. In a test suite, a failure should be triaged by its diagnosis before it blocks (a pure loss scale changed little under Adam in our runs but diverged under SGD), and persistent \emph{insufficient evidence} or \emph{inconclusive} should escalate unless a known cause explains it. Figure~\ref{fig:pipeline} summarizes the pipeline.
+The pilot suite C0 has the decoder and fixed-$x_t$ rules. C1 adds the encoder rule and power checks. C1 fails if any applicable rule fails, passes if all pass, and otherwise reports \emph{pass with gaps}.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\scriptsize,
-  box/.style={draw=black!45, rounded corners=2pt, align=left, inner sep=2.5pt, text width=#1},
-  arr/.style={-{Stealth[length=4pt]}, black!60}]
-\node[box=2.7cm] (spec) {\textbf{Declared specification}\\objective, $\beta$ or $w_t$, schedule};
-\node[box=2.7cm, below=0.12cm of spec] (impl) {\textbf{Candidate + adapter}\\local code or library (E2)};
-\node[box=3.1cm, right=0.3cm of $(spec.east)!0.5!(impl.east)$] (checks) {\textbf{Checks at step 0}\\S: finite, gradcheck\\M: reference value, gradients\\C1: decoder, encoder, fixed-$x_t$};
-\node[box=1.75cm, right=0.3cm of checks] (rule) {\textbf{Decision}\\residual $\le\tol$?\\power check};
-\node[box=2.35cm, right=0.3cm of rule] (out) {\textbf{Verdict}\\fail / pass / insuff.\\evidence / inconclusive};
-\node[box=1.8cm, right=0.25cm of out] (train) {\textbf{Paired training}\\only the objective\\differs};
-\draw[arr] (spec.east) -- (checks.west |- spec.east);
-\draw[arr] (impl.east) -- (checks.west |- impl.east);
-\draw[arr] (checks) -- (rule);
-\draw[arr] (rule) -- (out);
-\draw[arr, dashed] (out) -- (train);
-\end{tikzpicture}
-\caption{Testing pipeline. Checks reach a candidate only through its adapter, so the same frozen checks run on local and library code.}
-\label{fig:pipeline}
-\end{figure}
+\textbf{Interpreting a probe.} We compare the observed and expected gradient changes using an absolute tolerance plus a relative tolerance times the larger norm. The float64 tolerances are $10^{-7}$ and $10^{-5}$. We use $10^{-5}$ and $10^{-3}$ for float32. If the change expected under the hypothesis is too small to distinguish from zero, a passing relation carries insufficient evidence. For the DDPM we first check that the inputs really do agree. If that precondition fails, the gradient comparison has no verdict. An error counts as detected only if the check flags it on every designated probe. One failing probe of a correct variant counts as a false alarm. Appendix~\ref{app:protocol} gives the decision rule, including exceptions and probe-specific thresholds.
 
-\subsection{What the relations certify: statements and proofs}\label{sec:theory}
-We assume the loss is differentiable at the probe (a kink, as in ReLU, can make gradcheck fail on correct code). A check sees only the loss value and the \emph{reported} gradient $\hat G$, which differs from the derivative $\nabla\hat L$ of the computed value when code detaches a tensor; a candidate is \emph{faithful} if $\hat G=\nabla\hat L$. A relation \emph{holds} when its residual $r=\Delta_{\mathrm{obs}}-\Delta_{\mathrm{exp}}$ is zero; in exact arithmetic a relation that holds never fails, since $\tol\ge\mathrm{atol}>0$. Appendix~\ref{app:proofs} adds detail.
+\subsection{What a passing relation tells us}\label{sec:theory}
+For the VAE, changing $\beta$ isolates the KL contribution to the reported gradient. Omitting KL changes the encoder's response. Detaching reconstruction removes a $\beta$-independent term, so its loss of gradient cancels in the subtraction. A decoder with no reconstruction gradient provides too little signal to certify a pass. More generally, the two rules determine the $\beta$-dependent part of the gradient and leave a $\beta$-independent error unconstrained (Proposition~\ref{prop:vae}).
 
-\textbf{VAE.} Assume the posterior outputs $(\mu,v)$ depend on $\phi$ and the probe only, so $\nabla_\theta\Kref=0$. Define the excess gradients $E_\phi(\beta)=\hat G_\phi(\beta)-\beta\nabla_\phi\Kref$ and $E_\theta(\beta)=\hat G_\theta(\beta)$; for a faithful candidate they are the gradients of $\hat L-\beta\Kref$. The two rules in \eqref{eq:enc} have residuals $r_{\mathrm{dec}}=\hat G_\theta(\beta_2)-\hat G_\theta(\beta_1)$ and $r_{\mathrm{enc}}=\hat G_\phi(\beta_2)-\hat G_\phi(\beta_1)-(\beta_2-\beta_1)\nabla_\phi\Kref$.
-
-\begin{proposition}[What the $\beta$-rules certify]\label{prop:vae}
-For any candidate and $\beta_1\neq\beta_2$: (a)~$r_{\mathrm{dec}}=E_\theta(\beta_2)-E_\theta(\beta_1)$ and $r_{\mathrm{enc}}=E_\phi(\beta_2)-E_\phi(\beta_1)$. (b)~The declared loss, and every faithful candidate equal to $\Rbar+\beta\Kref$ near the probe point, satisfy both rules. (c)~Both rules hold at $(\beta_1,\beta_2)$ iff $E(\beta_1)=E(\beta_2)$ on both parameter groups, and for every pair iff $E$ does not depend on $\beta$. (d)~Every candidate whose excess gradients do not depend on $\beta$ passes, however far it is from the declared loss. (e)~If $\hat G(\beta)=G^{(0)}+\beta G^{(1)}$, the rules hold for one pair iff they hold for all pairs iff $G^{(1)}_\theta=0$ and $G^{(1)}_\phi=\nabla_\phi\Kref$.
-\end{proposition}
-\begin{proof}
-(a)~$\hat G_\theta=E_\theta$, and $\hat G_\phi(\beta_2)-\hat G_\phi(\beta_1)=E_\phi(\beta_2)-E_\phi(\beta_1)+(\beta_2-\beta_1)\nabla_\phi\Kref$. (b)~Equal functions near the point have equal gradients, so $E_\theta=\nabla_\theta\Rbar$ and $E_\phi=\nabla_\phi\Rbar+\beta\nabla_\phi\Kref-\beta\nabla_\phi\Kref=\nabla_\phi\Rbar$, independent of $\beta$; apply (a). (c)~and (d) follow from (a); nothing bounds $E-\nabla\Rbar$. (e)~Here $E(\beta_2)-E(\beta_1)=(\beta_2-\beta_1)\big(G^{(1)}_\theta,\,G^{(1)}_\phi-\nabla_\phi\Kref\big)$, which vanishes iff both components do, a condition free of the pair.
-\end{proof}
-Every catalog variant is affine in $\beta$, so by (e) one pair suffices. With $\beta_2-\beta_1=1.1$: \texttt{beta\_all} ($\beta(\nabla\Rbar+\nabla\Kref)$) has $r_{\mathrm{dec}}=1.1\nabla_\theta\Rbar$ and fails the decoder rule whenever $1.1(1-\mathrm{rtol})\|\nabla_\theta\Rbar\|>\mathrm{atol}$; \texttt{kl\_omitted} and \texttt{kl\_sign} have $r_{\mathrm{dec}}=0$ and $r_{\mathrm{enc}}=-1.1\nabla_\phi\Kref$ and $-2.2\nabla_\phi\Kref$, so only the encoder rule sees them, failing whenever $1.1(1-\mathrm{rtol})\|\nabla_\phi\Kref\|>\mathrm{atol}$ (with $2-\mathrm{rtol}$ for \texttt{kl\_sign}); E1 shows these conditions hold at our probes; \texttt{detach\_recon} reports $\beta\nabla\Kref$, has zero residuals and zero decoder gradients, and gets \emph{insufficient evidence}. A non-affine $\Rbar+\beta^2\Kref$ has $r_{\mathrm{enc}}=(\beta_2-\beta_1)(\beta_1+\beta_2-1)\nabla_\phi\Kref$; when $\nabla_\phi\Kref\neq0$ its exact relation holds only for pairs with $\beta_1+\beta_2=1$, which ours avoids (whether the numerical test then fails depends on the tolerance, as above). If every posterior equals the prior ($\mu=v=0$), then $\nabla_\phi\Kref=0$, the KL errors match the declared loss in value and gradient, and the power check reports insufficient evidence.
-
-\textbf{DDPM.} By direct substitution, $a_t(x_0-\tfrac{s_t}{a_t}\delta)+s_t(\epsilon+\delta)=a_tx_0+s_t\epsilon$, so $T_\delta$ leaves $x_t$ unchanged; for $t\le359$, $s_t/a_t\le5/3$ and the shifted image stays in $[-1,1]$. Suppose the candidate's loss is $\hat\ell=\sum_i\lambda_i\|p_i-\tau_i\|^2$ with prediction $p_i=f_\theta(\hat x_{t,i},t_i)$ computed per example from a preserved input, weights $\lambda_i$ free of $\theta$ and of $(x_0,\epsilon)$ (they may depend on $t_i$), a target that moves as $\tau_i\mapsto\tau_i+\kappa_i\delta_i$, and reported gradient $\sum_i2\lambda_i\tilde J_i^\top(p_i-\tau_i)$ with $\tilde J_i=J_i=\partial p_i/\partial\theta$ (faithful) or $\tilde J_i=0$ (prediction detached). The expected side is $\Delta_{\mathrm{exp}}=-\frac2N\sum_iw_{t_i}J_i^\top\delta_i$, computed by our code from the candidate's prediction with its graph kept, so it is nonzero even when the candidate detaches its prediction inside the loss. Let $M_i$ project onto example $i$'s mask and $c_i=\lambda_i\kappa_i-w_{t_i}/N$.
-
-\begin{proposition}[What the fixed-$x_t$ rule pins down]\label{prop:ddpm}
-(a)~A faithful candidate has $r(\delta)=-2\sum_ic_iJ_i^\top\delta_i$; a detached one has $r=-\Delta_{\mathrm{exp}}$. (b)~If every $c_i=0$ the rule holds for every $\delta$; the declared loss has $\lambda_i=w_{t_i}/N$, $\kappa_i=1$. (c)~A faithful candidate satisfies the rule for every admissible $\delta$ iff each example has $c_i=0$ or $J_i^\top M_i=0$. (d)~Adding to the target any term $b_i(\hat x_{t,i},t_i)$ free of $\theta$, such as a constant bias, changes neither $\kappa_i$ nor $r$. (e)~If a faithful candidate has an example with $c_i\neq0$ and $J_i^\top M_i\neq0$, and $z$ has i.i.d.\ standard Gaussian entries independent of the probe, one random $\delta$ makes the rule hold exactly with probability at most $q^n\le q\approx0.0455$, where $q=\Pr(|z|\ge2)$ and $n\ge1$ is the most nonzero entries in a row of $c_iJ_i^\top M_i$.
-\end{proposition}
-\begin{proof}
-(a)~$p_i$, $J_i$ and $\tilde J_i$ depend on the probe only through the preserved input, so only the target moves and $\Delta_{\mathrm{obs}}=-2\sum_i\lambda_i\kappa_i\tilde J_i^\top\delta_i$; subtract $\Delta_{\mathrm{exp}}$. (b)~Immediate from (a). (c)~If each term has $c_i=0$ or $J_i^\top M_i=0$, then $c_iJ_i^\top\delta_i=c_iJ_i^\top M_i\delta_i=0$. Conversely, the admissible $\delta$ contain a ball around 0 in the masked subspace and $r$ is linear, so $r=0$ there; taking $\delta$ supported on example $i$ gives $c_iJ_i^\top M_i=0$. (d)~The term is unchanged under $T_\delta$ by the precondition and has no $\theta$-gradient, so (a) applies with $\tau_i+b_i$. (e)~Take a row $k$ with $n$ nonzeros: $r_k$ is a combination with nonzero coefficients of independent entries $0.03\,\mathrm{clip}(z,-2,2)$. Conditioned on all else, an unclipped entry has a density, so $r_k=0$ has probability zero unless all entries in the row are clipped, which has probability $q^{n}$.
-\end{proof}
-Regressing $x_0$ gives $\kappa_i=-s_t/a_t$ and summing over pixels gives $\lambda_i=1/B$, so both have $c_i\neq0$ (and $J_i^\top M_i\neq0$) and violate the relation with probability at least $1-q^n$; the test then fails whenever $\|r\|>\tol$, which E1 shows holds at our probes; \texttt{detach\_pred} fails whenever $(1-\mathrm{rtol})\|\Delta_{\mathrm{exp}}\|>\mathrm{atol}$; \texttt{target\_bias} is a case of (d) and passes. Passing within the tolerance rather than exactly is governed by the detection floor (Section~\ref{sec:ablation}).
-
-\begin{lemma}[What S and M can see]\label{lem:sm}
-S-finite fails exactly on a non-finite loss or gradient or a gradient norm at most $10^{-12}$, and M whenever the value or a reported gradient differs from the reference by more than its tolerance. S-grad compares $\langle\hat G,d\rangle$ with a central difference of step $\varrho$ of the computed loss along $d$; if $\hat L$ is three times continuously differentiable near the probe, the difference is $\langle\nabla\hat L,d\rangle+O(\varrho^2)+O(u/\varrho)$, with $u$ the unit roundoff. So a faithful candidate fails S-grad only if these errors exceed its tolerance, and an unfaithful one fails if $|\langle\hat G-\nabla\hat L,d\rangle|$ exceeds the tolerance plus these errors.
-\end{lemma}
-\begin{proof}
-The first two statements restate the definitions. The third follows from Taylor's theorem for the central difference and from $\hat G=\nabla\hat L$ for a faithful candidate.
-\end{proof}
-Hence S-finite flags only \texttt{detach\_pred} (zero gradient), S-grad is expected to flag only the two detached variants (as it did in E1), and M flags all eight errors: V1--V3 and D1--D3 change the loss value, V4 and D4 the reported gradient. Table~\ref{tab:coverage} collects all predictions; if each computed side is within $\gamma$ of its exact value, the computed residual norm is within $2\gamma$ of $\|r\|$ and the computed tolerance within $\mathrm{rtol}\,\gamma$ of $\tol$ (both maps are 1-Lipschitz), so every failure condition holds with atol replaced by $\mathrm{atol}+(2+\mathrm{rtol})\gamma$, and a relation that holds exactly passes if $(2+\mathrm{rtol})\gamma<\mathrm{atol}$.
+For the DDPM, $T_\delta$ keeps the noisy input and timestep fixed. The network therefore returns the same prediction and Jacobian. The change in gradient measures how the target responds to the known displacement $\delta$. An additive target bias that depends only on the fixed input and timestep has the same value before and after this intervention. Its contribution cancels exactly, even when the bias changes the generated distribution. Proposition~\ref{prop:ddpm} gives the conditions on the weights and Jacobian. Appendix~\ref{app:proofs} derives both identities, their blind spots, and the effect of rounding.
 
 \begin{table}[t]
 \centering
-\caption{Catalog, predicted outcomes (Propositions~\ref{prop:vae}--\ref{prop:ddpm}, Lemma~\ref{lem:sm}) and observed E1 outcomes. \cmark\ = detected on every probe, -- = missed, IE = insufficient evidence (C1: pass with gaps), n/a = not applicable. All 96 E1 cells (16 variants $\times$ 2 implementations $\times$ 3 seeds) matched the prediction. Correct variants: VAE \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{distribution\_kl}, \texttt{frozen\_encoder}; DDPM \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{weighted\_mse}, \texttt{microbatch\_equivalent}.}
+\caption{Catalog, predicted outcomes (Propositions~\ref{prop:vae}--\ref{prop:ddpm}, Lemma~\ref{lem:sm-app}) and observed E1 outcomes. \cmark\ = detected on every probe, -- = missed, IE = insufficient evidence (C1: pass with gaps), n/a = not applicable. All 96 E1 cells (16 variants $\times$ 2 implementations $\times$ 3 seeds) matched the prediction. Correct variants: VAE \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{distribution\_kl}, \texttt{frozen\_encoder}; DDPM \texttt{canonical}, \texttt{equivalent\_reduction}, \texttt{weighted\_mse}, \texttt{microbatch\_equivalent}.}
 \label{tab:coverage}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{%
@@ -193,107 +134,26 @@ D4 & \texttt{detach\_pred} & $\mathrm{sg}(\epsilon_\theta)$ & \cmark & \cmark & 
 \end{tabular}}
 \end{table}
 
-%=====================================================================
 \section{Experiments}
-%=====================================================================
+\subsection{Models, data and comparisons}\label{sec:setup}
+The fixed-input studies use two local networks per model family and two external libraries. Within each family the local networks share loss code, so the eight catalog entries count eight error types. In the MNIST training studies, each pair shares initial parameters, minibatch order and noise. We use 55,000 images for training, 5,000 for validation and the 10,000 official test images for evaluation. The VAE runs use Adam~\citep{kingma2015adam} for 5,000 steps. The main DDPM runs use 10,000 updates and a 100-step DDIM sampler~\citep{song2021ddim} on the exponential moving average of the weights.
 
-\subsection{Datasets and settings}\label{sec:setup}
-Table~\ref{tab:settings} lists the studies. E1 and the sweep evaluate the catalog at fixed probes and E2 evaluates library code the same way; neither trains. The training studies (E3 for the VAE, E3-D for the DDPM) pair their runs: within a seed, all versions share initial parameters (SHA-256 checked), minibatch order and noise. Sample quality is the Fr\'echet distance (FD)~\citep{heusel2017gans} between 128-dimensional features of an MNIST classifier (98.39\% test accuracy) for 10,000 generated and 10,000 test images; real training images score 1.31, and lower is better. Ranges are minima and maxima over seeds 17, 29 and 43. Code and per-probe records are in the repository at \url{https://github.com/kianbqh/ece285-objective-testing} (Appendix~\ref{app:repro}).
+We measure sample quality by the Fr\'echet distance (FD)~\citep{heusel2017gans} between 128-dimensional features of frozen MNIST classifiers. The VAE and DDPM evaluations use the same classifier architecture with separate checkpoints. Each paired comparison uses one fixed checkpoint. Smaller distances indicate better agreement with the test distribution in this feature space. The controlled experiments use 10,000 generated digits per run and report the range across training seeds 17, 29 and 43. The historical experiments have their own paired budgets and reference distributions.
 
-\begin{table}[t]
-\centering
-\caption{Datasets and settings.}
-\label{tab:settings}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}lXX@{}}
-\toprule
-Study & Data and models & Settings \\
-\midrule
-E1, sweep & catalog networks at fixed probes; random init, checkpoints & batch 4 (sweep 1--64), seeds 17/29/43 (sweep 50); GTX 1080 Ti \\
-E2 & MNIST / CIFAR-10 probes; Pythae \texttt{6419e21}, lucidrains \texttt{c8155b1} & seeds 90000--90009, batch 4, $\beta=0.7$, latent 8; RTX 3080 \\
-E3 & MNIST (55k/5k/10k); MLP and conv VAE & Adam~\citep{kingma2015adam} $10^{-3}$, batch 64, 5,000 steps; CPU \\
-E3-D & MNIST; U-Net (32, 64, 128), 0.94M params & Adam $2\cdot10^{-4}$ (or SGD $10^{-2}$, mom.\ 0.9), batch 128, 10,000 steps, EMA 0.999; 100-step DDIM~\citep{song2021ddim}; GTX 1080 Ti \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\subsection{Coverage and precision}\label{sec:rq1}\label{sec:ablation}
+The independent reference flagged each of the eight planted errors across two local implementations and three seeds. Gradcheck detected the two detached-gradient variants. All six other programs differentiated their own loss consistently. Adding the VAE encoder relation raised the relation suite's coverage from four to six errors. The two unresolved cases differed: a detached reconstruction yielded insufficient evidence, while a constant shift in the diffusion target satisfied the fixed-input relation (Table~\ref{tab:coverage}).
 
-\subsection{RQ1: M detects all eight errors, the relations six, with no false alarms}\label{sec:rq1}
-\textbf{E1.} All 96 E1 evaluations matched their predictions (Table~\ref{tab:coverage}). M detects all 8 errors, as it must by Lemma~\ref{lem:sm}, so the experiments measure its false alarms, detection floor and connection to real code rather than its coverage. C1 detects 6, reports insufficient evidence on \texttt{detach\_recon}, and misses \texttt{target\_bias}, as Proposition~\ref{prop:ddpm}(d) requires; C0 detects only 4 because it cannot see the KL term. Gradcheck catches only the two detached variants, as Lemma~\ref{lem:sm} leads us to expect.
+To test how much the choice of probe mattered, we varied initialization, checkpoints, batch size, noise level, intervention strength and precision in a 31,360-probe sweep. In E1 and the random-initialization axis of the sweep, no correct variant was flagged in 3,248 probes. A deliberately uninformative VAE state illustrates the limit of that result. When the posterior equals the prior, both the KL value and its gradient vanish. Even the independent reference then passed a missing KL term and a reversed KL sign. On these small networks, one reference evaluation on CPU took 0.4--1.2 times the wall time of one Adam step. That comparison used batch size 4 for the probe and 64 for training. Detailed detection floors, precision settings and costs appear in Appendix~\ref{app:protocol}.
 
-\textbf{Sweep (31,360 probes, no runner errors).} We varied 50 seeds at random initialization (400 probes per variant, every cell unanimous; 95\% Wilson intervals over the 50 seeds $[0.93,1.00]$ for detection and $[0.00,0.07]$ for false alarms); checkpoints at steps 0 to 5,000; batch sizes 1--64, timesteps, $\delta$ scales 0.001 and 0.3, and $\beta$ pairs from $(0.69,0.71)$ to $(1,10)$; and float64, float32 and TF32. Every verdict matched Table~\ref{tab:coverage} except in a designed \texttt{forced\_prior} state with $q(z|x)=p(z)$, where, as predicted in Section~\ref{sec:theory}, the encoder rule reported insufficient evidence and M passed \texttt{kl\_omitted} and \texttt{kl\_sign}. E1 and the first sweep axis had 0 false alarms in 3,248 correct-variant probes.
+\subsection{Transfer to Pythae and lucidrains}\label{sec:e2}
+We connected the unchanged checks to pinned versions of Pythae~\citep{chadebec2022pythae} and a public DDPM implementation~\citep{lucidrains2026ddpm}. The reference flagged all 80 probes of the eight planted errors and passed all 30 clean probes. The Pythae relation tests reproduced the local pattern. In the DDPM library, schedule coefficients were stored in float32 even with a float64 network. Reconstructing the noisy inputs independently gave differences of $3.63$--$5.13\times10^{-8}$, above the primary input tolerance of $10^{-8}$. The rule therefore abstained. At the prespecified secondary tolerance of $10^{-5}$, the DDPM verdicts again matched the local pattern. This distinction matters whenever failure to reproduce an input could be mistaken for evidence of an incorrect loss.
 
-\textbf{Common sanity tests and cost.} Three common sanity tests (initial loss within $2\times$ of the uninformative value, one Adam step changes every parameter, 300 steps overfit one batch), on 20 float32 probes per variant, catch \texttt{detach\_recon}, \texttt{reduction\_sum} and \texttt{detach\_pred} on every probe and \texttt{target\_x0} on 19 of 20, with no false alarm in 160 correct probes, but never the KL errors or the target bias. M costs 0.4--1.2 and C1 0.6--2.1 Adam steps of the same model at batch 64 (CPU, models of 0.01--0.1M parameters), gradcheck 2.1--14.7. The reference losses are about 20 (VAE) and 33 (DDPM) lines plus a shared 100-line comparator, and the relation rules about 60 and 70 lines plus about 85 shared lines; a maintainer supplies the declared objective, $\beta$ or $w_t$, the schedule, the reductions, and access to noise and outputs. We did not measure writing time.
+The adapters comprised 64 and 36 lines, respectively. AI-assisted implementation and shared setup prevent us from estimating the human time saved by either check. In a clean checkout on the same machine, five archived probes reproduced all their verdicts.
 
-\subsection{Ablations}\label{sec:ablation}
-\textbf{Which checks are needed?} Over the 6,496 probes of E1 and the first sweep axis, M alone is the smallest suite that catches all 8 errors; without M, $\{$S-grad, C1$\}$ catches 7, and every reference-free combination misses \texttt{target\_bias}.
+\subsection{What changed after training}\label{sec:rq3}
+Removing the VAE's KL penalty left its test reconstruction loss close to the clean range (Figure~\ref{fig:running}). But its prior-sample FD rose from 258.6--283.6 to 817.0--894.9. Keeping the decoder fixed and drawing from a ten-component mixture fitted to its training codes reduced that distance to 145.8--152.2. The clean model scored 137.8--143.1 with the same sampler. This intervention points to a mismatch between the learned codes and the sampling prior~\citep{ghosh2020rae}. The convolutional VAE without KL collapsed on two of the three seeds.
 
-\textbf{Precision and tolerance.} Table~\ref{tab:ablation} (left) varies the float32 tolerance over 1,280 correct-variant probes (8 variants $\times$ 160). Below $10^{-6}/10^{-4}$, rounding triggers false alarms, more weakly for M than for C1; the grid validates the float32 setting chosen before E1. In float64 every grid point has no false alarm; loosening instead costs power, with C1 giving no verdict on about 48\% of correct probes at $10^{-4}/10^{-2}$ and detecting \texttt{target\_x0} and \texttt{detach\_pred} on only 65\% and 50\% of their 160 probes at $10^{-3}/10^{-1}$.
-
-\textbf{Detection floor.} Table~\ref{tab:ablation} (right) gives the smallest mutation size from which a check fails on all 10 probes, with no false alarm at size 0. Float32 is about $100\times$ less sensitive than float64; through its decoder rule C1 is the most sensitive check for $\beta$ leaking onto $R$, while a rescaled $R$ and a target bias are invisible to the relations, as proved.
-
-\begin{table}[t]
-\centering
-\caption{Ablations. Left: false-alarm rate in float32 over 1,280 correct-variant probes per cell (8 variants $\times$ 160; the C0 and C1 rates are exact multiples of 1/8; ``--'' = not in the grid); bold = setting used. Right: detection floor, the smallest mutation size at which a check fails on every probe (float64 / float32).}
-\label{tab:ablation}
-\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-atol / rtol & C1 & C0 & M \\
-\midrule
-$10^{-9}$ / $10^{-7}$ & 87.5\% & 50\% & 54.5\% \\
-$10^{-7}$ / $10^{-5}$ & 25\% & 25\% & 3.4\% \\
-$10^{-6}$ / $10^{-4}$ & 0\% & 0\% & -- \\
-$\mathbf{10^{-5}}$ / $\mathbf{10^{-3}}$ & \textbf{0\%} & \textbf{0\%} & \textbf{0\%} \\
-\bottomrule
-\end{tabular}
-\hspace{1em}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Weak mutant & M & C1 \\
-\midrule
-VAE KL weight & $10^{-4}$ / $10^{-2}$ & $10^{-4}$ / $10^{-2}$ \\
-VAE $\beta$ on $R$ & $10^{-4}$ / $10^{-2}$ & $\mathbf{10^{-8}}$ / $\mathbf{10^{-6}}$ \\
-VAE $R$ weight & $10^{-5}$ / $10^{-3}$ & never \\
-VAE loss scale & $10^{-4}$ / $10^{-2}$ & $10^{-4}$ / $10^{-2}$ \\
-DDPM target mix & $10^{-5}$ / $10^{-3}$ & $10^{-3}$ / $10^{-1}$ \\
-DDPM target bias & $10^{-5}$ / $10^{-3}$ & never \\
-DDPM loss scale & $10^{-4}$ / $10^{-2}$ & $10^{-3}$ / $10^{-1}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{RQ2: verdicts reproduce on two pinned libraries, with one precondition failure}\label{sec:e2}
-The E2 protocol was frozen before either adapter existed. Two Codex agents wrote one adapter each (we did not record their attempts or human review time); each calls the library's own training loss on a clean or one-line-mutated copy of the pinned source in a fresh process, supplies noise and timesteps, and captures the outputs M and C1 need. Checks and tolerances are the unchanged E1 ones. Each library has a clean version and the four catalog errors of its family on 10 seeds (100 probes), plus 10 probes of Pythae's BCE setting as a second correct version; expected outcomes were fixed in advance. M flags all 8 injected errors and passes all 30 clean probes (Table~\ref{tab:master}). On Pythae, C1 reproduces its local pattern exactly: it flags 3 of 4 errors, gives \texttt{detach\_recon} a gap, and passes 20 of 20 clean probes. On lucidrains it reaches no primary verdict: the library stores its diffusion coefficients in float32 even when the network runs in float64, so the network input differs from $a_tx_0+s_t\epsilon$ by $3.63\times10^{-8}$ to $5.13\times10^{-8}$, above the $10^{-8}$ guard, and the rule declines to judge. At the predeclared secondary input tolerance $10^{-5}$ (the E1 sweep's float32 value, with unchanged gradient thresholds) about 200 times the largest residual, it again matches its local pattern, passes all 10 clean probes, and shows the proven miss of the constant bias; these secondary verdicts are empirical agreement outside the exact precondition of Proposition~\ref{prop:ddpm}. In the external \texttt{detach\_pred} version M recorded a mismatch (zero reported gradient), and the library's own backward call raises an error, so training would also fail at once. The adapters have 64 (Pythae) and 36 (lucidrains) source lines, mostly shared between the checks, and the GPU runs took 30.4~s and 44.8~s. Because AI agents wrote them, this shows feasibility for two pinned libraries, not human porting effort. A clean-checkout rerun of five probes on the same machine reproduced all five verdicts, with numbers equal to within $2.9\times10^{-15}$.
-
-\subsection{RQ3: most errors never show in the training loss}\label{sec:rq3}
-
-\begin{table}[t]
-\centering
-\caption{Each planted error across all studies. Step 0: \cmark\ detected, -- missed, IE insufficient evidence; E2 entries marked $^\dagger$ use the predeclared secondary tolerance (primary: inconclusive); E2 tested 30 clean probes, and C1's 0 of 20 is Pythae only. The \texttt{target\_bias} diagnosis is $-0.1$ because the target $\epsilon+0.1$ enters the loss derivative with a minus sign. ``Own-loss signal'' is the first training-loss alarm that correct runs do not also raise.}
-\label{tab:master}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llccccll@{}}
-\toprule
-ID & Error & M / C1 (E1) & M / C1 (E2) & Sanity tests & Diagnosis & Own-loss signal & Effect on the trained model \\
-\midrule
-V2 & \texttt{kl\_omitted} & \cmark\ / \cmark & \cmark\ / \cmark & -- & KL weight 0 & none & prior FD 817--895 vs.\ 259--284 \\
-V1 & \texttt{beta\_all} & \cmark\ / \cmark & \cmark\ / \cmark & -- & $R$, KL weights 0.7 & none & same model as $\beta=1$ \\
-V3 & \texttt{kl\_sign} & \cmark\ / \cmark & \cmark\ / \cmark & -- & KL weight $-0.7$ & 2 of 3 seeds & $K$ diverges (to $5.5\!\times\!10^{26}$) \\
-V4 & \texttt{detach\_recon} & \cmark\ / IE & \cmark\ / IE & \cmark & $R$ weight 0 & none & decoder untrained, $R\approx546$ \\
-D1 & \texttt{target\_x0} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & 19/20 & target $x_0$ & none & flat samples, FD 1214--1272 \\
-D2 & \texttt{reduction\_sum} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & scale 3,072 & SGD only (step 4) & Adam: $\approx$ correct model \\
-D3 & \texttt{target\_bias} & \cmark\ / -- & \cmark\ / --$^\dagger$ & -- & constant $-0.1$ & none & FD 52--65 at $+0.01$ vs.\ 21--26 \\
-D4 & \texttt{detach\_pred} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & no gradient & step 2,000 & no training, FD 677--799 \\
-\midrule
-\multicolumn{2}{@{}l}{correct variants (alarms)} & 0 / 0 & 0/30 / 0/20 & 0 of 160 & matches & DDPM trend (all runs) & reference \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Table~\ref{tab:master} connects every study. We monitored each run's own training loss with four alarms: non-finite loss; an upward trend (the 100-step mean more than 2\% above its value 500 steps earlier); a spike (more than 6 standard deviations above the previous 200 steps); and, for the DDPM, no progress (the 100-step mean at step 2,000 above 95\% of the first 100 steps). An error is \emph{silent} if no alarm fires on any seed except those that also fire on the paired correct run; thresholds were not varied. Six errors were silent (V1, V2, V4, D1, D2 under Adam, D3), but this breaks down further: only the target bias is both subtle and harmful; two did little damage in our runs, though neither optimizes the declared objective (\texttt{beta\_all} trains the $\beta=1$ model, which matters whenever the $\beta$ trade-off does, and \texttt{reduction\_sum} under Adam nearly the correct one); and three (V2, V4, D1) are visible to anyone who inspects samples or reconstructions. The trend alarm fires on every Adam DDPM run, correct ones included, because paired runs share a data order, so it carries no signal here. The exceptions are \texttt{kl\_sign} (an alarm on 2 of 3 MLP seeds, though $K$ reached $5.5\times10^{26}$ without a NaN), \texttt{detach\_pred} (no progress at step 2,000) and \texttt{reduction\_sum} under SGD (non-finite at step 4).
-
-\textbf{VAE.} Omitting the KL term leaves test reconstruction unchanged while $K$ rises from 16.1--16.5 to 266.5--277.1 and prior-sample FD from 258.6--283.6 to 817.0--894.9 (Figure~\ref{fig:running}). Sampling instead from a 10-component Gaussian mixture fitted to training codes, with the decoder fixed, gives 145.8--152.2, a smaller but consistent gap to the correct model's 137.8--143.1 under the same sampler on every seed (FD sampling noise was not measured), which supports a mismatch between codes and prior~\citep{ghosh2020rae}; a project sampling from such a mixture would not see the error. The convolutional VAE without KL collapsed on 2 of 3 seeds.
+For diffusion, adding $0.01$ to each target noise value changed held-out noise MSE from 0.0210--0.0211 to 0.0211--0.0212. Generated-digit FD rose from 20.8--26.1 to 51.8--64.8. A larger bias of $0.03$ raised it to 189.6--225.4 (Figure~\ref{fig:bias}). An upward-trend alarm fired even on the clean Adam runs. A second monitor, comparing smoothed unweighted MSE against a run with the same seed and optimizer, also failed to separate either small bias under its prescribed 200-step criterion. By contrast, summing instead of averaging the loss barely changed the samples under Adam, but all three SGD runs with that mutation became non-finite at step four. The optimizer and the comparison run both affect what a monitor can detect.
 
 \begin{figure}[t]
 \centering
@@ -306,17 +166,17 @@ Table~\ref{tab:master} connects every study. We monitored each run's own trainin
 \label{fig:bias}
 \end{figure}
 
-\textbf{DDPM.} Training on $\epsilon+0.01$ moves held-out $\epsilon$-MSE only from 0.0210--0.0211 to 0.0211--0.0212 (paired differences $+0.00008$ to $+0.00011$, close to $b^2$), but FD rises from 20.8--26.1 to 51.8--64.8, and to 189.6--225.4 at $+0.03$ (Figure~\ref{fig:bias}). A matched-reference monitor, under our separation criterion, also misses both doses: the 100-step mean of plain $\epsilon$-MSE on training minibatches, compared with a correct run of the same seed and optimizer (a reference that real projects rarely have), never stays for 200 steps more than twice the cross-seed spread of the correct runs away, though such windows start at steps 2--4 for \texttt{target\_x0} and \texttt{detach\_pred} and at 184--341 for the catalog's $+0.1$ dose (FD 722--837). M flags both doses at step 0, and by Proposition~\ref{prop:ddpm}(d) the relation cannot. Under Adam, \texttt{reduction\_sum} trains to nearly the correct model in our configuration (identical held-out $\epsilon$-MSE, FD within 0.01), because Adam's update is invariant to a constant loss scale up to its $\epsilon$ term; under SGD all three runs become non-finite at step 4. \texttt{target\_x0} gives flat gray samples (FD 1213.5--1272.3).
+\subsection{Measuring and intervening on a uniform bias}\label{sec:rq4}
+We first fitted the observed gradient to the terms that appear in the declared objective. The fitted coefficients identified each of the 320 catalog probes, including a missing KL term and a pixel reduction with the wrong scale. The basis spans the catalog by design. A more specific test asks how far a squared-error target has shifted along the all-ones direction. At fixed noise $\epsilon$, we substitute predictions $\epsilon-h$, $\epsilon$ and $\epsilon+h$, with $h=0.05$. The three resulting losses locate the minimum of this one-dimensional quadratic:
 
-\subsection{RQ4: a failing check names the term, and a measured bias explains the damage}\label{sec:rq4}
-\textbf{Diagnosis.} Fitting the observed gradient as $a\nabla R+b\nabla K$ (VAE), or the loss derivative in the prediction on $\{p,\epsilon,x_0,1\}$ (DDPM), labels all 320 probes correctly with residuals at most $2.2\times10^{-14}$, e.g.\ $b=0$ for \texttt{kl\_omitted} and a scale of 3,072 for \texttt{reduction\_sum}; the basis spans the catalog's changes, so this shows the residual is fully explained, not that other errors would be. Public VAE loss formulas ported to our model are flagged on 10 of 10 probes with their effective $\beta$ or scale named: three deviations backed by an issue or later fix, and one convention mismatch (a loss scale of 4, which Adam nearly ignores); a correct control passes.
-
-\textbf{Three queries measure the bias.} With a known noise tensor $\epsilon$ fixed, we set the denoiser output to $\epsilon-h$, $\epsilon$ and $\epsilon+h$ ($h=0.05$); the loss values $\ell_-,\ell_0,\ell_+$ locate the minimum along the uniform-offset direction at
 \begin{equation}
 \hat b=\frac{h\,(\ell_--\ell_+)}{2\,(\ell_++\ell_--2\ell_0)} .
 \label{eq:offset}
 \end{equation}
-Frozen before scoring ten anonymous objectives on six seeds each, the estimator recovered the offsets $+0.010$ and $+0.030$ of the archived training objectives and abstained on all six flat-loss probes (we knew these doses from E3-D, so this checks the estimator, not blind discovery). Opposite shifts on alternating image columns give zero, as expected for a uniform projection; on upstream lucidrains code the largest error over 40 probes was $6.94\times10^{-17}$.
+
+At six seeds the estimates recovered both archived training shifts, $+0.010$ and $+0.030$. These doses were known when the assay was designed. A flat loss gave zero curvature and no estimate. Alternating positive and negative column offsets gave a zero projection even though the full reference flagged the error.
+
+We then subtracted the measured shift from the biased model's prediction at each DDIM step, holding its weights and initial noise fixed (Figure~\ref{fig:recovery}). At $+0.03$, FD fell from 189.05--224.97 to 20.78--24.93, within the observed clean range. Shifting only the final images to match the clean model's mean brightness made FD worse on every seed (274.27--345.91). At $+0.01$, stepwise correction reached 20.73--25.34. Because we did not estimate sampling uncertainty in FD, returning to this range does not establish that the models generate identical distributions.
 
 \begin{figure}[t]
 \centering
@@ -325,20 +185,15 @@ Frozen before scoring ten anonymous objectives on six seeds each, the estimator 
 \label{fig:recovery}
 \end{figure}
 
-\textbf{The bias explains the damage.} The models learned the planted shift: on 1,000 held-out images at fixed noise, the biased model's predicted noise exceeds its clean pair's by 0.0099--0.0102 on average at $t=50$, 500 and 950 for $+0.01$ (0.0297--0.0303 for $+0.03$), leaving, at $+0.01$, an RMS remainder of 0.0066--0.0084 at $t=50$ and 0.0010--0.0012 at $t=950$. Subtracting $\hat b$ from the frozen biased model's predicted noise at every DDIM step (Figure~\ref{fig:recovery}) reduces FD at $+0.01$ from 51.92--64.22 to 20.73--25.34, closing about 100\% of the gap to each seed's clean model and moving the mean pixel value from 0.188--0.191 to 0.1630--0.1645, inside the clean 0.1629--0.1650, against about 4\% for matching final brightness; adding 0.01 to a clean model's output raises FD to 51.73--67.33. At $+0.03$ the correction again closes about 100\% while brightness matching makes FD worse on every seed. FD noise was not measured, so this shows FD returning to the clean range, not equal models; the predictors still differ by the remainder above. This is a diagnostic for planted constant offsets at two doses, not a recommended fix: the estimator sees only the uniform part of a bias, and the right repair is to correct the loss and retrain.
+\input{historical}
 
-%=====================================================================
-\section{Discussion, Limitations and Conclusion}
-%=====================================================================
+\newpage
+\section{Discussion and limitations}
+The independent formula was the most sensitive step-zero check in our catalog. It needs a trustworthy specification, controlled randomness and access to the predicted quantities. The relation tests use less of the formula, and their algebra tells us exactly which differences can survive a pass. Both tests read the network's outputs at fixed inputs. Neither, on its own, tests the timestep distribution, reparameterization, mixed-precision training or how a sampler uses a correct prediction.
 
-\textbf{Reference or relations?} Where the declared formula can be restated, M is the more complete check; its 8 of 8 holds by construction, and the experiments add that it raised no false alarms, has a known detection floor, and connected to two libraries at about one training step of our small models. In our catalog the relations detect a strict subset of what M detects. They need less, though not nothing (the encoder rule uses the closed-form KL and the DDPM rule the schedule and weights, which are partial references), and they report when they cannot judge, which on lucidrains cost verdicts without catching an error; their value where no reference can be written is untested.
+The historical comparisons sharpen this distinction. For a training-weight error, equal prediction residuals at different noise levels exposed the fault before sample quality was scored. For a reverse-update error, the two versions had identical training trajectories. Fixing the predictor and changing one part of the sampler isolated the error. These were selected version pairs and small-scale tests, so their outcomes do not estimate a detection rate across repositories. A separate one-attempt code-repair experiment fixed 0/12 naturally generated programs and 0/6 runnable controlled programs under each feedback condition (Appendix~\ref{app:repair}). A diagnostic can identify where to look even when a proposed repair fails.
 
-\textbf{Limitations.} The relations cannot see $\beta$-independent errors, target shifts, or anything outside the loss at fixed inputs such as the timestep distribution. M and C1 read the candidate's outputs, so neither checks the reparameterization, and both rely on a correct declaration, ideally written by someone other than the loss author, with tolerances recalibrated by a correct-variant sweep for each new model or precision. Eval-mode probes do not exercise training-only code (dropout, batch-norm statistics, mixed precision, distributed reductions). We chose the errors ourselves, the local implementations share loss code, E2 tests known errors on two pinned libraries, and we did not replay the real lucidrains bugs above. Training used MNIST, short runs, three seeds and a small FD classifier. A repair pilot with a 1.5B-parameter code model was inconclusive (Appendix~\ref{app:repair}).
-
-\textbf{Use of AI tools.} Besides the E2 adapters (Section~\ref{sec:e2}), AI assistants helped prepare injected targets, draft and edit this report, and check its numbers (Appendix~\ref{app:repro}); the authors designed the study and are responsible for its claims.
-
-\textbf{Conclusion.} For the planted errors we studied, comparing a loss and its gradients with the declared formula at step 0 was cheap for our small models, raised no false alarms and reproduced its verdicts on two pinned libraries, while six of the eight errors raised no training-loss alarm and a 0.01 target bias more than doubled the FD of generated digits. Relation tests may complement it subject to their proven blind spots, and three loss queries can measure a uniform bias that M flags.
-
+\textbf{Use of AI tools.} AI assistants helped construct adapters and fixtures, prepare and execute blinded comparisons in separated roles, and edit the manuscript. The authors are responsible for the reported claims. Protocols, code, source identities and paired measurements are available in the accompanying repository.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -384,7 +239,7 @@ lucidrains/denoising-diffusion-pytorch.
 Tianyu Hua, Harper Hua, Violet Xiang, Benjamin Klieger, Sang~T. Truong, Weixin Liang, Fan-Yun Sun, and Nick Haber.
 \newblock {ResearchCodeBench}: Benchmarking {LLMs} on implementing novel machine learning research code.
 \newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2025.
-\newblock \url{https://arxiv.org/abs/2506.02314}.
+\newblock \href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/cd0d0a873cc3e601c76f46dccc3d4c5f-Abstract-Datasets_and_Benchmarks_Track.html}{NeurIPS proceedings}.
 
 \bibitem[Kingma and Welling(2014)]{kingma2014vae}
 Diederik P. Kingma and Max Welling.
@@ -526,10 +381,13 @@ Yuri Burda, Roger Grosse, and Ruslan Salakhutdinov.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}, 2016.
 \newblock \url{https://arxiv.org/abs/1509.00519}.
 
+\input{history_refs}
 \end{thebibliography}
 
+\clearpage
 \appendix
 \input{appendix_proofs}
 \input{appendix_extended}
-
+\input{appendix_protocol}
+\input{appendix_historical}
 \end{document}

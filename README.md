@@ -1,6 +1,6 @@
 # Practical Objective Testing for VAE and Diffusion Training
 
-*ECE285 · Deep Generative Models*　 [Report](outputs/final/report.pdf)　/　[Eight-minute presentation](outputs/final/slides.pdf)　/　[Code and reproduction](docs/reproduction.md)
+*ECE285 · Deep Generative Models*　 [Final paper](report/final_report.pdf)　/　[Eight-minute presentation](outputs/final/slides.pdf)　/　[Code and reproduction](docs/reproduction.md)
 
 Show the two VAEs below the same handwritten digit, and both can draw it back. What happens if we take the original image away and let them write a few digits on their own?
 
@@ -24,6 +24,10 @@ Digits in the same position across the three columns start from the same noise. 
 ![MNIST feature distance over three training seeds, lower is better. With a +0.03 offset it is 189–225, after matching final brightness 274–346, and after per-step correction it returns to 21–25.](docs/readme/sampling-distance.png)
 
 FD measures the difference between the distributions of real and generated digits in the feature space of the same MNIST classifier. Each condition generates 10,000 images, and the three observations in the plot correspond to three paired training seeds. [Per-seed data](phase2/results/extensions/sampling/paired.csv) · [All sampling comparisons](phase2/results/extensions/sampling/report.md)
+
+## A sampler that lost the digits
+
+Two historical versions of a DDPM produced identical training losses and final weights on a known mixture. On a separate MNIST test, switching only the sampler turned the same denoiser's predictions into digits or speckle. The last denoising step exposed the difference: the older sampler put almost all its weight on the noisy input when it should have returned the estimated clean image. We recorded that diagnosis before opening the author's patch. [All paired samples and both blind studies](outputs/silent-ddpm-2026-12-11/README.md) · [Clean implementation check](outputs/blind-ddpm-2026-12-05/README.md) · [Historical KL failure](outputs/real-ddpm-pair-2026-12-05/README.md)
 
 ## Can we catch it before training?
 

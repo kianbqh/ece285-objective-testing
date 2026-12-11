@@ -1,0 +1,47 @@
+\section{Historical revisions and paired controls}\label{app:historical}
+
+\paragraph{Selection and scope.} A separate agent selected each parent--fix pair using its public history and sealed the revision-to-label mapping with a salted hash. The diagnostic agent could query a common interface. It recorded its judgments before opening the fix. The experiments extend our objective tests with forward- and reverse-transition checks. The selection of documented fixes does not estimate fault prevalence or the probability of detecting an arbitrary new error. The unmodified OpenAI case, a single pinned revision, tested a declared configuration without assuming a fault. Each pair had its own random assignment of A and B.
+
+\paragraph{Reverse sampling in the Diffusers repository.} For the controlled training runs, each clean pixel was drawn independently from $0.35\,\mathcal N(-0.65,0.10^2)+0.65\,\mathcal N(0.45,0.10^2)$. Within a seed, both versions used the same two-hidden-layer network (48 units per layer), initial weights, clean samples, timesteps and Gaussian noise. We made 300 Adam updates at learning rate 0.003 and batch size 256. Each pair's average native loss fell from 0.416 to 0.250, 0.401 to 0.237 or 0.411 to 0.229 (first and last 50 updates). Losses agreed step by step, and the final parameter hashes agreed. The 80-step linear schedule ran from $\beta=0.0001$ to 0.15. For each sampler and predictor we generated eight $28\times28$ arrays per seed. Table~\ref{tab:history-w1} compares the resulting 6,272 pixel values per seed with 131,072 reference draws by empirical quantile matching. The primary unit is a pixel from the known mixture. The three seeds give paired comparisons.
+
+At a reverse step we fixed $x_t$, the network prediction and the Gaussian innovation. Both samplers recovered and clipped $\hat x_0$ in the same way. Probing their means gave the following coefficients for $x_t$ and $\hat x_0$, respectively:
+\[
+\begin{aligned}
+\text{parent:}\quad & \sqrt{\alpha_t},\quad \beta_t/\sqrt{\alpha_t},\\
+\text{fixed:}\quad &
+  \frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t},\quad
+  \frac{\beta_t\sqrt{\bar\alpha_{t-1}}}{1-\bar\alpha_t}.
+\end{aligned}
+\]
+Here $\alpha_t=1-\beta_t$, $t$ starts at zero and $\bar\alpha_{-1}=1$. Away from the final step, the parent used variance $\beta_t$ and the fixed sampler used posterior variance $\beta_t(1-\bar\alpha_{t-1})/(1-\bar\alpha_t)$. We separated their effects with the analytic predictor. On the 80-step chain, the fixed mean with the parent's variance gave $W_1=0.0100$--$0.0145$. The parent's mean with the fixed variance gave $0.3104$--$0.3140$. The corresponding ranges with 1,000 linear steps were $0.0023$--$0.0097$ and $0.3196$--$0.3230$. Thus the parent's mean explains most of the discrepancy on this mixture. The fixed sampler was A (\texttt{7ed02a0}) and the parent was B (\texttt{fd20ec8}). The changes to the tested upstream file were confined to its sampling method~\citep{rothberg2026sampler}.
+
+
+Figure~\ref{fig:history-digits} uses one archived EMA checkpoint from our MNIST experiment and three sampling seeds. Mean classifier confidence across 24 images per version was 0.8865 (fixed) and 0.5247 (parent). One exploratory metric disagreed with the visual comparison: distance to the nearest real image in classifier feature space favored the parent on two of three seeds. We use the known-mixture $W_1$ for the quantitative claim. The maintainer separately reports about 10\,dB PSNR with an oracle on real CIFAR images for the old rule. The maintainer's CIFAR checkpoint and PSNR were not part of our evaluation~\citep{rothberg2026sampler}. The repository contains the
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/silent-ddpm-2026-12-11/second-case/blind-verdict.md}{sealed diagnosis},
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/silent-ddpm-2026-12-11/second-case/toy-results.json}{raw losses and distribution scores}, and
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/silent-ddpm-2026-12-11/second-case/source-reveal.md}{source comparison}.
+
+\paragraph{Min-SNR weighting in lucidrains.} We tested noise and velocity prediction with Min-SNR weighting on and off. Before inspecting generated samples, we chose the setting with the largest difference in normalized loss weights across timesteps: noise prediction with $\gamma=5$. The intended weight is $\min(\mathrm{SNR},\gamma)/\mathrm{SNR}$. For a fixed prediction error of 0.2, the native MSE divided by $0.2^2$ gives the weight directly. On a 100-step cosine probe at $t=90$, the parent used 250.83 and the fix used 1. With weighting disabled, both versions matched the reference. Holding the denoiser fixed also produced identical intermediate inputs and output pixels for all four 24-step DDIM comparisons. The author's 2023 patch replaced the lower clip with an upper clip in the discrete diffusion implementation~\citep{wang2023snrfix}.
+
+We trained both versions for 2,000 Adam updates on MNIST with 64 cosine diffusion steps, batch size 64 and learning rate 0.0004. Within each seed, initialization, batches, noise and evaluation settings were paired. The 24-step DDIM sampler generated 2,048 images per run, scored against the official 10,000 test images in the frozen classifier's 128-dimensional features. We compare FD within this experiment because its sample count differs from the offset experiment. The first two training seeds informed the prediction for seed 463: the parent's FD would exceed the fixed FD by at least 20\%. Table~\ref{tab:history-snr} gives all six runs. For this pair A was the parent (\texttt{e6f2d01}) and B the fix (\texttt{b8f8e40}).
+\begin{table}[h]
+\centering
+\caption{Min-SNR training with matched noise. Native loss is the average over the last 200 updates. The validation loss uses one unweighted noise MSE for both versions.}\label{tab:history-snr}
+\begin{tabular}{lrrlrrlrr}
+\toprule
+&\multicolumn{2}{c}{Native loss} &&\multicolumn{2}{c}{Validation MSE} &&\multicolumn{2}{c}{Sample FD}\\
+Seed & Parent & Fixed && Parent & Fixed && Parent & Fixed\\\midrule
+109 & 398.38 & 0.0304 && 0.424 & 0.058 && 963.32 & 103.14\\
+227 & 459.36 & 0.0294 && 0.419 & 0.055 && 926.92 & 104.73\\
+463 (held out) & 546.14 & 0.0295 && 0.494 & 0.057 && 955.30 & 108.00\\\bottomrule
+\end{tabular}
+\end{table}
+
+These scores come from our local RTX 3080 runs. The author's commit documents the code change. The
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/silent-ddpm-2026-12-11/04-discovery-lock.json}{held-out prediction}
+and \href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/silent-ddpm-2026-12-11/05-all-metrics.json}{paired measurements} preserve the distinction.
+
+\paragraph{Two other outcomes.} In OpenAI's \texttt{improved-diffusion} at \texttt{1bc7bbb}, all five tested batches passed the primary checks for noise prediction, fixed-small variance and per-example MSE. A tighter diagnostic traced small input deviations to float32 schedule rounding. This judgment is limited to the tested configuration~\citep{openai2024revision}. In \texttt{tqch/ddpm-torch}, both versions passed all 30 MSE trials (six configurations, five batches each). In the old version, 40 KL trials using noise or clean-image prediction raised an exception before returning a loss. Direct mean prediction bypassed the fault. The recorded diagnosis identified a function returned in place of an image when clipping was disabled. The maintainer's patch moved the conditional outside a lambda expression~\citep{tqch2022kl}. The
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/blind-ddpm-2026-12-05/README.md}{OpenAI results} and
+\href{https://github.com/kianbqh/ece285-objective-testing/blob/f31b95cf995460a8224ce95e57f96d043357705c/outputs/real-ddpm-pair-2026-12-05/README.md}{KL replay}
+include the fixed revisions and records made before source review.

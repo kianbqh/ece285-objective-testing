@@ -1,0 +1,126 @@
+\section{Probe decisions, ablations and training monitors}\label{app:protocol}
+
+\subsection{Probe construction and run settings}
+
+\textbf{Decision rule.} With observed and expected sides $\Delta_{\mathrm{obs}},\Delta_{\mathrm{exp}}$, a relation passes if $\|\Delta_{\mathrm{obs}}-\Delta_{\mathrm{exp}}\|_2\le\tol=\mathrm{atol}+\mathrm{rtol}\max(\|\Delta_{\mathrm{obs}}\|_2,\|\Delta_{\mathrm{exp}}\|_2)$, with atol $10^{-7}$ and rtol $10^{-5}$ fixed before the pilot (float32: $10^{-5}/10^{-3}$, set before E1). A pass becomes \emph{insufficient evidence} when the rule lacks detection power at the probe (the response it tests is too small to tell from none at its tolerance): for the decoder rule, when both compared gradient norms are at most atol; for the other rules, when $\|\Delta_{\mathrm{exp}}\|_2\le\mathrm{atol}+\mathrm{rtol}\max(\|g_1\|_2,\|g_2\|_2)$, where $g_1,g_2$ are the two gradients compared. Failures are never downgraded; rules with no active parameters are \emph{not applicable}; exceptions are execution failures. An error counts as detected only if the check fails on every probe of it (six per variant in E1: two implementations at three seeds; ten per version in E2); a false alarm is any failing probe of a correct variant. In a test suite, a failure should be triaged by its diagnosis before it blocks (a pure loss scale changed little under Adam in our runs but diverged under SGD), and persistent \emph{insufficient evidence} or \emph{inconclusive} should escalate unless a known cause explains it. Figure~\ref{fig:pipeline} summarizes the pipeline.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw=black!45, rounded corners=2pt, align=left, inner sep=2.5pt, text width=#1},
+  arr/.style={-{Stealth[length=4pt]}, black!60}]
+\node[box=2.7cm] (spec) {\textbf{Declared specification}\\objective, $\beta$ or $w_t$, schedule};
+\node[box=2.7cm, below=0.12cm of spec] (impl) {\textbf{Candidate + adapter}\\local code or library (E2)};
+\node[box=3.1cm, right=0.3cm of $(spec.east)!0.5!(impl.east)$] (checks) {\textbf{Checks at step 0}\\S: finite, gradcheck\\M: reference value, gradients\\C1: decoder, encoder, fixed-$x_t$};
+\node[box=1.75cm, right=0.3cm of checks] (rule) {\textbf{Decision}\\residual $\le\tol$?\\power check};
+\node[box=2.35cm, right=0.3cm of rule] (out) {\textbf{Verdict}\\fail / pass / insuff.\\evidence / inconclusive};
+\node[box=1.8cm, right=0.25cm of out] (train) {\textbf{Paired training}\\only the objective\\differs};
+\draw[arr] (spec.east) -- (checks.west |- spec.east);
+\draw[arr] (impl.east) -- (checks.west |- impl.east);
+\draw[arr] (checks) -- (rule);
+\draw[arr] (rule) -- (out);
+\draw[arr, dashed] (out) -- (train);
+\end{tikzpicture}
+\caption{Testing pipeline. Checks reach a candidate only through its adapter, so the same frozen checks run on local and library code.}
+\label{fig:pipeline}
+\end{figure}
+
+
+\begin{table}[t]
+\centering
+\caption{Datasets and settings.}
+\label{tab:settings}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Study & Data and models & Settings \\
+\midrule
+E1, sweep & catalog networks at fixed probes; random init, checkpoints & batch 4 (sweep 1--64), seeds 17/29/43 (sweep 50); GTX 1080 Ti \\
+E2 & MNIST / CIFAR-10 probes; Pythae \texttt{6419e21}, lucidrains \texttt{c8155b1} & seeds 90000--90009, batch 4, $\beta=0.7$, latent 8; RTX 3080 \\
+E3 & MNIST (55k/5k/10k); MLP and conv VAE & Adam~\citep{kingma2015adam} $10^{-3}$, batch 64, 5,000 steps; CPU \\
+E3-D & MNIST; U-Net (32, 64, 128), 0.94M params & Adam $2\cdot10^{-4}$ (or SGD $10^{-2}$, mom.\ 0.9), batch 128, 10,000 steps, EMA 0.999; 100-step DDIM~\citep{song2021ddim}; GTX 1080 Ti \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Precision, detection floors and runtime}
+
+\textbf{Sweep (31,360 probes, no runner errors).} We varied 50 seeds at random initialization (400 probes per variant, every cell unanimous; 95\% Wilson intervals over the 50 seeds $[0.93,1.00]$ for detection and $[0.00,0.07]$ for false alarms); checkpoints at steps 0 to 5,000; batch sizes 1--64, timesteps, $\delta$ scales 0.001 and 0.3, and $\beta$ pairs from $(0.69,0.71)$ to $(1,10)$; and float64, float32 and TF32. Every verdict matched Table~\ref{tab:coverage} except in a designed \texttt{forced\_prior} state with $q(z|x)=p(z)$, where, as predicted in Section~\ref{sec:theory}, the encoder rule reported insufficient evidence and M passed \texttt{kl\_omitted} and \texttt{kl\_sign}. E1 and the first sweep axis had 0 false alarms in 3,248 correct-variant probes.
+
+\textbf{Common sanity tests and cost.} Three common sanity tests (initial loss within $2\times$ of the uninformative value, one Adam step changes every parameter, 300 steps overfit one batch), on 20 float32 probes per variant, catch \texttt{detach\_recon}, \texttt{reduction\_sum} and \texttt{detach\_pred} on every probe and \texttt{target\_x0} on 19 of 20, with no false alarm in 160 correct probes, but never the KL errors or the target bias. M costs 0.4--1.2 and C1 0.6--2.1 Adam steps of the same model at batch 64 (CPU, models of 0.01--0.1M parameters), gradcheck 2.1--14.7. The reference losses are about 20 (VAE) and 33 (DDPM) lines plus a shared 100-line comparator, and the relation rules about 60 and 70 lines plus about 85 shared lines; a maintainer supplies the declared objective, $\beta$ or $w_t$, the schedule, the reductions, and access to noise and outputs. We did not measure writing time.
+
+
+\textbf{Which checks are needed?} Over the 6,496 probes of E1 and the first sweep axis, M alone is the smallest suite that catches all 8 errors; without M, $\{$S-grad, C1$\}$ catches 7, and every reference-free combination misses \texttt{target\_bias}.
+
+\textbf{Precision and tolerance.} Table~\ref{tab:ablation} (left) varies the float32 tolerance over 1,280 correct-variant probes (8 variants $\times$ 160). Below $10^{-6}/10^{-4}$, rounding triggers false alarms, more weakly for M than for C1; the grid validates the float32 setting chosen before E1. In float64 every grid point has no false alarm; loosening instead costs power, with C1 giving no verdict on about 48\% of correct probes at $10^{-4}/10^{-2}$ and detecting \texttt{target\_x0} and \texttt{detach\_pred} on only 65\% and 50\% of their 160 probes at $10^{-3}/10^{-1}$.
+
+\textbf{Detection floor.} Table~\ref{tab:ablation} (right) gives the smallest mutation size from which a check fails on all 10 probes, with no false alarm at size 0. Float32 is about $100\times$ less sensitive than float64; through its decoder rule C1 is the most sensitive check for $\beta$ leaking onto $R$, while a rescaled $R$ and a target bias are invisible to the relations, as proved.
+
+\begin{table}[t]
+\centering
+\caption{Ablations. Left: false-alarm rate in float32 over 1,280 correct-variant probes per cell (8 variants $\times$ 160; the C0 and C1 rates are exact multiples of 1/8; ``--'' = not in the grid); bold = setting used. Right: detection floor, the smallest mutation size at which a check fails on every probe (float64 / float32).}
+\label{tab:ablation}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+atol / rtol & C1 & C0 & M \\
+\midrule
+$10^{-9}$ / $10^{-7}$ & 87.5\% & 50\% & 54.5\% \\
+$10^{-7}$ / $10^{-5}$ & 25\% & 25\% & 3.4\% \\
+$10^{-6}$ / $10^{-4}$ & 0\% & 0\% & -- \\
+$\mathbf{10^{-5}}$ / $\mathbf{10^{-3}}$ & \textbf{0\%} & \textbf{0\%} & \textbf{0\%} \\
+\bottomrule
+\end{tabular}
+\hspace{1em}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Weak mutant & M & C1 \\
+\midrule
+VAE KL weight & $10^{-4}$ / $10^{-2}$ & $10^{-4}$ / $10^{-2}$ \\
+VAE $\beta$ on $R$ & $10^{-4}$ / $10^{-2}$ & $\mathbf{10^{-8}}$ / $\mathbf{10^{-6}}$ \\
+VAE $R$ weight & $10^{-5}$ / $10^{-3}$ & never \\
+VAE loss scale & $10^{-4}$ / $10^{-2}$ & $10^{-4}$ / $10^{-2}$ \\
+DDPM target mix & $10^{-5}$ / $10^{-3}$ & $10^{-3}$ / $10^{-1}$ \\
+DDPM target bias & $10^{-5}$ / $10^{-3}$ & never \\
+DDPM loss scale & $10^{-4}$ / $10^{-2}$ & $10^{-3}$ / $10^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Training alarms by error type}
+
+\begin{table}[t]
+\centering
+\caption{Each planted error across all studies. Step 0: \cmark\ detected, -- missed, IE insufficient evidence; E2 entries marked $^\dagger$ use the predeclared secondary tolerance (primary: inconclusive); E2 tested 30 clean probes, and C1's 0 of 20 is Pythae only. The \texttt{target\_bias} diagnosis is $-0.1$ because the target $\epsilon+0.1$ enters the loss derivative with a minus sign. ``Own-loss signal'' is the first training-loss alarm that correct runs do not also raise.}
+\label{tab:master}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccll@{}}
+\toprule
+ID & Error & M / C1 (E1) & M / C1 (E2) & Sanity tests & Diagnosis & Own-loss signal & Effect on the trained model \\
+\midrule
+V2 & \texttt{kl\_omitted} & \cmark\ / \cmark & \cmark\ / \cmark & -- & KL weight 0 & none & prior FD 817--895 vs.\ 259--284 \\
+V1 & \texttt{beta\_all} & \cmark\ / \cmark & \cmark\ / \cmark & -- & $R$, KL weights 0.7 & none & same model as $\beta=1$ \\
+V3 & \texttt{kl\_sign} & \cmark\ / \cmark & \cmark\ / \cmark & -- & KL weight $-0.7$ & 2 of 3 seeds & $K$ diverges (to $5.5\!\times\!10^{26}$) \\
+V4 & \texttt{detach\_recon} & \cmark\ / IE & \cmark\ / IE & \cmark & $R$ weight 0 & none & decoder untrained, $R\approx546$ \\
+D1 & \texttt{target\_x0} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & 19/20 & target $x_0$ & none & flat samples, FD 1214--1272 \\
+D2 & \texttt{reduction\_sum} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & scale 3,072 & SGD only (step 4) & Adam: $\approx$ correct model \\
+D3 & \texttt{target\_bias} & \cmark\ / -- & \cmark\ / --$^\dagger$ & -- & constant $-0.1$ & none & FD 52--65 at $+0.01$ vs.\ 21--26 \\
+D4 & \texttt{detach\_pred} & \cmark\ / \cmark & \cmark\ / \cmark$^\dagger$ & \cmark & no gradient & step 2,000 & no training, FD 677--799 \\
+\midrule
+\multicolumn{2}{@{}l}{correct variants (alarms)} & 0 / 0 & 0/30 / 0/20 & 0 of 160 & matches & DDPM trend (clean Adam) & reference \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+
+
+Each loss trace was monitored for non-finite values, a rise of more than 2\% in the 100-step mean relative to 500 steps earlier, and a spike of more than six standard deviations above the previous 200 steps. The DDPM no-progress alarm compared the 100-step means at the start and at step 2,000, flagging runs that retained more than 95\% of their initial loss. The upward-trend alarm also fired on the clean Adam runs. For the comparison between training objectives, the independent MSE monitor uses controls matched by optimizer and seed (Section~\ref{sec:rq3}). The retrospective beginning of a 200-step separation window can only be confirmed 199 updates later.
+
+\paragraph{Which alarms distinguished a run?} The reversed KL sign triggered an alarm in two of the three MLP runs. A detached DDPM prediction triggered the no-progress alarm at update 2,000. With the sum reduction, all SGD runs diverged at update four, whereas the corresponding Adam runs tracked the clean model. Small target shifts and a missing VAE KL term escaped the loss curves despite visible changes in the generated samples.
+
+\paragraph{What the model learned from a constant shift.} The controlled experiment also compared denoiser outputs directly on 1,000 held-out images. For a $+0.01$ training shift, the mean difference from the clean prediction was 0.0099--0.0102 at timesteps 50, 500 and 950 (0.0297--0.0303 for the $+0.03$ shift). Correcting the uniform component of the bias left an RMS remainder of 0.0066--0.0084 at timestep 50 and 0.0010--0.0012 at timestep 950 for the smaller dose. Adding $0.01$ to a clean model's predicted noise raised FD to 51.73--67.33. These controls used frozen weights and shared sampling noise.

@@ -1,6 +1,6 @@
 # 复现实验
 
-[返回项目首页](../README.md) · [报告、图表与数据出处](../outputs/final/README.md)
+[返回项目首页](../README.md) · [最终论文与编译](../report/README.md) · [早期图表与数据出处](../outputs/final/README.md)
 
 ## 查看存档结果
 

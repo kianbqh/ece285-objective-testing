@@ -47,7 +47,7 @@ Model & Version & Test $R$ & Test $K$ & Active & FD prior & FD GMM & Own-loss al
 
 The convolutional VAE without KL shows a second failure mode: one seed reconstructs better than the correct loss, while two collapse to $R\approx206$ with no active units, and the training loss looks normal in all three. A fitted mixture cannot repair the collapsed seeds.
 
-\textbf{Fixing late.} Training on $R$ for $k$ steps and then on $R+0.7K$ for 5,000 steps leaves a gap in $R+0.7K$ against the $k=0$ run of $+1.02$ at $k=500$ and $+1.67$ at $k=1{,}000$; at $k=1{,}000$ no seed comes within 1\% of the $k=0$ value in 5,000 corrected steps, and at $k=2{,}500$ all three need about 2,750 extra steps.
+\textbf{Fixing late.} Training on $R$ for $k$ steps and then on $R+0.7K$ for 5,000 steps leaves a mean test-objective gap relative to the $k=0$ runs of $+1.02$ at $k=500$ and $+1.67$ at $k=1{,}000$; at $k=1{,}000$ no seed comes within 1\% of the $k=0$ value in 5,000 corrected steps, and at $k=2{,}500$ all three reach the threshold, with a mean cost of 2,750 extra steps.
 
 \subsection{DDPM training (E3-D)}
 \begin{table}[h]
@@ -73,7 +73,7 @@ correct (SGD) & 128.0--145.3 & 0.0253--0.0259 & 0.19--0.20 & same trend false al
 \end{tabular}}
 \end{table}
 
-The monitors are defined in Section~\ref{sec:rq3}. The upward-trend monitor fires on every Adam run, correct ones included, at nearly the same steps: the paired runs share a minibatch order, so the trend comes from the data order rather than the bug. The separation monitor of Section~\ref{sec:rq3} tracks the 100-step mean of plain $\epsilon$-MSE on the training minibatches against the correct run of the same seed and optimizer. Per seed (17, 29, 43) it first separates at steps 3, 3, 2 for \texttt{target\_x0}, 3, 3, 4 for \texttt{detach\_pred} and 217, 341, 184 at $+0.1$ (onsets of the 200-step window, which a live monitor would confirm 199 steps later; with three correct runs the spread is a rough threshold whose false-alarm rate we did not measure); it never separates at $+0.01$, at $+0.03$ or for \texttt{reduction\_sum} under Adam, and the SGD \texttt{reduction\_sum} runs stop before a 200-step window exists.
+Appendix~\ref{app:protocol} defines the monitors. The upward-trend alarm fired in all clean Adam runs and in all small-bias Adam runs. Those pairs shared their minibatch order. The alarm did not distinguish them. The separation monitor of Section~\ref{sec:rq3} tracks the 100-step mean of plain $\epsilon$-MSE on the training minibatches against the correct run of the same seed and optimizer. Per seed (17, 29, 43) it first separates at steps 3, 3, 2 for \texttt{target\_x0}, 3, 3, 4 for \texttt{detach\_pred} and 217, 341, 184 at $+0.1$ (onsets of the 200-step window, which a live monitor would confirm 199 steps later; with three correct runs the spread is a rough threshold whose false-alarm rate we did not measure); it never separates at $+0.01$, at $+0.03$ or for \texttt{reduction\_sum} under Adam, and the SGD \texttt{reduction\_sum} runs stop before a 200-step window exists.
 
 \subsection{Common sanity tests and public VAE losses}
 \begin{table}[h]

@@ -1,6 +1,6 @@
 # Practical Objective Testing for VAE and Diffusion Training
 
-[Course report (PDF)](report.pdf) · [Presentation (PDF)](slides.pdf)
+[Final course paper (PDF)](../../report/final_report.pdf) · [Original six-page report (PDF)](report.pdf) · [Eight-minute presentation (PDF)](slides.pdf)
 
 The [six-page HTML report](report.html) and [HTML presentation](slides.html) are editable locally. Download the folder and open either file in a browser. Use the arrow keys or the on-screen controls. The presentation has eight main slides and one backup. The PDFs include their figures and work offline.
 
