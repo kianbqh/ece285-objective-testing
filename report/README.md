@@ -4,9 +4,9 @@
 
 | Pages in the PDF | Contents |
 | --- | --- |
-| 1–7 | Main text, including the abstract, the paired generation results and discussion |
-| 8–9 | References |
-| 10–22 | Proofs, ablations, repair results, protocols and historical source comparisons |
+| 1–8 | Main text, including the per-seed VAE sampling experiment, the historical DDPM diagnoses and discussion |
+| 9–10 | References |
+| 11–23 | Proofs, ablations, repair results, protocols and historical source comparisons |
 
 ## Build the paper
 
@@ -17,6 +17,8 @@ tectonic --untrusted main.tex
 ```
 
 The command writes `main.pdf`. The committed release is named `final_report.pdf`. The paper can also be edited in Overleaf by uploading the contents of this directory and selecting `main.tex` as the main document.
+
+To rebuild the Min-SNR figure from the archived timestep weights and paired generation scores, run `python figures/build_min_snr_figure.py` from this directory with Matplotlib installed.
 
 ## Experiment records
 

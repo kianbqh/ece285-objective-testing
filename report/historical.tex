@@ -4,7 +4,7 @@ A planted error tells us which term to test. A historical revision leaves that c
 
 \textbf{Identical training, different samples.} In \texttt{jmrothberg/Diffusers}~\citep{rothberg2026sampler}, both versions trained a noise predictor on a two-component Gaussian mixture. For each of three seeds, all 300 paired training losses and the final parameter tensors matched exactly. Yet the parent sampler put generated values farther from the training distribution (Table~\ref{tab:history-w1}). We then supplied both samplers with the exact conditional noise prediction, $\mathbb{E}[\epsilon\mid x_t,t]$. This brought the fixed sampler close to the target distribution. The parent still missed both modes (Appendix~\ref{app:historical}).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Distance from generated pixels to the target mixture. Each entry is the one-dimensional Wasserstein distance ($W_1$, lower is better) for the indicated paired seed.}
 \label{tab:history-w1}
@@ -17,7 +17,9 @@ Exact conditional mean & Parent & 0.3179 & 0.3194 & 0.3154\\
 \end{tabular}
 \end{table}
 
-The final denoising step exposed the error. At that step, the DDPM posterior mean should return the estimated clean image $\hat x_0$. The parent assigned about 0.99995 of its mean to the noisy input $x_t$ and 0.00010 to $\hat x_0$. When we exchanged the means and variances between samplers, the larger error followed the parent's mean. We identified both incorrect mean coefficients before seeing the author's fix. Applied to a shared MNIST checkpoint, the fixed sampler generated recognizable digits where the parent produced mostly speckles (Figure~\ref{fig:history-digits}). This failure required a sampler check. The training losses agreed because the two training objectives were identical.
+The final denoising step exposed the error. At that step, the DDPM posterior mean should return the estimated clean image $\hat x_0$. The parent put a coefficient of about 0.99995 on the noisy input $x_t$ and only 0.00010 on $\hat x_0$. Both the mean and the innovation variance differed across versions, so the incorrect final step alone could not tell us which change accounted for the distribution error.
+
+We exchanged those two parts of the update while keeping the exact noise predictor, initial state and random innovations fixed within each seed. Over 80 steps, the fixed mean with the parent's variance gave $W_1=0.0100$--$0.0145$. The parent's mean with the fixed variance gave $0.3104$--$0.3140$. The same ordering held on a 1,000-step schedule. This isolated the reverse mean as the main source of the discrepancy on the known mixture. We recorded both incorrect mean coefficients before seeing the author's fix. On a separate, frozen MNIST checkpoint the fixed sampler generated recognizable digits where the parent produced mostly speckles (Figure~\ref{fig:history-digits}).
 
 \begin{figure}[t]
 \centering
@@ -26,6 +28,17 @@ The final denoising step exposed the error. At that step, the DDPM posterior mea
 \label{fig:history-digits}
 \end{figure}
 
-\textbf{An error in the training weights.} In a historical version of the lucidrains DDPM, the discrepancy appeared only when Min-SNR weighting was enabled~\citep{hang2023minsnr,wang2023snrfix}. Holding the target fixed and shifting the prediction by 0.2 exposed a weight of 250.83 at a high-noise timestep where the declared weight was 1. The patch changed a lower bound on the signal-to-noise ratio to an upper bound. Across three paired MNIST runs, classifier-feature FD was 926.92--963.32 for the parent and 103.14--108.00 for the fix (Table~\ref{tab:history-snr}). All six training runs completed and their losses fell. At the held-out seed the last 200 losses averaged 546.14 for the parent and 0.0295 for the fix.
+\textbf{A correct target with the wrong training weight.} The lucidrains revisions agreed on the input to the denoiser and returned zero loss for the exact target on every probe. That observation identifies the minimum of the loss but says nothing about its curvature. If a timestep has weight $w_t$, moving the noise prediction away from the target by a constant $h$ gives a native mean squared loss of $w_t h^2$. We held the clean image, noise and timestep fixed and divided the observed loss by $0.2^2$ after shifting the prediction by $0.2$.
+
+With weighting disabled, both versions gave $w_t=1$ at all six tested timesteps. With Min-SNR enabled and $\rho_t=\bar\alpha_t/(1-\bar\alpha_t)$ the signal-to-noise ratio, the weights matched $\min(\rho_t,5)/\rho_t$ in the fixed version and $\max(\rho_t,5)/\rho_t$ in the parent. At a high-noise step the same residual therefore carried weights of 1 and 250.83 (Figure~\ref{fig:snr-weight-quality}). As a control we passed the same denoiser to both samplers. All intermediate denoiser inputs and final pixels agreed exactly across four 24-step DDIM comparisons. The evidence pointed to the training weights. The maintainer's patch reversed the bound~\citep{hang2023minsnr,wang2023snrfix}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/min-snr-diagnosis.pdf}
+\caption{A timestep-weight error and its effect after training. Left, weights inferred from equal prediction errors along a 100-step cosine schedule. Right, MNIST feature FD after 2,000 matched updates per run with a 64-step training schedule. Each pair compares 2,048 generated images per model against the same 10,000 test images.}
+\label{fig:snr-weight-quality}
+\end{figure}
+
+We used seeds 109 and 227 to predict the direction of the effect on a third training run before opening the patch. The recorded prediction was that the parent's FD would exceed the fixed version's by at least 20\% on seed 463. The observed values were 955.30 and 108.00. All six training runs completed and their losses fell. Unlike the sampler fault, this error was visible if a normal loss scale was available for comparison: the final 200 raw losses averaged 546.14 versus 0.0295 at the held-out seed (Table~\ref{tab:history-snr}).
 
 The unmodified OpenAI implementation passed the tested fixed-variance configuration on five batches~\citep{openai2024revision}. In \texttt{ddpm-torch}, both versions passed the MSE checks, but the parent's KL path returned a function where a tensor was needed and stopped before computing the loss~\citep{tqch2022kl}. These outcomes show why each report specifies the configuration and the first operation that disagreed with the reference.
